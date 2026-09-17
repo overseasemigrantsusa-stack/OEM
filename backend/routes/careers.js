@@ -58,7 +58,10 @@ router.post('/apply', handleUpload, async (req, res) => {
           position,
           experience,
           message,
-          resumeUrl: req.file.path || '',
+          resumeUrl: '',
+          resumeData: req.file.buffer,
+          resumeName: req.file.originalname,
+          resumeMimeType: req.file.mimetype,
         });
       } catch (error) {
         if (error.code !== 11000 || !error.keyPattern?.registrationNumber) {

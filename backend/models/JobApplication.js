@@ -56,6 +56,18 @@ const jobApplicationSchema = new mongoose.Schema(
       type: String,
       default: '',
     },
+    resumeData: {
+      type: Buffer,
+      select: false,
+    },
+    resumeName: {
+      type: String,
+      default: '',
+    },
+    resumeMimeType: {
+      type: String,
+      default: '',
+    },
     status: {
       type: String,
       enum: ['pending', 'reviewed', 'accepted', 'rejected'],

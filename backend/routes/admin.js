@@ -54,7 +54,7 @@ router.get('/applications', authenticateAdmin, async (req, res) => {
     const records = await JobApplication.find(query).sort({ createdAt: -1 }).select('-__v');
     const applications = records.map((application) => {
       const data = application.toObject();
-      data.hasCv = Boolean(data.resumeUrl);
+      data.hasCv = Boolean(data.resumeUrl || data.resumeName);
       delete data.resumeUrl;
       return data;
     });
@@ -70,7 +70,7 @@ router.get('/applications/:id', authenticateAdmin, async (req, res) => {
     if (!application) return res.status(404).json({ success: false, message: 'Application not found.' });
     const data = application.toObject();
     delete data.resumeUrl;
-    data.hasCv = Boolean(application.resumeUrl);
+    data.hasCv = Boolean(application.resumeUrl || application.resumeName);
     res.json({ success: true, data });
   } catch {
     res.status(404).json({ success: false, message: 'Application not found.' });
@@ -79,8 +79,16 @@ router.get('/applications/:id', authenticateAdmin, async (req, res) => {
 
 router.get('/applications/:id/cv', authenticateAdmin, async (req, res) => {
   try {
-    const application = await JobApplication.findById(req.params.id).select('resumeUrl');
-    if (!application?.resumeUrl) return res.status(404).json({ success: false, message: 'CV not found.' });
+    const application = await JobApplication.findById(req.params.id).select('+resumeData resumeName resumeMimeType resumeUrl');
+    if (!application) return res.status(404).json({ success: false, message: 'CV not found.' });
+
+    if (application.resumeData?.length) {
+      res.type(application.resumeMimeType || 'application/octet-stream');
+      res.set('Content-Disposition', `${req.query.view === '1' ? 'inline' : 'attachment'}; filename="${application.resumeName || 'applicant-cv'}"`);
+      return res.send(application.resumeData);
+    }
+
+    if (!application.resumeUrl) return res.status(404).json({ success: false, message: 'CV not found.' });
     const filePath = path.resolve(application.resumeUrl);
     if (!fs.existsSync(filePath)) return res.status(404).json({ success: false, message: 'CV not found.' });
     if (req.query.view === '1') {
@@ -100,7 +108,7 @@ router.patch('/applications/:id', authenticateAdmin, async (req, res) => {
     if (updates.passportNumber) updates.passportNumber = String(updates.passportNumber).trim().toUpperCase();
     const application = await JobApplication.findByIdAndUpdate(req.params.id, updates, { new: true, runValidators: true }).select('-__v -resumeUrl');
     if (!application) return res.status(404).json({ success: false, message: 'Application not found.' });
-    res.json({ success: true, data: { ...application.toObject(), hasCv: Boolean((await JobApplication.exists({ _id: application._id, resumeUrl: { $ne: '' } }))) } });
+    res.json({ success: true, data: { ...application.toObject(), hasCv: Boolean(application.resumeUrl || application.resumeName) } });
   } catch {
     res.status(400).json({ success: false, message: 'Unable to update application.' });
   }
