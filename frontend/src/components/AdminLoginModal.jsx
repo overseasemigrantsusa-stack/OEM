@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../api';
 import './AdminLoginModal.css';
 
 export default function AdminLoginModal({ onClose, onSuccess }) {
@@ -26,7 +27,7 @@ export default function AdminLoginModal({ onClose, onSuccess }) {
     setIsLoading(true);
     setError('');
     try {
-      const response = await fetch('/api/admin/login', {
+      const response = await fetch(`${API_BASE_URL}/api/admin/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),

@@ -11,6 +11,7 @@ import SplashScreen from './components/SplashScreen'
 import IndustrialCanvas from './components/IndustrialCanvas'
 import AdminLoginModal from './components/AdminLoginModal'
 import AdminDashboard from './pages/AdminDashboard'
+import { API_BASE_URL } from './api'
 import './App.css'
 
 function App() {
@@ -24,7 +25,7 @@ function App() {
     const token = localStorage.getItem('oem_admin_token')
     if (!token) return undefined
 
-    fetch('/api/admin/session', { headers: { Authorization: `Bearer ${token}` } })
+    fetch(`${API_BASE_URL}/api/admin/session`, { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => {
         if (!response.ok) throw new Error('Session expired')
         setIsAdminAuthenticated(true)

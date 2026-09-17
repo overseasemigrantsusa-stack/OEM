@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { API_BASE_URL } from '../api';
 import './OfferVerification.css';
 
 const verificationSteps = [
@@ -87,7 +88,7 @@ export default function OfferVerification() {
       const params = new URLSearchParams();
       if (registrationNumber.trim()) params.set('registrationNumber', registrationNumber.trim());
       if (passportNumber.trim()) params.set('passportNumber', passportNumber.trim());
-      const response = await fetch(`/api/careers/verify?${params.toString()}`);
+      const response = await fetch(`${API_BASE_URL}/api/careers/verify?${params.toString()}`);
       const data = await response.json();
       if (!response.ok) throw new Error(data.message || 'Invalid registration or passport number.');
       setResult(data.data);

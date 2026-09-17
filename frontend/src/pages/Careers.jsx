@@ -1,4 +1,5 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
+import { API_BASE_URL } from '../api';
 import './Careers.css';
 
 const featuredJobOpenings = [
@@ -295,7 +296,7 @@ export default function Careers() {
       Object.entries(formData).forEach(([key, value]) => {
         if (value) requestData.append(key, value);
       });
-      const res = await fetch('/api/careers/apply', {
+      const res = await fetch(`${API_BASE_URL}/api/careers/apply`, {
         method: 'POST',
         body: requestData,
       });

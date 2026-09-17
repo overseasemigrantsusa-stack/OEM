@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { API_BASE_URL } from '../api';
 import './AdminDashboard.css';
 
 export default function AdminDashboard({ onLogout }) {
@@ -17,7 +18,7 @@ export default function AdminDashboard({ onLogout }) {
   const loadApplications = (searchTerm = search) => {
     const token = localStorage.getItem('oem_admin_token');
     setStatus('loading');
-    fetch(`/api/admin/applications?search=${encodeURIComponent(searchTerm)}`, { headers: { Authorization: `Bearer ${token}` } })
+    fetch(`${API_BASE_URL}/api/admin/applications?search=${encodeURIComponent(searchTerm)}`, { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => {
         if (response.status === 401) throw new Error('unauthorized');
         if (!response.ok) throw new Error('Unable to load applications');
@@ -40,10 +41,10 @@ export default function AdminDashboard({ onLogout }) {
 
   useEffect(() => {
     const token = localStorage.getItem('oem_admin_token');
-    fetch('/api/admin/stats', { headers: { Authorization: `Bearer ${token}` } })
+    fetch(`${API_BASE_URL}/api/admin/stats`, { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => response.json())
       .then((result) => { if (result.success) setStats(result.data); });
-    fetch('/api/admin/applications', { headers: { Authorization: `Bearer ${token}` } })
+    fetch(`${API_BASE_URL}/api/admin/applications`, { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => {
         if (response.status === 401) throw new Error('unauthorized');
         if (!response.ok) throw new Error('Unable to load applications');
@@ -67,7 +68,7 @@ export default function AdminDashboard({ onLogout }) {
   const openApplication = (id) => {
     const token = localStorage.getItem('oem_admin_token');
     setDetailStatus('loading');
-    fetch(`/api/admin/applications/${id}`, { headers: { Authorization: `Bearer ${token}` } })
+    fetch(`${API_BASE_URL}/api/admin/applications/${id}`, { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => response.json().then((data) => ({ response, data })))
       .then(({ response, data }) => {
         if (!response.ok) throw new Error(data.message || 'Unable to load details.');
@@ -79,7 +80,7 @@ export default function AdminDashboard({ onLogout }) {
 
   const downloadCv = async (id) => {
     const token = localStorage.getItem('oem_admin_token');
-    const response = await fetch(`/api/admin/applications/${id}/cv`, { headers: { Authorization: `Bearer ${token}` } });
+    const response = await fetch(`${API_BASE_URL}/api/admin/applications/${id}/cv`, { headers: { Authorization: `Bearer ${token}` } });
     if (!response.ok) return;
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
@@ -92,7 +93,7 @@ export default function AdminDashboard({ onLogout }) {
 
   const viewCv = async (id) => {
     const token = localStorage.getItem('oem_admin_token');
-    const response = await fetch(`/api/admin/applications/${id}/cv?view=1`, { headers: { Authorization: `Bearer ${token}` } });
+    const response = await fetch(`${API_BASE_URL}/api/admin/applications/${id}/cv?view=1`, { headers: { Authorization: `Bearer ${token}` } });
     if (!response.ok) return;
     const blob = await response.blob();
     const url = URL.createObjectURL(blob);
@@ -130,7 +131,7 @@ export default function AdminDashboard({ onLogout }) {
   const saveApplication = async () => {
     const token = localStorage.getItem('oem_admin_token');
     setEditStatus('loading');
-    const response = await fetch(`/api/admin/applications/${selectedApplication._id}`, {
+    const response = await fetch(`${API_BASE_URL}/api/admin/applications/${selectedApplication._id}`, {
       method: 'PATCH',
       headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -159,12 +160,12 @@ export default function AdminDashboard({ onLogout }) {
   const deleteApplication = async () => {
     if (!window.confirm('Delete this application permanently?')) return;
     const token = localStorage.getItem('oem_admin_token');
-    const response = await fetch(`/api/admin/applications/${selectedApplication._id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
+    const response = await fetch(`${API_BASE_URL}/api/admin/applications/${selectedApplication._id}`, { method: 'DELETE', headers: { Authorization: `Bearer ${token}` } });
     if (!response.ok) return;
     setSelectedApplication(null);
     setDetailStatus('idle');
     loadApplications();
-    fetch('/api/admin/stats', { headers: { Authorization: `Bearer ${token}` } }).then((statsResponse) => statsResponse.json()).then((result) => { if (result.success) setStats(result.data); });
+    fetch(`${API_BASE_URL}/api/admin/stats`, { headers: { Authorization: `Bearer ${token}` } }).then((statsResponse) => statsResponse.json()).then((result) => { if (result.success) setStats(result.data); });
   };
 
   return (
