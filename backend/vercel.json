@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "trailingSlash": false,
+  "trailingSlash": true,
   "builds": [
     {
       "src": "index.js",
