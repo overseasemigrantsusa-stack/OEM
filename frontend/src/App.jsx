@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route, Link, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
 import Home from './pages/Home'
 import Careers from './pages/Careers'
 import OfferVerification from './pages/OfferVerification'
@@ -13,6 +13,40 @@ import AdminLoginModal from './components/AdminLoginModal'
 import AdminDashboard from './pages/AdminDashboard'
 import { API_BASE_URL } from './api'
 import './App.css'
+
+function DocumentTitleSetter() {
+  const location = useLocation();
+
+  useEffect(() => {
+    const path = location.pathname;
+    let title = 'Oregon Engineering & Manufacturing';
+
+    if (path === '/') {
+      title = 'Home - Oregon Engineering & Manufacturing';
+    } else if (path.startsWith('/careers')) {
+      title = 'Careers - Oregon Engineering & Manufacturing';
+    } else if (path.startsWith('/offer-verification')) {
+      title = 'Offer Verification - Oregon Engineering & Manufacturing';
+    } else if (path.startsWith('/about')) {
+      title = 'About Us - Oregon Engineering & Manufacturing';
+    } else if (path.startsWith('/materials')) {
+      title = 'Materials - Oregon Engineering & Manufacturing';
+    } else if (path.startsWith('/industries')) {
+      title = 'Industries - Oregon Engineering & Manufacturing';
+    } else if (path.startsWith('/capabilities')) {
+      title = 'Capabilities - Oregon Engineering & Manufacturing';
+    } else if (path.startsWith('/services/')) {
+      const serviceName = path.split('/').pop().replace(/-/g, ' ');
+      title = `${serviceName.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ')} - Oregon Engineering & Manufacturing`;
+    } else if (path.startsWith('/admin')) {
+      title = 'Admin Dashboard - Oregon Engineering & Manufacturing';
+    }
+
+    document.title = title;
+  }, [location]);
+
+  return null;
+}
 
 function App() {
   const [showSplash, setShowSplash] = useState(true)
@@ -61,6 +95,7 @@ function App() {
       )}
 
       <BrowserRouter>
+        <DocumentTitleSetter />
         <div className="app-container">
           {authStatus !== 'checking' && !isAdminAuthenticated && <Navbar onAdminClick={() => setShowAdminLogin(true)} />}
           <IndustrialCanvas />
