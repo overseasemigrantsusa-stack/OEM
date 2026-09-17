@@ -21,6 +21,17 @@
   animation: admin-modal-in 0.3s ease both;
 }
 
+.admin-character {
+  position: absolute;
+  top: -65px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 70px;
+  z-index: 10;
+  pointer-events: none;
+}
+
 .admin-modal__close {
   position: absolute;
   top: 14px;

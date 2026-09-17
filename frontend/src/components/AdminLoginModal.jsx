@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../api';
 import './AdminLoginModal.css';
@@ -21,6 +21,34 @@ export default function AdminLoginModal({ onClose, onSuccess }) {
       document.body.style.overflow = '';
     };
   }, [onClose]);
+
+  const [pupilTransform, setPupilTransform] = useState('translate(0px, 0px)');
+  const characterRef = useRef(null);
+
+  useEffect(() => {
+    const handleMouseMove = (event) => {
+      if (!characterRef.current) return;
+      const rect = characterRef.current.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      
+      const dx = event.clientX - cx;
+      const dy = event.clientY - cy;
+      const angle = Math.atan2(dy, dx);
+      
+      const maxDistance = Math.hypot(window.innerWidth / 2, window.innerHeight / 2);
+      const dist = Math.min(Math.hypot(dx, dy) / (maxDistance * 0.15), 1);
+      
+      const maxMove = 4;
+      const moveX = Math.cos(angle) * maxMove * dist;
+      const moveY = Math.sin(angle) * maxMove * dist;
+      
+      setPupilTransform(`translate(${moveX}px, ${moveY}px)`);
+    };
+    
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
+  }, []);
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -46,6 +74,22 @@ export default function AdminLoginModal({ onClose, onSuccess }) {
   return (
     <div className="admin-modal-backdrop" role="presentation" onClick={onClose}>
       <section className="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-login-title" onClick={(event) => event.stopPropagation()}>
+        <div className="admin-character" ref={characterRef}>
+          <svg width="70" height="70" viewBox="0 0 100 100" fill="none">
+            <rect x="20" y="30" width="60" height="65" rx="12" fill="#1a1a1a" stroke="#cc1f1f" strokeWidth="3" />
+            <path d="M40 20 L40 30 M60 20 L60 30" stroke="#cc1f1f" strokeWidth="3" />
+            <circle cx="40" cy="20" r="3" fill="#e02020" />
+            <circle cx="60" cy="20" r="3" fill="#e02020" />
+            
+            <circle cx="35" cy="55" r="9" fill="#fff" stroke="#cc1f1f" strokeWidth="1.5" />
+            <circle cx="65" cy="55" r="9" fill="#fff" stroke="#cc1f1f" strokeWidth="1.5" />
+            
+            <circle cx="35" cy="55" r="4" fill="#111" style={{ transform: pupilTransform }} />
+            <circle cx="65" cy="55" r="4" fill="#111" style={{ transform: pupilTransform }} />
+            
+            <path d="M40 75 Q50 82 60 75" stroke="#cc1f1f" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+          </svg>
+        </div>
         <button type="button" className="admin-modal__close" onClick={onClose} aria-label="Close admin login">&times;</button>
         <span className="admin-modal__eyebrow">OEM CONTROL CENTER</span>
         <h2 id="admin-login-title">Admin login</h2>
