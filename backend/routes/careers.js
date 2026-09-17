@@ -6,13 +6,19 @@ const router = express.Router();
 const JobApplication = require('../models/JobApplication');
 
 const uploadDirectory = path.join(__dirname, '..', 'uploads', 'cvs');
-fs.mkdirSync(uploadDirectory, { recursive: true });
+const isVercel = Boolean(process.env.VERCEL);
+
+if (!isVercel && !fs.existsSync(uploadDirectory)) {
+  fs.mkdirSync(uploadDirectory, { recursive: true });
+}
 
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: uploadDirectory,
-    filename: (req, file, callback) => callback(null, `${Date.now()}-${file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_')}`),
-  }),
+  storage: isVercel
+    ? multer.memoryStorage()
+    : multer.diskStorage({
+        destination: uploadDirectory,
+        filename: (req, file, callback) => callback(null, `${Date.now()}-${file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_')}`),
+      }),
   limits: { fileSize: 5 * 1024 * 1024 },
   fileFilter: (req, file, callback) => {
     const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
@@ -58,7 +64,7 @@ router.post('/apply', upload.single('cv'), async (req, res) => {
           position,
           experience,
           message,
-          resumeUrl: req.file.path,
+          resumeUrl: req.file.path || '',
         });
       } catch (error) {
         if (error.code !== 11000 || !error.keyPattern?.registrationNumber) {
