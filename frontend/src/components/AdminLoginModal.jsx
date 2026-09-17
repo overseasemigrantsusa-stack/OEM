@@ -9,6 +9,7 @@ export default function AdminLoginModal({ onClose, onSuccess }) {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isPasswordFocused, setIsPasswordFocused] = useState(false);
 
   useEffect(() => {
     const handleEscape = (event) => {
@@ -88,6 +89,14 @@ export default function AdminLoginModal({ onClose, onSuccess }) {
             <circle cx="65" cy="55" r="4" fill="#111" style={{ transform: pupilTransform }} />
             
             <path d="M40 75 Q50 82 60 75" stroke="#cc1f1f" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+            
+            <g style={{
+              transform: isPasswordFocused ? 'translate(0px, -23px)' : 'translate(0px, 12px)',
+              transition: 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)'
+            }}>
+              <rect x="25" y="70" width="18" height="14" rx="7" fill="#cc1f1f" />
+              <rect x="57" y="70" width="18" height="14" rx="7" fill="#cc1f1f" />
+            </g>
           </svg>
         </div>
         <button type="button" className="admin-modal__close" onClick={onClose} aria-label="Close admin login">&times;</button>
@@ -98,7 +107,7 @@ export default function AdminLoginModal({ onClose, onSuccess }) {
           <label htmlFor="admin-email">Email address</label>
           <input id="admin-email" type="email" autoComplete="username" value={email} onChange={(event) => { setEmail(event.target.value); setError(''); }} placeholder="Enter Email" required />
           <label htmlFor="admin-password">Password</label>
-          <input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => { setPassword(event.target.value); setError(''); }} placeholder="Enter password" required />
+          <input id="admin-password" type="password" autoComplete="current-password" value={password} onChange={(event) => { setPassword(event.target.value); setError(''); }} onFocus={() => setIsPasswordFocused(true)} onBlur={() => setIsPasswordFocused(false)} placeholder="Enter password" required />
           {error && <p className="admin-modal__error" role="alert">{error}</p>}
           <button type="submit" className="admin-modal__submit" disabled={isLoading}>{isLoading ? 'Signing in...' : 'Access dashboard'} <span aria-hidden="true">→</span></button>
         </form>
