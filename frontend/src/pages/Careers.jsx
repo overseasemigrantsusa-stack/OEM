@@ -303,9 +303,9 @@ export default function Careers() {
 
       const data = await res.json();
 
-      if (data.success) {
+      if (res.ok && data.success === true) {
         setFormState('success');
-        setFormMessage('Please Email Us to Our HR Team at careers@oregonem.com');
+        setFormMessage(data.message || 'Your application has been submitted successfully.');
         setFormData({
           firstName: '',
           lastName: '',
@@ -639,7 +639,7 @@ export default function Careers() {
 
             <div className="form-right">
               {formState === 'success' ? (
-                <div className="success-state">
+                <div className="success-state" role="status" aria-live="polite">
                   <div className="success-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
