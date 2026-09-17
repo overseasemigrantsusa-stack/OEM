@@ -34,7 +34,7 @@ async function createRegistrationNumber() {
   return `OEM-${String(nextSequence).padStart(4, '0')}-${year}`;
 }
 
-router.post('/apply', handleUpload, async (req, res) => {
+router.post(['/apply', '/apply/'], handleUpload, async (req, res) => {
   try {
     const { firstName, lastName, passportNumber, email, phone, position, experience, message } = req.body;
     if (!firstName || !lastName || !passportNumber || !email || !phone || !position || !experience || !req.file) {
