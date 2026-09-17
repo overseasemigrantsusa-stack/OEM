@@ -18,6 +18,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.use('/api/careers', careersRouter);
+app.use('/careers', careersRouter);
 app.use('/api/admin', adminRouter);
 
 app.get('/api/health', (req, res) => {
