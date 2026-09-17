@@ -1252,32 +1252,34 @@
   }
 
   .featured-grid {
-    min-height: 290px;
-    padding: 0 8px;
+    min-height: 230px;
+    padding: 0 4px;
   }
 
   .featured-card {
-    width: 145px;
-    height: 245px;
+    width: 110px;
+    height: 190px;
   }
 
-  .featured-card + .featured-card { margin-left: -45px; }
+  .featured-card + .featured-card { margin-left: -65px; }
 
   .featured-card-content {
-    padding: 11px 12px;
+    padding: 8px 10px;
   }
 
   .featured-card h3 {
-    font-size: 12px;
+    font-size: 10px;
+    margin: 3px 18px 0 0;
   }
 
   .featured-card-kicker,
   .featured-card-type {
-    font-size: 7px;
+    font-size: 6px;
+    padding: 4px 6px;
   }
 
   .featured-card-art {
-    height: 185px;
+    height: 140px;
   }
 
   .glass-panel {
