@@ -274,6 +274,15 @@
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 36px;
+    text-align: center;
+  }
+
+  .footer-col-list {
+    align-items: center;
+  }
+
+  .footer-contact-list li {
+    justify-content: center;
   }
 
   .footer-brand-desc {
