@@ -180,14 +180,14 @@
   line-height: 1.5;
 }
 
-.verification-modal-backdrop { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 24px; background: rgba(0, 0, 0, .82); backdrop-filter: blur(8px); animation: verification-modal-fade .25s ease both; }
-.verification-modal { position: relative; width: min(100%, 760px); max-height: calc(100vh - 48px); overflow: auto; padding: 42px 18px 18px; border: 1px solid rgba(224, 32, 32, .55); border-radius: 12px; background: #101010; box-shadow: 0 24px 80px rgba(0, 0, 0, .65); animation: verification-modal-in .35s cubic-bezier(.2, .8, .2, 1) both; }
+.verification-modal-backdrop { position: fixed; inset: 0; z-index: 10000; display: grid; place-items: center; padding: 92px 20px 24px; background: rgba(0, 0, 0, .82); backdrop-filter: blur(8px); animation: verification-modal-fade .25s ease both; }
+.verification-modal { position: relative; width: min(100%, 640px); max-height: calc(100vh - 116px); overflow: auto; padding: 38px 14px 14px; border: 1px solid rgba(224, 32, 32, .55); border-radius: 12px; background: #101010; box-shadow: 0 24px 80px rgba(0, 0, 0, .65); animation: verification-modal-in .35s cubic-bezier(.2, .8, .2, 1) both; }
 .verification-modal-label { position: absolute; top: 16px; left: 20px; color: #76d79a; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
 .verification-modal-brand { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: #fff; }
 .verification-modal-brand img { width: 38px; height: 38px; object-fit: contain; }
 .verification-modal-brand strong { font-size: 14px; letter-spacing: .4px; }
 .verification-modal-brand strong span { color: #e02020; }
-.verification-card-image { display: block; width: 100%; height: auto; border-radius: 5px; }
+.verification-card-image { display: block; width: 100%; max-height: calc(100vh - 190px); height: auto; object-fit: contain; border-radius: 5px; }
 .verification-modal-close { position: absolute; top: 9px; right: 13px; width: 30px; height: 30px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 50%; background: transparent; color: rgba(255, 255, 255, .72); cursor: pointer; font-size: 22px; line-height: 1; }
 .verification-modal-close:hover { border-color: #e02020; background: rgba(204, 31, 31, .18); color: #fff; }
 @keyframes verification-modal-fade { from { opacity: 0; } to { opacity: 1; } }
