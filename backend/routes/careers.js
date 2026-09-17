@@ -6,7 +6,7 @@ const JobApplication = require('../models/JobApplication');
 const storage = multer.memoryStorage();
 const upload = multer({
   storage,
-  limits: { fileSize: 4.5 * 1024 * 1024 },
+  limits: { fileSize: 4 * 1024 * 1024 },
   fileFilter: (req, file, callback) => {
     const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
     callback(null, allowedTypes.includes(file.mimetype));
