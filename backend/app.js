@@ -5,10 +5,10 @@ const careersRouter = require('./routes/careers');
 const adminRouter = require('./routes/admin');
 
 const app = express();
-app.use(cors({ origin: '*', credentials: true }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+app.use(cors({ origin: '*', credentials: true }));
 app.use('/api/careers', careersRouter);
 app.use('/api/admin', adminRouter);
 
