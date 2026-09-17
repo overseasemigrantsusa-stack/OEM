@@ -6,7 +6,7 @@ const JobApplication = require('../models/JobApplication');
 const storage = multer.memoryStorage();
 const upload = multer({
   storage,
-  limits: { fileSize: 4 * 1024 * 1024 },
+  limits: { fileSize: 4.5 * 1024 * 1024 },
   fileFilter: (req, file, callback) => {
     const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
     callback(null, allowedTypes.includes(file.mimetype));
@@ -15,7 +15,7 @@ const upload = multer({
 
 const handleUpload = (req, res, next) => {
   upload.single('cv')(req, res, (error) => {
-    if (error) return res.status(500).json({ error: error.message });
+    if (error) return res.status(500).json({ success: false, error: error.message });
     return next();
   });
 };
@@ -83,8 +83,8 @@ router.post('/apply', handleUpload, async (req, res) => {
       },
     });
   } catch (error) {
-    console.error('Application submission error:', error.message);
-    return res.status(500).json({ error: error.message });
+    console.error('Submit Error:', error);
+    return res.status(500).json({ success: false, error: error.message });
   }
 });
 
