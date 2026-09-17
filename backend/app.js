@@ -1,6 +1,6 @@
 const express = require('express');
 const cors = require('cors');
-const mongoose = require('mongoose');
+const connectDB = require('./config/db');
 
 const careersRouter = require('./routes/careers');
 const adminRouter = require('./routes/admin');
@@ -18,22 +18,9 @@ app.options(/.*/, cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-let connectionPromise;
-const connectToDatabase = () => {
-  if (mongoose.connection.readyState === 1) return Promise.resolve();
-  if (!connectionPromise) {
-    const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
-    connectionPromise = mongoose.connect(mongoUri).catch((error) => {
-      connectionPromise = undefined;
-      throw error;
-    });
-  }
-  return connectionPromise;
-};
-
 app.use(async (req, res, next) => {
   try {
-    await connectToDatabase();
+    await connectDB();
     next();
   } catch (error) {
     console.error('MongoDB connection failed:', error.message);
