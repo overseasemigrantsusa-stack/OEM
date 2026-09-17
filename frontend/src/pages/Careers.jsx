@@ -298,6 +298,7 @@ export default function Careers() {
       });
       const res = await fetch(`${API_BASE_URL}/api/careers/apply`, {
         method: 'POST',
+        cache: 'no-store',
         body: requestData,
       });
 
