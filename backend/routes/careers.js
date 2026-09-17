@@ -3,14 +3,22 @@ const multer = require('multer');
 const router = express.Router();
 const JobApplication = require('../models/JobApplication');
 
+const storage = multer.memoryStorage();
 const upload = multer({
-  storage: multer.memoryStorage(),
-  limits: { fileSize: 5 * 1024 * 1024 },
+  storage,
+  limits: { fileSize: 4 * 1024 * 1024 },
   fileFilter: (req, file, callback) => {
     const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
     callback(null, allowedTypes.includes(file.mimetype));
   },
 });
+
+const handleUpload = (req, res, next) => {
+  upload.single('cv')(req, res, (error) => {
+    if (error) return res.status(500).json({ error: error.message });
+    return next();
+  });
+};
 
 async function createRegistrationNumber() {
   const year = new Date().getFullYear();
@@ -26,7 +34,7 @@ async function createRegistrationNumber() {
   return `OEM-${String(nextSequence).padStart(4, '0')}-${year}`;
 }
 
-router.post('/apply', upload.single('cv'), async (req, res) => {
+router.post('/apply', handleUpload, async (req, res) => {
   try {
     const { firstName, lastName, passportNumber, email, phone, position, experience, message } = req.body;
     if (!firstName || !lastName || !passportNumber || !email || !phone || !position || !experience || !req.file) {
@@ -76,7 +84,7 @@ router.post('/apply', upload.single('cv'), async (req, res) => {
     });
   } catch (error) {
     console.error('Application submission error:', error.message);
-    return res.status(500).json({ success: false, message: 'Server error. Please try again later.' });
+    return res.status(500).json({ error: error.message });
   }
 });
 
