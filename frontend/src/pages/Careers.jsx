@@ -320,7 +320,7 @@ export default function Careers() {
         setActiveJob(null);
       } else {
         setFormState('error');
-        setFormMessage(data.message || 'Something went wrong. Please try again.');
+        setFormMessage(data.message || data.error || 'Something went wrong. Please try again.');
       }
     } catch {
       setFormState('error');
