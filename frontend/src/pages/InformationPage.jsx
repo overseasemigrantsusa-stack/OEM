@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import About from './About';
+import Materials from './Materials';
 import './InformationPage.css';
 
 const pageContent = {
@@ -233,6 +234,9 @@ function AstronautDoodle() {
 export default function InformationPage({ page }) {
   if (page === 'about') {
     return <About />;
+  }
+  if (page === 'materials') {
+    return <Materials />;
   }
 
   const content = pageContent[page];

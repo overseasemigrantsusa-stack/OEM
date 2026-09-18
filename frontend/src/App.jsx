@@ -5,6 +5,7 @@ import Careers from './pages/Careers'
 import OfferVerification from './pages/OfferVerification'
 import InformationPage from './pages/InformationPage'
 import About from './pages/About'
+import Materials from './pages/Materials'
 import ServiceDetail from './pages/ServiceDetail'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -106,7 +107,7 @@ function App() {
               <Route path="/careers" element={<Careers />} />
               <Route path="/offer-verification" element={<OfferVerification />} />
               <Route path="/about" element={<About />} />
-              <Route path="/materials" element={<InformationPage page="materials" />} />
+              <Route path="/materials" element={<Materials />} />
               <Route path="/industries" element={<InformationPage page="industries" />} />
               <Route path="/capabilities" element={<InformationPage page="capabilities" />} />
               <Route path="/services/cnc-plastic-routing" element={<ServiceDetail service="cnc-plastic-routing" />} />
