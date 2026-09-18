@@ -668,7 +668,7 @@ export default function Careers() {
                         id="firstName"
                         name="firstName"
                         type="text"
-                        placeholder="John"
+                        placeholder="Enter your first name"
                         value={formData.firstName}
                         onChange={handleChange}
                         required
@@ -681,7 +681,7 @@ export default function Careers() {
                         id="lastName"
                         name="lastName"
                         type="text"
-                        placeholder="Doe"
+                        placeholder="Enter your last name"
                         value={formData.lastName}
                         onChange={handleChange}
                         required
