@@ -14,6 +14,7 @@ export default function AdminDashboard({ onLogout }) {
   const [isEditing, setIsEditing] = useState(false);
   const [editStatus, setEditStatus] = useState('idle');
   const [copiedRegistration, setCopiedRegistration] = useState(null);
+  const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
 
   const [activeTab, setActiveTab] = useState('applications');
   const [settingsForm, setSettingsForm] = useState({ newEmail: '', currentPassword: '', newPassword: '' });
@@ -208,7 +209,7 @@ export default function AdminDashboard({ onLogout }) {
           </div>
         </div>
         <div className="admin-header__actions">
-          <button type="button" className="btn-logout" onClick={handleLogout}>
+          <button type="button" className="btn-logout" onClick={() => setShowLogoutConfirm(true)}>
             <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
             Log out
           </button>
@@ -493,6 +494,27 @@ export default function AdminDashboard({ onLogout }) {
           </div>
         </div>
       )}
+      {/* Logout Confirmation Modal */}
+      {showLogoutConfirm && (
+        <div className="modal-overlay">
+          <div className="modal-backdrop" onClick={() => setShowLogoutConfirm(false)}></div>
+          <div className="modal-dialog logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
+            <div className="modal-body">
+              <div className="logout-icon-wrapper">
+                <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+              </div>
+              <h2 id="logout-modal-title" className="logout-modal-title">Confirm Logout</h2>
+              <p className="logout-modal-text">Are you sure you want to end your secure session?</p>
+              
+              <div className="logout-modal-actions">
+                <button type="button" className="btn-secondary" onClick={() => setShowLogoutConfirm(false)}>Cancel</button>
+                <button type="button" className="btn-danger" onClick={handleLogout}>Yes, Log Out</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }
