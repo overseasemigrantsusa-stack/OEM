@@ -194,6 +194,15 @@
   transform: translateX(-50%) rotate(45deg);
 }
 
+.navbar__dropdown-menu::after {
+  content: '';
+  position: absolute;
+  top: -15px;
+  left: 0;
+  width: 100%;
+  height: 15px;
+}
+
 .navbar__dropdown:hover .navbar__dropdown-menu,
 .navbar__dropdown:focus-within .navbar__dropdown-menu {
   opacity: 1;
