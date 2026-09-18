@@ -98,86 +98,108 @@ function FeaturedProjectCard({ project, index }) {
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   TESTIMONIALS — LIGHTWEIGHT CSS FADE SLIDER
+   TESTIMONIALS — CLEAN LIGHT SWIPE CAROUSEL
    ───────────────────────────────────────────────────────────────── */
 
 const TESTIMONIALS = [
-  { quote: "Oregon Engineering delivered 1,200 PEEK bracket assemblies with zero rejects. Their CMM documentation passed our full AS9100 audit without a single finding.", author: "Marcus Vance", role: "VP of Manufacturing Operations", company: "AeroTech Defense Systems", tag: "5-Axis PEEK Machining", metric: "100% Quality Yield", initials: "MV", color: "#e02020" },
-  { quote: "Polymer machining and extrusion welding expertise that is unmatched in the Northwest. Our fluoropolymer manifolds held ±0.0008\" tolerances under aggressive acid cycling.", author: "Dr. Elena Rostova", role: "Lead Equipment Architect", company: "Pacific Semi Instruments", tag: "Fluoropolymer Wet Benches", metric: "±0.0008\" Tolerances", initials: "ER", color: "#7c3aed" },
-  { quote: "Emergency shutdown — UHMW star wheels needed fast. OEM had parts on our floor in 36 hours from initial CAD review. That kind of response is extremely rare.", author: "David Chen", role: "Plant Maintenance Director", company: "Cascade Food & Dairy", tag: "FDA UHMW Wear Rails", metric: "36-Hr Emergency Delivery", initials: "DC", color: "#059669" },
-  { quote: "Their DFM feedback cut 18% from our tooling costs. Thermoformed ABS cowlings arrived trimmed to spec and chassis-ready with absolutely zero rework needed.", author: "Sarah Jenkins", role: "Principal Mechanical Engineer", company: "Apex Robotics & Automation", tag: "Thermoformed ABS Housings", metric: "-18% Tooling Cost", initials: "SJ", color: "#d97706" },
+  { quote: "Oregon Engineering delivered 1,200 PEEK bracket assemblies with zero rejects. Their CMM documentation passed our full AS9100 audit without a single finding.", author: "Marcus Vance", role: "VP of Manufacturing Operations", company: "AeroTech Defense Systems", tag: "5-Axis PEEK Machining", metric: "100% Quality Yield", initials: "MV", color: "#3b82f6" },
+  { quote: "Polymer machining and extrusion welding expertise that is unmatched in the Northwest. Our fluoropolymer manifolds held ±0.0008\" tolerances under aggressive acid cycling.", author: "Dr. Elena Rostova", role: "Lead Equipment Architect", company: "Pacific Semi Instruments", tag: "Fluoropolymer Wet Benches", metric: "±0.0008\" Tolerances", initials: "ER", color: "#8b5cf6" },
+  { quote: "Emergency shutdown — UHMW star wheels needed fast. OEM had parts on our floor in 36 hours from initial CAD review. That kind of response is extremely rare.", author: "David Chen", role: "Plant Maintenance Director", company: "Cascade Food & Dairy", tag: "FDA UHMW Wear Rails", metric: "36-Hr Emergency Delivery", initials: "DC", color: "#10b981" },
+  { quote: "Their DFM feedback cut 18% from our tooling costs. Thermoformed ABS cowlings arrived trimmed to spec and chassis-ready with absolutely zero rework needed.", author: "Sarah Jenkins", role: "Principal Mechanical Engineer", company: "Apex Robotics & Automation", tag: "Thermoformed ABS Housings", metric: "-18% Tooling Cost", initials: "SJ", color: "#f59e0b" },
   { quote: "7 years, 15,000+ units, zero delivery failures. Oregon Engineering is a true manufacturing extension of our team — that level of reliability is extremely rare.", author: "Robert Keller", role: "Senior Procurement Manager", company: "NW Precision Systems", tag: "Delrin Gears & Bushings", metric: "7+ Year Partnership", initials: "RK", color: "#0ea5e9" },
-  { quote: "Museum-grade optical clarity on our acrylic glove boxes — bubble-free solvent joints, diamond-polished edges, and full helium leak-test verification passed first time.", author: "Michael Thorne", role: "Director of Facilities & Safety", company: "BioPharm Analytical Labs", tag: "Cleanroom Acrylic Enclosures", metric: "Zero Helium Leakage", initials: "MT", color: "#e02020" },
+  { quote: "Museum-grade optical clarity on our acrylic glove boxes — bubble-free solvent joints, diamond-polished edges, and full helium leak-test verification passed first time.", author: "Michael Thorne", role: "Director of Facilities & Safety", company: "BioPharm Analytical Labs", tag: "Cleanroom Acrylic Enclosures", metric: "Zero Helium Leakage", initials: "MT", color: "#ec4899" },
 ];
 
 function Testimonials() {
-  const [active, setActive] = useState(0);
-  const total = TESTIMONIALS.length;
+  const containerRef = useRef(null);
+  const [width, setWidth] = useState(0);
 
   useEffect(() => {
-    const id = setInterval(() => setActive(p => (p + 1) % total), 5000);
-    return () => clearInterval(id);
-  }, [total]);
-
-  const t = TESTIMONIALS[active];
+    if (containerRef.current) {
+      // Calculate the scrollable width
+      setWidth(containerRef.current.scrollWidth - containerRef.current.offsetWidth);
+    }
+  }, []);
 
   return (
-    <section className="tsl-section" id="testimonials">
-      <div className="tsl-header">
-        <span className="panel-tag">CLIENT VALIDATION</span>
-        <h2 className="panel-title" style={{ textAlign: 'center' }}>
-          Trusted by <span className="red-text">Industry Leaders.</span>
-        </h2>
-        <p className="tsl-sub">Real results from the teams that depend on us.</p>
-      </div>
+    <section className="clean-tsl-section" id="testimonials">
+      <div className="clean-tsl-container">
+        
+        {/* Header */}
+        <motion.div 
+          className="clean-tsl-header"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+        >
+          <span className="clean-tsl-tag">Client Success Stories</span>
+          <h2 className="clean-tsl-title">Trusted by industry leaders</h2>
+          <p className="clean-tsl-sub">Swipe left to discover how we deliver excellence across sectors.</p>
+        </motion.div>
 
-      {/* Active card */}
-      <div className="tsl-card-wrap">
-        <div key={active} className="tsl-card tsl-card-in">
-          {/* Accent side strip */}
-          <div className="tsl-card-strip" style={{ background: t.color }} />
+        {/* Swipe Carousel */}
+        <motion.div 
+          ref={containerRef} 
+          className="clean-tsl-carousel"
+          whileTap={{ cursor: "grabbing" }}
+        >
+          <motion.div 
+            drag="x" 
+            dragConstraints={{ right: 0, left: -width }} 
+            className="clean-tsl-inner"
+            initial={{ x: 100, opacity: 0 }}
+            whileInView={{ x: 0, opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ type: "spring", stiffness: 50, delay: 0.2 }}
+          >
+            {TESTIMONIALS.map((t, idx) => (
+              <motion.div 
+                key={idx} 
+                className="clean-tsl-card"
+                whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(0,0,0,0.08)" }}
+                transition={{ duration: 0.3 }}
+              >
+                {/* Quote Icon */}
+                <div className="clean-tsl-quote-mark" style={{ color: t.color }}>
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+                  </svg>
+                </div>
 
-          <div className="tsl-card-body">
-            {/* Stars */}
-            <div className="tsl-stars">
-              {[...Array(5)].map((_, i) => (
-                <svg key={i} viewBox="0 0 24 24" fill={t.color} width="17" height="17">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                </svg>
-              ))}
-              <span className="tsl-metric" style={{ color: t.color }}>{t.metric}</span>
-            </div>
+                {/* Text */}
+                <p className="clean-tsl-text">"{t.quote}"</p>
 
-            {/* Quote */}
-            <p className="tsl-quote">&ldquo;{t.quote}&rdquo;</p>
+                {/* Footer / Author */}
+                <div className="clean-tsl-footer">
+                  <div className="clean-tsl-author-block">
+                    <div className="clean-tsl-avatar" style={{ backgroundColor: t.color }}>
+                      {t.initials}
+                    </div>
+                    <div className="clean-tsl-author-info">
+                      <strong>{t.author}</strong>
+                      <span>{t.company}</span>
+                    </div>
+                  </div>
+                  <div className="clean-tsl-metrics">
+                    <span className="clean-tsl-badge" style={{ color: t.color, backgroundColor: `${t.color}15` }}>
+                      {t.metric}
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
+        </motion.div>
 
-            {/* Author */}
-            <div className="tsl-author">
-              <div className="tsl-avatar" style={{ background: t.color }}>{t.initials}</div>
-              <div className="tsl-author-info">
-                <strong>{t.author}</strong>
-                <span>{t.role} &bull; {t.company}</span>
-              </div>
-              <span className="tsl-tag" style={{ borderColor: `${t.color}60`, color: t.color }}>
-                {t.tag}
-              </span>
-            </div>
-          </div>
+        {/* Interaction Hint */}
+        <div className="clean-tsl-hint">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+          <span>Drag to explore</span>
         </div>
-      </div>
 
-      {/* Dot nav */}
-      <div className="tsl-dots">
-        {TESTIMONIALS.map((_, idx) => (
-          <button
-            key={idx}
-            type="button"
-            className={`tsl-dot${idx === active ? ' tsl-dot-active' : ''}`}
-            onClick={() => setActive(idx)}
-            aria-label={`Testimonial ${idx + 1}`}
-            style={idx === active ? { background: t.color, borderColor: t.color } : {}}
-          />
-        ))}
       </div>
     </section>
   );
