@@ -1348,8 +1348,386 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   TESTIMONIALS SECTION (CONTINUOUS ANIMATED LOOP)
+   TESTIMONIALS — ANIMATED AUTO-SLIDING SPOTLIGHT
    ───────────────────────────────────────────────────────────────── */
+
+.tsl-section {
+  position: relative;
+  padding: 100px 5% 90px;
+  background: rgba(12, 12, 12, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  overflow: hidden;
+  z-index: 5;
+}
+
+/* Ambient glow blob that shifts color per testimonial */
+.tsl-bg-glow {
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.12;
+  pointer-events: none;
+  transition: background 0.8s ease;
+}
+
+/* Header */
+.tsl-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 56px;
+}
+
+.tsl-sub {
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.6);
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ── Stage layout: ghost | main card | ghost ──────────────────── */
+.tsl-stage {
+  display: grid;
+  grid-template-columns: 200px 1fr 200px;
+  gap: 24px;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* ── Ghost side cards (prev/next preview) ─────────────────────── */
+.tsl-ghost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.4;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.tsl-ghost:hover {
+  opacity: 0.85;
+  transform: scale(1.04);
+}
+
+.tsl-ghost-left {
+  flex-direction: column;
+}
+
+.tsl-ghost-right {
+  flex-direction: column;
+}
+
+.tsl-ghost-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px;
+  background: rgba(22, 22, 22, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  width: 100%;
+  text-align: center;
+}
+
+.tsl-ghost-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+}
+
+.tsl-ghost-info strong {
+  display: block;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.tsl-ghost-info span {
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.tsl-ghost-arrow {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: rgba(255, 255, 255, 0.7);
+  transition: all 0.2s ease;
+}
+
+.tsl-ghost:hover .tsl-ghost-arrow {
+  border-color: rgba(255, 255, 255, 0.4);
+  color: #ffffff;
+}
+
+.tsl-ghost-arrow svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ── Main active card ──────────────────────────────────────────── */
+.tsl-main-card-wrap {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: stretch;
+}
+
+.tsl-main-card {
+  width: 100%;
+  background: rgba(20, 20, 20, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 44px 48px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.tsl-main-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(ellipse at top left, rgba(255, 255, 255, 0.03) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Giant decorative quote mark */
+.tsl-quote-mark {
+  position: absolute;
+  top: 16px;
+  right: 32px;
+  font-size: 110px;
+  line-height: 1;
+  font-family: Georgia, serif;
+  opacity: 0.15;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Stars row */
+.tsl-stars {
+  display: flex;
+  gap: 4px;
+}
+
+.tsl-stars svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Quote text */
+.tsl-quote-text {
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.92);
+  font-style: italic;
+  margin: 0;
+  flex: 1;
+  position: relative;
+  z-index: 1;
+}
+
+/* Author row */
+.tsl-author-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  flex-wrap: wrap;
+}
+
+.tsl-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 15px;
+  font-weight: 900;
+  color: #fff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+}
+
+.tsl-author-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tsl-author-text strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.tsl-author-text span {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tsl-author-text em {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.75);
+  font-style: normal;
+  font-weight: 600;
+}
+
+.tsl-metric-chip {
+  padding: 6px 14px;
+  border: 1px solid;
+  border-radius: 100px;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Tag row */
+.tsl-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.tsl-tag-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.tsl-tag-label {
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.tsl-tag-sep {
+  color: rgba(255, 255, 255, 0.25);
+}
+
+.tsl-tag-industry {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+/* Progress bar */
+.tsl-progress-bar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.tsl-progress-fill {
+  height: 100%;
+  transform-origin: left;
+  border-radius: 2px;
+}
+
+/* ── Dot navigation ────────────────────────────────────────────── */
+.tsl-dots {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 36px;
+}
+
+.tsl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tsl-dot:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.tsl-dot-active {
+  height: 8px;
+  border-radius: 100px;
+}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .tsl-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .tsl-ghost {
+    display: none;
+  }
+
+  .tsl-main-card {
+    padding: 32px 28px 28px;
+  }
+
+  .tsl-quote-text {
+    font-size: 15px;
+  }
+
+  .tsl-quote-mark {
+    font-size: 72px;
+    top: 10px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .tsl-section {
+    padding: 72px 5% 64px;
+  }
+
+  .tsl-main-card {
+    padding: 28px 20px 22px;
+  }
+
+  .tsl-author-row {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .tsl-metric-chip {
+    margin-left: 0;
+    font-size: 10.5px;
+  }
+}
+
 .home-testimonials-section {
   position: relative;
   padding: 110px 0 100px;

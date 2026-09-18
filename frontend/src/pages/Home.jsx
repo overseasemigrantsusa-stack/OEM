@@ -1,5 +1,5 @@
-import { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { useRef, useState, useEffect, useCallback } from 'react';
+import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import './Home.css';
 
@@ -98,130 +98,232 @@ function FeaturedProjectCard({ project, index }) {
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   TESTIMONIAL CARD & DATA (CONTINUOUS ANIMATED LOOP)
+   TESTIMONIALS — ANIMATED AUTO-SLIDING SPOTLIGHT
    ───────────────────────────────────────────────────────────────── */
 
-const testimonialsRow1 = [
-  {
-    quote: "Oregon Engineering delivered 1,200 complex 5-axis PEEK bracket assemblies with zero dimensional rejects across three production batches. Their CMM inspection documentation satisfied our AS9100 quality audit seamlessly.",
-    author: "Marcus Vance",
-    role: "VP of Manufacturing Operations",
-    company: "AeroTech Defense Systems",
-    industry: "Aerospace & Defense",
-    tag: "5-Axis PEEK Machining",
-    metric: "100% Quality Yield",
-    initials: "MV"
-  },
-  {
-    quote: "Their polymer machining and extrusion welding expertise is unmatched in the Northwest. The custom chemical manifold assemblies they built held tolerances down to ±0.0008\" under aggressive acid testing.",
-    author: "Dr. Elena Rostova",
-    role: "Lead Equipment Architect",
-    company: "Pacific Semi Instruments",
-    industry: "Semiconductor OEM",
-    tag: "Fluoropolymer Wet Benches",
-    metric: "±0.0008\" Tolerances",
-    initials: "ER"
-  },
-  {
-    quote: "We had an emergency line shutdown requiring custom USDA-approved UHMW star wheels and wear strips. OEM turned around the CAD review, routed the parts, and had them on our facility floor in 36 hours.",
-    author: "David Chen",
-    role: "Plant Maintenance Director",
-    company: "Cascade Food & Dairy",
-    industry: "Food Processing",
-    tag: "FDA UHMW Wear Rails",
-    metric: "36-Hr Emergency Turnaround",
-    initials: "DC"
-  },
-  {
-    quote: "The team's Design for Manufacturability (DFM) feedback shaved 18% off our tooling costs. The deep-draw ABS robot cowlings arrived flawlessly trimmed and ready for direct chassis integration.",
-    author: "Sarah Jenkins",
-    role: "Principal Mechanical Engineer",
-    company: "Apex Robotics & Automation",
-    industry: "Robotics & Automation",
-    tag: "Thermoformed ABS Housings",
-    metric: "-18% Tooling Cost",
-    initials: "SJ"
-  },
+const testimonials = [
+  { quote: "Oregon Engineering delivered 1,200 PEEK bracket assemblies with zero dimensional rejects. Their CMM inspection documentation satisfied our AS9100 audit seamlessly.", author: "Marcus Vance", role: "VP of Manufacturing Operations", company: "AeroTech Defense Systems", industry: "Aerospace & Defense", tag: "5-Axis PEEK Machining", metric: "100% Quality Yield", initials: "MV", color: "#e02020" },
+  { quote: "Their polymer machining and extrusion welding expertise is unmatched in the Pacific Northwest. Custom manifold assemblies held tolerances down to ±0.0008\" under aggressive acid testing.", author: "Dr. Elena Rostova", role: "Lead Equipment Architect", company: "Pacific Semi Instruments", industry: "Semiconductor OEM", tag: "Fluoropolymer Wet Benches", metric: "±0.0008\" Tolerances", initials: "ER", color: "#7c3aed" },
+  { quote: "Emergency line shutdown—we needed UHMW star wheels fast. OEM completed the CAD review, routed the parts, and had them on our floor in 36 hours. Remarkable responsiveness.", author: "David Chen", role: "Plant Maintenance Director", company: "Cascade Food & Dairy", industry: "Food Processing", tag: "FDA UHMW Wear Rails", metric: "36-Hr Emergency Delivery", initials: "DC", color: "#059669" },
+  { quote: "Their DFM feedback shaved 18% off our tooling costs. The thermoformed ABS robot cowlings arrived flawlessly trimmed and ready for direct chassis integration with zero rework.", author: "Sarah Jenkins", role: "Principal Mechanical Engineer", company: "Apex Robotics & Automation", industry: "Robotics & Automation", tag: "Thermoformed ABS Housings", metric: "-18% Tooling Cost", initials: "SJ", color: "#d97706" },
+  { quote: "We've partnered with Oregon Engineering for over 7 years across prototype and production runs of 15,000+ units. Their part consistency and on-time reliability have never once wavered.", author: "Robert Keller", role: "Senior Procurement Manager", company: "NW Precision Systems", industry: "Industrial OEM", tag: "Delrin Gears & Bushings", metric: "7+ Year Partnership", initials: "RK", color: "#0ea5e9" },
+  { quote: "The optical clarity on our custom acrylic glove boxes was museum-grade—bubble-free joints, diamond-polished edges, and complete helium leak-test verification. Exceptional craft.", author: "Michael Thorne", role: "Director of Facilities & Safety", company: "BioPharm Analytical Labs", industry: "Life Sciences", tag: "Cleanroom Acrylic Enclosures", metric: "Zero Helium Leakage", initials: "MT", color: "#e02020" },
 ];
 
-const testimonialsRow2 = [
-  {
-    quote: "We've partnered with Oregon Engineering for over 7 years. Whether handling single-piece prototypes or blanket purchase orders of 15,000 units, their delivery reliability and part consistency never waver.",
-    author: "Robert Keller",
-    role: "Senior Procurement Manager",
-    company: "NW Precision Systems",
-    industry: "Industrial OEM",
-    tag: "Delrin Gears & Bushings",
-    metric: "7+ Years Partnership",
-    initials: "RK"
-  },
-  {
-    quote: "The optical clarity and solvent bonding on the custom acrylic glove boxes were museum-grade. Bubble-free joints, diamond-polished edges, and complete helium leak-test verification.",
-    author: "Michael Thorne",
-    role: "Director of Facilities & Safety",
-    company: "BioPharm Analytical Labs",
-    industry: "Life Sciences",
-    tag: "Cleanroom Acrylic Enclosures",
-    metric: "Zero Helium Leakage",
-    initials: "MT"
-  },
-  {
-    quote: "Finding a shop that genuinely understands high-temperature CPVC and fluoropolymer welding at scale is rare. OEM delivered our 800-gallon acid pickling tanks ahead of deadline and right on budget.",
-    author: "Amanda Price",
-    role: "Director of Process Engineering",
-    company: "Horizon Chemical Technologies",
-    industry: "Chemical Processing",
-    tag: "CPVC & PP Tank Welding",
-    metric: "On-Time & On-Budget",
-    initials: "AP"
-  },
-  {
-    quote: "Outstanding responsiveness and craftsmanship. From large-format sheet CNC routing to tight-tolerance Delrin components, Oregon Engineering has earned their spot as our primary manufacturing partner.",
-    author: "Gregory Hall",
-    role: "Operations Lead",
-    company: "Columbia Marine Systems",
-    industry: "Marine Engineering",
-    tag: "CNC Plastic Routing",
-    metric: "Primary OEM Partner",
-    initials: "GH"
-  },
-];
+function AnimatedTestimonials() {
+  const [active, setActive] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [paused, setPaused] = useState(false);
+  const total = testimonials.length;
 
-function TestimonialCard({ item }) {
+  const goTo = useCallback((idx) => {
+    setDirection(idx > active ? 1 : -1);
+    setActive(idx);
+  }, [active]);
+
+  const next = useCallback(() => {
+    setDirection(1);
+    setActive((p) => (p + 1) % total);
+  }, [total]);
+
+  const prev = useCallback(() => {
+    setDirection(-1);
+    setActive((p) => (p - 1 + total) % total);
+  }, [total]);
+
+  useEffect(() => {
+    if (paused) return;
+    const id = setInterval(next, 5000);
+    return () => clearInterval(id);
+  }, [paused, next]);
+
+  const current = testimonials[active];
+  const prevIdx = (active - 1 + total) % total;
+  const nextIdx = (active + 1) % total;
+
+  const variants = {
+    enter: (d) => ({ opacity: 0, x: d > 0 ? 120 : -120, scale: 0.92 }),
+    center: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
+    exit: (d) => ({ opacity: 0, x: d > 0 ? -120 : 120, scale: 0.92, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }),
+  };
+
   return (
-    <div className="home-testimonial-card">
-      <div className="ht-card-top">
-        <div className="ht-stars" aria-label="5 stars">
-          {[...Array(5)].map((_, i) => (
-            <svg key={i} viewBox="0 0 24 24" fill="#ff4d4d">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+    <section
+      className="tsl-section"
+      id="testimonials"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Background accent glow tied to active color */}
+      <div className="tsl-bg-glow" style={{ background: current.color }} />
+
+      {/* Header */}
+      <motion.div
+        className="tsl-header"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.65 }}
+      >
+        <span className="panel-tag">CLIENT VALIDATION</span>
+        <h2 className="panel-title" style={{ textAlign: 'center' }}>
+          Trusted by <span className="red-text">Industry Leaders.</span>
+        </h2>
+        <p className="tsl-sub">Mission-critical results that speak for themselves.</p>
+      </motion.div>
+
+      {/* Main slider area */}
+      <div className="tsl-stage">
+        {/* Prev ghost card */}
+        <button
+          type="button"
+          className="tsl-ghost tsl-ghost-left"
+          onClick={prev}
+          aria-label="Previous testimonial"
+        >
+          <div className="tsl-ghost-card">
+            <div className="tsl-ghost-avatar" style={{ background: testimonials[prevIdx].color }}>
+              {testimonials[prevIdx].initials}
+            </div>
+            <div className="tsl-ghost-info">
+              <strong>{testimonials[prevIdx].author}</strong>
+              <span>{testimonials[prevIdx].company}</span>
+            </div>
+          </div>
+          <div className="tsl-ghost-arrow left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M15 18l-6-6 6-6" />
             </svg>
-          ))}
+          </div>
+        </button>
+
+        {/* Active card */}
+        <div className="tsl-main-card-wrap">
+          <AnimatePresence custom={direction} mode="wait">
+            <motion.div
+              key={active}
+              className="tsl-main-card"
+              custom={direction}
+              variants={variants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+            >
+              {/* Quote mark */}
+              <div className="tsl-quote-mark" style={{ color: current.color }}>&#8220;</div>
+
+              {/* Stars */}
+              <div className="tsl-stars">
+                {[...Array(5)].map((_, i) => (
+                  <motion.svg
+                    key={i}
+                    viewBox="0 0 24 24"
+                    fill={current.color}
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.2 + i * 0.06, type: 'spring', stiffness: 400 }}
+                  >
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+                  </motion.svg>
+                ))}
+              </div>
+
+              {/* Quote text */}
+              <motion.p
+                className="tsl-quote-text"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.15, duration: 0.5 }}
+              >
+                &ldquo;{current.quote}&rdquo;
+              </motion.p>
+
+              {/* Author row */}
+              <motion.div
+                className="tsl-author-row"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3, duration: 0.45 }}
+              >
+                <div className="tsl-avatar" style={{ background: current.color }}>
+                  {current.initials}
+                </div>
+                <div className="tsl-author-text">
+                  <strong>{current.author}</strong>
+                  <span>{current.role}</span>
+                  <em>{current.company}</em>
+                </div>
+                <div className="tsl-metric-chip" style={{ borderColor: current.color, color: current.color }}>
+                  {current.metric}
+                </div>
+              </motion.div>
+
+              {/* Industry tag */}
+              <motion.div
+                className="tsl-tag-row"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4, duration: 0.4 }}
+              >
+                <span className="tsl-tag-dot" style={{ background: current.color }} />
+                <span className="tsl-tag-label">{current.tag}</span>
+                <span className="tsl-tag-sep">·</span>
+                <span className="tsl-tag-industry">{current.industry}</span>
+              </motion.div>
+
+              {/* Progress bar */}
+              <div className="tsl-progress-bar">
+                <motion.div
+                  className="tsl-progress-fill"
+                  key={`prog-${active}-${paused}`}
+                  style={{ background: current.color }}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: paused ? undefined : 1 }}
+                  transition={{ duration: 5, ease: 'linear' }}
+                />
+              </div>
+            </motion.div>
+          </AnimatePresence>
         </div>
-        <span className="ht-metric-badge">{item.metric}</span>
+
+        {/* Next ghost card */}
+        <button
+          type="button"
+          className="tsl-ghost tsl-ghost-right"
+          onClick={next}
+          aria-label="Next testimonial"
+        >
+          <div className="tsl-ghost-arrow right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <path d="M9 18l6-6-6-6" />
+            </svg>
+          </div>
+          <div className="tsl-ghost-card">
+            <div className="tsl-ghost-avatar" style={{ background: testimonials[nextIdx].color }}>
+              {testimonials[nextIdx].initials}
+            </div>
+            <div className="tsl-ghost-info">
+              <strong>{testimonials[nextIdx].author}</strong>
+              <span>{testimonials[nextIdx].company}</span>
+            </div>
+          </div>
+        </button>
       </div>
 
-      <p className="ht-quote">"{item.quote}"</p>
-
-      <div className="ht-author-footer">
-        <div className="ht-avatar">{item.initials}</div>
-        <div className="ht-author-info">
-          <strong>{item.author}</strong>
-          <span>{item.role}</span>
-          <em>{item.company}</em>
-        </div>
+      {/* Dot navigation */}
+      <div className="tsl-dots">
+        {testimonials.map((t, idx) => (
+          <button
+            key={idx}
+            type="button"
+            className={`tsl-dot ${idx === active ? 'tsl-dot-active' : ''}`}
+            onClick={() => goTo(idx)}
+            aria-label={`Go to testimonial ${idx + 1}`}
+            style={idx === active ? { background: current.color, width: 28, borderColor: current.color } : {}}
+          />
+        ))}
       </div>
-
-      <div className="ht-project-tag">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-          <path d="m9 12 2 2 4-4" />
-          <circle cx="12" cy="12" r="10" />
-        </svg>
-        <span>{item.tag}</span>
-        <span className="ht-industry-dot">•</span>
-        <span className="ht-industry-name">{item.industry}</span>
-      </div>
-    </div>
+    </section>
   );
 }
 
@@ -529,67 +631,7 @@ export default function Home() {
           </div>
         </motion.section>
 
-        {/* ── TESTIMONIALS (CONTINUOUS ANIMATED LOOP) ─────── */}
-        <section className="home-testimonials-section" id="testimonials">
-          <div className="testimonials-header-wrap">
-            <motion.div
-              className="testimonials-header"
-              initial={{ opacity: 0, y: 35 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.7 }}
-            >
-              <span className="panel-tag">CLIENT TRUST &amp; VALIDATION</span>
-              <h2 className="panel-title" style={{ textAlign: 'center' }}>
-                Engineered Trust. <span className="red-text">Proven Results.</span>
-              </h2>
-              <p className="testimonials-sub">
-                See why engineering leads, plant managers, and procurement directors trust
-                Oregon Engineering &amp; Manufacturing for their mission-critical components.
-              </p>
-
-              <div className="testimonials-trust-bar">
-                <div className="trust-pill">
-                  <span className="trust-star-icon">★</span>
-                  <strong>4.98 / 5.0</strong>
-                  <span>Client Rating</span>
-                </div>
-                <div className="trust-dot-divider" />
-                <div className="trust-pill">
-                  <strong>15,000+</strong>
-                  <span>Precision Deliveries</span>
-                </div>
-                <div className="trust-dot-divider" />
-                <div className="trust-pill">
-                  <strong>99.8%</strong>
-                  <span>On-Time QC Pass</span>
-                </div>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Marquee Loop Track 1 (Sliding Left) */}
-          <div className="testimonials-marquee-container" aria-label="Customer reviews sliding left">
-            <div className="marquee-track marquee-track-left">
-              {[...testimonialsRow1, ...testimonialsRow1].map((item, idx) => (
-                <TestimonialCard key={`row1-${idx}`} item={item} />
-              ))}
-            </div>
-          </div>
-
-          {/* Marquee Loop Track 2 (Sliding Right) */}
-          <div className="testimonials-marquee-container" aria-label="Customer reviews sliding right">
-            <div className="marquee-track marquee-track-right">
-              {[...testimonialsRow2, ...testimonialsRow2].map((item, idx) => (
-                <TestimonialCard key={`row2-${idx}`} item={item} />
-              ))}
-            </div>
-          </div>
-
-          <div className="testimonials-hint">
-            <span>Hover over any review to pause the stream</span>
-          </div>
-        </section>
+        <AnimatedTestimonials />
 
         {/* ── CTA ──────────────────────────────────────────── */}
         <motion.section
