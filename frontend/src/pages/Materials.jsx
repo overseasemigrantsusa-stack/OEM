@@ -596,65 +596,6 @@ export default function Materials() {
       </section>
 
 
-      {/* ── 5. PLASTIC MACHINING ADVISORY GUIDE ───────────────────────── */}
-      <section className="materials-advisory-section">
-        <div className="materials-container">
-          <div className="advisory-box">
-            <div className="advisory-intro">
-              <span className="section-eyebrow">ENGINEERING INSIGHT</span>
-              <h2>Why Plastic Machining Demands Specialist Knowledge</h2>
-              <p>
-                Machining polymers is not the same as machining metal. Plastics expand at 5 to 10 times
-                the rate of steel, hold thermal stress from extrusion, and soften rapidly under improper
-                tool friction.
-              </p>
-            </div>
-
-            <div className="advisory-cards-grid">
-              <div className="advisory-card">
-                <div className="advisory-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
-                  </svg>
-                </div>
-                <h3>Thermal Expansion Compensation</h3>
-                <p>
-                  Polymers have high thermal expansion coefficients. We calculate ambient and machining
-                  temperatures into our CNC programming to guarantee parts measure to spec on your assembly floor.
-                </p>
-              </div>
-
-              <div className="advisory-card">
-                <div className="advisory-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <line x1="12" y1="8" x2="12" y2="12" />
-                    <line x1="12" y1="16" x2="12.01" y2="16" />
-                  </svg>
-                </div>
-                <h3>Stress Relief &amp; Annealing</h3>
-                <p>
-                  Heavy hogging or deep pocketing relieves internal stresses, causing parts to warp.
-                  We offer thermal annealing cycles to normalize internal polymer tension before final critical cuts.
-                </p>
-              </div>
-
-              <div className="advisory-card">
-                <div className="advisory-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                  </svg>
-                </div>
-                <h3>Polished Flute Polymer Tooling</h3>
-                <p>
-                  Standard metal end mills cause plastic chips to melt and re-weld. We utilize single and
-                  double 'O' flute polished carbide cutters that evacuate chips cleanly for optical, burr-free edges.
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* ── 6. CLOSING CTA BANNER ─────────────────────────────────────── */}
       <section className="materials-cta-section">
