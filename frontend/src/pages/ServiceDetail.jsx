@@ -50,16 +50,12 @@ export default function ServiceDetail({ service }) {
 
   return (
     <main className="information-page service-detail-page">
-      <section className="information-hero">
-        <div className="information-container">
-          <p className="information-eyebrow">Services / Plastics</p>
-          <h1>{content.title}</h1>
-          <p className="information-intro">{content.intro}</p>
-          <div className="service-visual">
-            <img src={content.image} alt={`${content.title} industrial work`} />
-            <div className="service-visual-label"><span className="service-pulse" />Production capability</div>
-          </div>
-        </div>
+      <section 
+        className="unified-hero" 
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80')" }}
+      >
+        <div className="unified-hero-overlay" />
+        <h1>{content.title}</h1>
       </section>
       <section className="information-body">
         <div className="information-container service-page-content">
