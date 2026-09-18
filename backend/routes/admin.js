@@ -127,6 +127,57 @@ router.get('/applications/:id/cv', authenticateAdmin, async (req, res) => {
   }
 });
 
+async function createAdminRegistrationNumber() {
+  const year = new Date().getFullYear();
+  const pattern = new RegExp(`^OEM-\\d{4}-${year}$`);
+  const latest = await JobApplication.findOne({ registrationNumber: pattern })
+    .sort({ registrationNumber: -1 })
+    .select('registrationNumber')
+    .lean();
+  const latestSequence = latest ? Number(latest.registrationNumber.split('-')[1]) : 0;
+  const nextSequence = latestSequence + 1;
+  if (nextSequence > 9999) throw new Error('Registration number limit reached');
+  return `OEM-${String(nextSequence).padStart(4, '0')}-${year}`;
+}
+
+router.post('/applications', authenticateAdmin, async (req, res) => {
+  try {
+    const NA = 'Not Available';
+    const { firstName, lastName, passportNumber, email, phone, position, experience, message } = req.body;
+
+    // Use "Not Available" for any missing field
+    const passportRaw = passportNumber ? String(passportNumber).trim().toUpperCase() : null;
+
+    let application;
+    for (let attempt = 0; attempt < 5 && !application; attempt += 1) {
+      try {
+        application = await JobApplication.create({
+          registrationNumber: await createAdminRegistrationNumber(),
+          firstName: firstName ? String(firstName).trim() : NA,
+          lastName: lastName ? String(lastName).trim() : NA,
+          passportNumber: passportRaw || `NA-${Date.now()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
+          email: email ? String(email).trim().toLowerCase() : NA,
+          phone: phone ? String(phone).trim() : NA,
+          position: position ? String(position).trim() : NA,
+          experience: experience ? String(experience).trim() : NA,
+          message: message ? String(message).trim() : '',
+          resumeUrl: '',
+          resumeName: '',
+          resumeMimeType: '',
+        });
+      } catch (error) {
+        if (error.code !== 11000 || !error.keyPattern?.registrationNumber) throw error;
+      }
+    }
+
+    if (!application) throw new Error('Unable to create a unique registration number');
+    return res.status(201).json({ success: true, message: 'Application created successfully.', data: application });
+  } catch (error) {
+    console.error('Admin create application error:', error);
+    return res.status(500).json({ success: false, message: 'Unable to create application.' });
+  }
+});
+
 router.patch('/applications/:id', authenticateAdmin, async (req, res) => {
   try {
     const allowedFields = ['firstName', 'lastName', 'passportNumber', 'email', 'phone', 'position', 'experience', 'message', 'status'];

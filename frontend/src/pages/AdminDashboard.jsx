@@ -21,6 +21,11 @@ export default function AdminDashboard({ onLogout }) {
   const [settingsStatus, setSettingsStatus] = useState('idle');
   const [settingsMessage, setSettingsMessage] = useState('');
 
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [addForm, setAddForm] = useState({ firstName: '', lastName: '', passportNumber: '', email: '', phone: '', position: '', experience: '', message: '' });
+  const [addStatus, setAddStatus] = useState('idle');
+  const [addError, setAddError] = useState('');
+
   const handleSettingsUpdate = async (e) => {
     e.preventDefault();
     setSettingsStatus('loading');
@@ -40,6 +45,37 @@ export default function AdminDashboard({ onLogout }) {
     } catch (error) {
       setSettingsStatus('error');
       setSettingsMessage(error.message);
+    }
+  };
+
+  const openAddModal = () => {
+    setAddForm({ firstName: '', lastName: '', passportNumber: '', email: '', phone: '', position: '', experience: '', message: '' });
+    setAddStatus('idle');
+    setAddError('');
+    setShowAddModal(true);
+  };
+
+  const handleAddApplication = async (e) => {
+    e.preventDefault();
+    setAddStatus('loading');
+    setAddError('');
+    const token = localStorage.getItem('oem_admin_token');
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/admin/applications`, {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(addForm),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || 'Failed to create application');
+      setAddStatus('success');
+      setShowAddModal(false);
+      loadApplications();
+      const statsToken = localStorage.getItem('oem_admin_token');
+      fetch(`${API_BASE_URL}/api/admin/stats`, { headers: { Authorization: `Bearer ${statsToken}` } }).then((r) => r.json()).then((res) => { if (res.success) setStats(res.data); });
+    } catch (error) {
+      setAddStatus('error');
+      setAddError(error.message);
     }
   };
 
@@ -285,6 +321,10 @@ export default function AdminDashboard({ onLogout }) {
                   <input value={search} onChange={(event) => setSearch(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && loadApplications()} placeholder="Search by name, email or ID..." aria-label="Search applications" />
                 </div>
                 <button type="button" className="btn-primary" onClick={() => loadApplications()}>Search</button>
+                <button type="button" className="btn-add-application" onClick={openAddModal}>
+                  <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                  Add Application
+                </button>
               </div>
             </div>
 
@@ -494,6 +534,74 @@ export default function AdminDashboard({ onLogout }) {
           </div>
         </div>
       )}
+      {/* Add Application Modal */}
+      {showAddModal && (
+        <div className="modal-overlay">
+          <div className="modal-backdrop" onClick={() => setShowAddModal(false)}></div>
+          <div className="modal-dialog add-app-modal" role="dialog" aria-modal="true" aria-labelledby="add-app-modal-title">
+            <div className="modal-content">
+              <header className="modal-header">
+                <div>
+                  <span className="modal-eyebrow">Admin Entry</span>
+                  <h2 id="add-app-modal-title">Add Application</h2>
+                </div>
+                <div className="modal-actions">
+                  <button type="button" className="btn-icon" onClick={() => setShowAddModal(false)} aria-label="Close">
+                    <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                  </button>
+                </div>
+              </header>
+              <div className="modal-body">
+                <p className="add-app-hint">All fields are optional. Any field left blank will be saved as <strong>"Not Available"</strong> in the record.</p>
+                <form className="edit-form-grid" onSubmit={handleAddApplication}>
+                  <div className="form-group">
+                    <label>First Name <span className="optional-tag">Optional</span></label>
+                    <input value={addForm.firstName} onChange={(e) => setAddForm({ ...addForm, firstName: e.target.value })} placeholder="Not Available if blank" />
+                  </div>
+                  <div className="form-group">
+                    <label>Last Name <span className="optional-tag">Optional</span></label>
+                    <input value={addForm.lastName} onChange={(e) => setAddForm({ ...addForm, lastName: e.target.value })} placeholder="Not Available if blank" />
+                  </div>
+                  <div className="form-group">
+                    <label>Passport / ID Number <span className="optional-tag">Optional</span></label>
+                    <input value={addForm.passportNumber} onChange={(e) => setAddForm({ ...addForm, passportNumber: e.target.value })} placeholder="Not Available if blank" />
+                  </div>
+                  <div className="form-group">
+                    <label>Email Address <span className="optional-tag">Optional</span></label>
+                    <input type="email" value={addForm.email} onChange={(e) => setAddForm({ ...addForm, email: e.target.value })} placeholder="Not Available if blank" />
+                  </div>
+                  <div className="form-group">
+                    <label>Phone Number <span className="optional-tag">Optional</span></label>
+                    <input value={addForm.phone} onChange={(e) => setAddForm({ ...addForm, phone: e.target.value })} placeholder="Not Available if blank" />
+                  </div>
+                  <div className="form-group">
+                    <label>Applied Position <span className="optional-tag">Optional</span></label>
+                    <input value={addForm.position} onChange={(e) => setAddForm({ ...addForm, position: e.target.value })} placeholder="Not Available if blank" />
+                  </div>
+                  <div className="form-group">
+                    <label>Years of Experience <span className="optional-tag">Optional</span></label>
+                    <input value={addForm.experience} onChange={(e) => setAddForm({ ...addForm, experience: e.target.value })} placeholder="Not Available if blank" />
+                  </div>
+                  <div className="form-group full-width">
+                    <label>Cover Letter / Notes <span className="optional-tag">Optional</span></label>
+                    <textarea value={addForm.message} onChange={(e) => setAddForm({ ...addForm, message: e.target.value })} placeholder="Any additional notes..." />
+                  </div>
+
+                  {addStatus === 'error' && <div className="form-error full-width">{addError}</div>}
+
+                  <div className="form-actions full-width">
+                    <button type="submit" className="btn-primary" disabled={addStatus === 'loading'}>
+                      {addStatus === 'loading' ? 'Saving...' : 'Save Application'}
+                    </button>
+                    <button type="button" className="btn-secondary" onClick={() => setShowAddModal(false)}>Cancel</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Logout Confirmation Modal */}
       {showLogoutConfirm && (
         <div className="modal-overlay">
