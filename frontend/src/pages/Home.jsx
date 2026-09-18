@@ -98,6 +98,134 @@ function FeaturedProjectCard({ project, index }) {
 }
 
 /* ─────────────────────────────────────────────────────────────────
+   TESTIMONIAL CARD & DATA (CONTINUOUS ANIMATED LOOP)
+   ───────────────────────────────────────────────────────────────── */
+
+const testimonialsRow1 = [
+  {
+    quote: "Oregon Engineering delivered 1,200 complex 5-axis PEEK bracket assemblies with zero dimensional rejects across three production batches. Their CMM inspection documentation satisfied our AS9100 quality audit seamlessly.",
+    author: "Marcus Vance",
+    role: "VP of Manufacturing Operations",
+    company: "AeroTech Defense Systems",
+    industry: "Aerospace & Defense",
+    tag: "5-Axis PEEK Machining",
+    metric: "100% Quality Yield",
+    initials: "MV"
+  },
+  {
+    quote: "Their polymer machining and extrusion welding expertise is unmatched in the Northwest. The custom chemical manifold assemblies they built held tolerances down to ±0.0008\" under aggressive acid testing.",
+    author: "Dr. Elena Rostova",
+    role: "Lead Equipment Architect",
+    company: "Pacific Semi Instruments",
+    industry: "Semiconductor OEM",
+    tag: "Fluoropolymer Wet Benches",
+    metric: "±0.0008\" Tolerances",
+    initials: "ER"
+  },
+  {
+    quote: "We had an emergency line shutdown requiring custom USDA-approved UHMW star wheels and wear strips. OEM turned around the CAD review, routed the parts, and had them on our facility floor in 36 hours.",
+    author: "David Chen",
+    role: "Plant Maintenance Director",
+    company: "Cascade Food & Dairy",
+    industry: "Food Processing",
+    tag: "FDA UHMW Wear Rails",
+    metric: "36-Hr Emergency Turnaround",
+    initials: "DC"
+  },
+  {
+    quote: "The team's Design for Manufacturability (DFM) feedback shaved 18% off our tooling costs. The deep-draw ABS robot cowlings arrived flawlessly trimmed and ready for direct chassis integration.",
+    author: "Sarah Jenkins",
+    role: "Principal Mechanical Engineer",
+    company: "Apex Robotics & Automation",
+    industry: "Robotics & Automation",
+    tag: "Thermoformed ABS Housings",
+    metric: "-18% Tooling Cost",
+    initials: "SJ"
+  },
+];
+
+const testimonialsRow2 = [
+  {
+    quote: "We've partnered with Oregon Engineering for over 7 years. Whether handling single-piece prototypes or blanket purchase orders of 15,000 units, their delivery reliability and part consistency never waver.",
+    author: "Robert Keller",
+    role: "Senior Procurement Manager",
+    company: "NW Precision Systems",
+    industry: "Industrial OEM",
+    tag: "Delrin Gears & Bushings",
+    metric: "7+ Years Partnership",
+    initials: "RK"
+  },
+  {
+    quote: "The optical clarity and solvent bonding on the custom acrylic glove boxes were museum-grade. Bubble-free joints, diamond-polished edges, and complete helium leak-test verification.",
+    author: "Michael Thorne",
+    role: "Director of Facilities & Safety",
+    company: "BioPharm Analytical Labs",
+    industry: "Life Sciences",
+    tag: "Cleanroom Acrylic Enclosures",
+    metric: "Zero Helium Leakage",
+    initials: "MT"
+  },
+  {
+    quote: "Finding a shop that genuinely understands high-temperature CPVC and fluoropolymer welding at scale is rare. OEM delivered our 800-gallon acid pickling tanks ahead of deadline and right on budget.",
+    author: "Amanda Price",
+    role: "Director of Process Engineering",
+    company: "Horizon Chemical Technologies",
+    industry: "Chemical Processing",
+    tag: "CPVC & PP Tank Welding",
+    metric: "On-Time & On-Budget",
+    initials: "AP"
+  },
+  {
+    quote: "Outstanding responsiveness and craftsmanship. From large-format sheet CNC routing to tight-tolerance Delrin components, Oregon Engineering has earned their spot as our primary manufacturing partner.",
+    author: "Gregory Hall",
+    role: "Operations Lead",
+    company: "Columbia Marine Systems",
+    industry: "Marine Engineering",
+    tag: "CNC Plastic Routing",
+    metric: "Primary OEM Partner",
+    initials: "GH"
+  },
+];
+
+function TestimonialCard({ item }) {
+  return (
+    <div className="home-testimonial-card">
+      <div className="ht-card-top">
+        <div className="ht-stars" aria-label="5 stars">
+          {[...Array(5)].map((_, i) => (
+            <svg key={i} viewBox="0 0 24 24" fill="#ff4d4d">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          ))}
+        </div>
+        <span className="ht-metric-badge">{item.metric}</span>
+      </div>
+
+      <p className="ht-quote">"{item.quote}"</p>
+
+      <div className="ht-author-footer">
+        <div className="ht-avatar">{item.initials}</div>
+        <div className="ht-author-info">
+          <strong>{item.author}</strong>
+          <span>{item.role}</span>
+          <em>{item.company}</em>
+        </div>
+      </div>
+
+      <div className="ht-project-tag">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="m9 12 2 2 4-4" />
+          <circle cx="12" cy="12" r="10" />
+        </svg>
+        <span>{item.tag}</span>
+        <span className="ht-industry-dot">•</span>
+        <span className="ht-industry-name">{item.industry}</span>
+      </div>
+    </div>
+  );
+}
+
+/* ─────────────────────────────────────────────────────────────────
    MAIN HOME PAGE COMPONENT
    ───────────────────────────────────────────────────────────────── */
 
@@ -400,6 +528,68 @@ export default function Home() {
             </div>
           </div>
         </motion.section>
+
+        {/* ── TESTIMONIALS (CONTINUOUS ANIMATED LOOP) ─────── */}
+        <section className="home-testimonials-section" id="testimonials">
+          <div className="testimonials-header-wrap">
+            <motion.div
+              className="testimonials-header"
+              initial={{ opacity: 0, y: 35 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+            >
+              <span className="panel-tag">CLIENT TRUST &amp; VALIDATION</span>
+              <h2 className="panel-title" style={{ textAlign: 'center' }}>
+                Engineered Trust. <span className="red-text">Proven Results.</span>
+              </h2>
+              <p className="testimonials-sub">
+                See why engineering leads, plant managers, and procurement directors trust
+                Oregon Engineering &amp; Manufacturing for their mission-critical components.
+              </p>
+
+              <div className="testimonials-trust-bar">
+                <div className="trust-pill">
+                  <span className="trust-star-icon">★</span>
+                  <strong>4.98 / 5.0</strong>
+                  <span>Client Rating</span>
+                </div>
+                <div className="trust-dot-divider" />
+                <div className="trust-pill">
+                  <strong>15,000+</strong>
+                  <span>Precision Deliveries</span>
+                </div>
+                <div className="trust-dot-divider" />
+                <div className="trust-pill">
+                  <strong>99.8%</strong>
+                  <span>On-Time QC Pass</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Marquee Loop Track 1 (Sliding Left) */}
+          <div className="testimonials-marquee-container" aria-label="Customer reviews sliding left">
+            <div className="marquee-track marquee-track-left">
+              {[...testimonialsRow1, ...testimonialsRow1].map((item, idx) => (
+                <TestimonialCard key={`row1-${idx}`} item={item} />
+              ))}
+            </div>
+          </div>
+
+          {/* Marquee Loop Track 2 (Sliding Right) */}
+          <div className="testimonials-marquee-container" aria-label="Customer reviews sliding right">
+            <div className="marquee-track marquee-track-right">
+              {[...testimonialsRow2, ...testimonialsRow2].map((item, idx) => (
+                <TestimonialCard key={`row2-${idx}`} item={item} />
+              ))}
+            </div>
+          </div>
+
+          <div className="testimonials-hint">
+            <span>Hover over any review to pause the stream</span>
+          </div>
+        </section>
 
         {/* ── CTA ──────────────────────────────────────────── */}
         <motion.section
