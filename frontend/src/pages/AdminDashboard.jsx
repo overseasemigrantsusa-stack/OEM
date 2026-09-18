@@ -3,6 +3,88 @@ import { useNavigate } from 'react-router-dom';
 import { API_BASE_URL } from '../api';
 import './AdminDashboard.css';
 
+const POSITIONS = [
+  'Senior Mechanical Engineer',
+  'CNC Machinist',
+  'Quality Control Inspector',
+  'Structural Fabricator / Welder',
+  'Project Manager – Industrial Projects',
+  'Electrical Engineer',
+  'Mechanical Design Engineer',
+  'Manufacturing Engineer',
+  'Electrical Controls Engineer',
+  'Process Improvement Engineer',
+  'Automation Engineer',
+  'Junior Mechanical Engineer',
+  'CAD Designer',
+  'Project Engineer',
+  'CNC Programmer',
+  'CNC Setup Technician',
+  'CNC Operator - Day Shift',
+  'CNC Operator - Night Shift',
+  'Manual Machinist',
+  'Swiss Lathe Machinist',
+  'Machine Shop Lead',
+  'Tool and Die Maker',
+  'Welding Lead',
+  'MIG Welder',
+  'TIG Welder',
+  'Structural Steel Fitter',
+  'Fabrication Shop Supervisor',
+  'Sheet Metal Fabricator',
+  'Assembly Technician',
+  'Production Supervisor',
+  'Production Planner',
+  'Production Team Lead',
+  'Manufacturing Technician',
+  'Maintenance Technician',
+  'Industrial Electrician',
+  'Millwright',
+  'Facilities Technician',
+  'Quality Engineer',
+  'Quality Technician',
+  'CMM Programmer',
+  'Welding Inspector',
+  'Receiving Inspector',
+  'Shipping Coordinator',
+  'Materials Coordinator',
+  'Inventory Control Specialist',
+  'Warehouse Lead',
+  'Forklift Operator',
+  'Shipping Clerk',
+  'Warehouse Associate',
+  'Material Handler',
+  'Production Associate',
+  'Machine Shop Helper',
+  'Fabrication Shop Helper',
+  'Assembly Helper',
+  'Packaging Associate',
+  'Packaging Line Lead',
+  'Safety Coordinator',
+  'Environmental Health and Safety Specialist',
+  'Safety Training Assistant',
+  'Estimator',
+  'Inside Sales Representative',
+  'Estimating Assistant',
+  'Operations Coordinator',
+  'Operations Manager',
+  'Procurement Specialist',
+  'Purchasing Assistant',
+  'Administrative Assistant',
+  'Office Coordinator',
+  'Maintenance Helper',
+  'Janitorial and Facilities Associate',
+  'Other / General Application',
+];
+
+const EXPERIENCE_LEVELS = [
+  'Less than 1 year',
+  '1–2 years',
+  '3–5 years',
+  '5–10 years',
+  '10+ years',
+];
+
 export default function AdminDashboard({ onLogout }) {
   const navigate = useNavigate();
   const [applications, setApplications] = useState([]);
@@ -22,7 +104,7 @@ export default function AdminDashboard({ onLogout }) {
   const [settingsMessage, setSettingsMessage] = useState('');
 
   const [showAddModal, setShowAddModal] = useState(false);
-  const [addForm, setAddForm] = useState({ firstName: '', lastName: '', passportNumber: '', email: '', phone: '', position: '', experience: '', message: '' });
+  const [addForm, setAddForm] = useState({ firstName: '', lastName: '', passportNumber: '', email: '', phone: '', position: '', experience: '', message: '', cv: null });
   const [addStatus, setAddStatus] = useState('idle');
   const [addError, setAddError] = useState('');
 
@@ -49,7 +131,7 @@ export default function AdminDashboard({ onLogout }) {
   };
 
   const openAddModal = () => {
-    setAddForm({ firstName: '', lastName: '', passportNumber: '', email: '', phone: '', position: '', experience: '', message: '' });
+    setAddForm({ firstName: '', lastName: '', passportNumber: '', email: '', phone: '', position: '', experience: '', message: '', cv: null });
     setAddStatus('idle');
     setAddError('');
     setShowAddModal(true);
@@ -61,10 +143,20 @@ export default function AdminDashboard({ onLogout }) {
     setAddError('');
     const token = localStorage.getItem('oem_admin_token');
     try {
+      const formData = new FormData();
+      if (addForm.firstName) formData.append('firstName', addForm.firstName);
+      if (addForm.lastName) formData.append('lastName', addForm.lastName);
+      if (addForm.passportNumber) formData.append('passportNumber', addForm.passportNumber);
+      if (addForm.email) formData.append('email', addForm.email);
+      if (addForm.phone) formData.append('phone', addForm.phone);
+      if (addForm.position) formData.append('position', addForm.position);
+      if (addForm.experience) formData.append('experience', addForm.experience);
+      if (addForm.message) formData.append('message', addForm.message);
+      if (addForm.cv) formData.append('cv', addForm.cv);
       const response = await fetch(`${API_BASE_URL}/api/admin/applications`, {
         method: 'POST',
-        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify(addForm),
+        headers: { Authorization: `Bearer ${token}` },
+        body: formData,
       });
       const result = await response.json();
       if (!response.ok) throw new Error(result.message || 'Failed to create application');
@@ -576,15 +668,31 @@ export default function AdminDashboard({ onLogout }) {
                   </div>
                   <div className="form-group">
                     <label>Applied Position <span className="optional-tag">Optional</span></label>
-                    <input value={addForm.position} onChange={(e) => setAddForm({ ...addForm, position: e.target.value })} placeholder="Not Available if blank" />
+                    <select value={addForm.position} onChange={(e) => setAddForm({ ...addForm, position: e.target.value })}>
+                      <option value="">— Select a position —</option>
+                      {POSITIONS.map((pos) => <option key={pos} value={pos}>{pos}</option>)}
+                    </select>
                   </div>
                   <div className="form-group">
                     <label>Years of Experience <span className="optional-tag">Optional</span></label>
-                    <input value={addForm.experience} onChange={(e) => setAddForm({ ...addForm, experience: e.target.value })} placeholder="Not Available if blank" />
+                    <select value={addForm.experience} onChange={(e) => setAddForm({ ...addForm, experience: e.target.value })}>
+                      <option value="">— Select experience —</option>
+                      {EXPERIENCE_LEVELS.map((lvl) => <option key={lvl} value={lvl}>{lvl}</option>)}
+                    </select>
                   </div>
                   <div className="form-group full-width">
                     <label>Cover Letter / Notes <span className="optional-tag">Optional</span></label>
                     <textarea value={addForm.message} onChange={(e) => setAddForm({ ...addForm, message: e.target.value })} placeholder="Any additional notes..." />
+                  </div>
+
+                  <div className="form-group full-width">
+                    <label>CV / Resume <span className="optional-tag">Optional — PDF or Word, max 4MB</span></label>
+                    <input
+                      type="file"
+                      accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                      className="cv-file-input"
+                      onChange={(e) => setAddForm({ ...addForm, cv: e.target.files[0] || null })}
+                    />
                   </div>
 
                   {addStatus === 'error' && <div className="form-error full-width">{addError}</div>}

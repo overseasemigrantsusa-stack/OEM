@@ -2,12 +2,29 @@ const express = require('express');
 const fs = require('fs');
 const path = require('path');
 const jwt = require('jsonwebtoken');
+const multer = require('multer');
 const JobApplication = require('../models/JobApplication');
 const Admin = require('../models/Admin');
 const bcrypt = require('bcryptjs');
 const authenticateAdmin = require('../middleware/authenticateAdmin');
 
 const router = express.Router();
+
+const adminUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: 4 * 1024 * 1024 },
+  fileFilter: (req, file, cb) => {
+    const allowed = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    cb(null, allowed.includes(file.mimetype));
+  },
+});
+
+const handleAdminUpload = (req, res, next) => {
+  adminUpload.single('cv')(req, res, (err) => {
+    if (err) return res.status(400).json({ success: false, message: err.message });
+    return next();
+  });
+};
 
 router.post('/login', async (req, res) => {
   try {
@@ -140,12 +157,11 @@ async function createAdminRegistrationNumber() {
   return `OEM-${String(nextSequence).padStart(4, '0')}-${year}`;
 }
 
-router.post('/applications', authenticateAdmin, async (req, res) => {
+router.post('/applications', authenticateAdmin, handleAdminUpload, async (req, res) => {
   try {
     const NA = 'Not Available';
     const { firstName, lastName, passportNumber, email, phone, position, experience, message } = req.body;
 
-    // Use "Not Available" for any missing field
     const passportRaw = passportNumber ? String(passportNumber).trim().toUpperCase() : null;
 
     let application;
@@ -162,8 +178,9 @@ router.post('/applications', authenticateAdmin, async (req, res) => {
           experience: experience ? String(experience).trim() : NA,
           message: message ? String(message).trim() : '',
           resumeUrl: '',
-          resumeName: '',
-          resumeMimeType: '',
+          resumeData: req.file ? req.file.buffer : undefined,
+          resumeName: req.file ? req.file.originalname : '',
+          resumeMimeType: req.file ? req.file.mimetype : '',
         });
       } catch (error) {
         if (error.code !== 11000 || !error.keyPattern?.registrationNumber) throw error;
