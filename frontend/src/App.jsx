@@ -13,6 +13,7 @@ import SplashScreen from './components/SplashScreen'
 import IndustrialCanvas from './components/IndustrialCanvas'
 import AdminLoginModal from './components/AdminLoginModal'
 import AdminDashboard from './pages/AdminDashboard'
+import ScrollToTopButton from './components/ScrollToTopButton'
 import { API_BASE_URL } from './api'
 import './App.css'
 
@@ -171,6 +172,7 @@ function App() {
             }}
           />
         )}
+        <ScrollToTopButton />
       </BrowserRouter>
     </>
   )
