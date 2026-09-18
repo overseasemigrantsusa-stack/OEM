@@ -107,6 +107,128 @@ function getIndustryIcon(name) {
   return 'material';
 }
 
+function DoodleIcon({ type }) {
+  const doodleProps = {
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round",
+    strokeLinejoin: "round",
+    fill: "none"
+  };
+  
+  const icons = {
+    'What we do': (
+      <g>
+        <path d="M12 3l8 4v10l-8 4-8-4V7z" fill="rgba(244, 114, 182, 0.3)" />
+        <path d="M12 3l8 4v10l-8 4-8-4V7z" {...doodleProps} />
+        <path d="M12 11v10" {...doodleProps} />
+        <path d="M4 7l8 4 8-4" {...doodleProps} />
+        <circle cx="12" cy="11" r="2" fill="currentColor" />
+        {/* Playful stars */}
+        <path d="M19 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#fde047" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    ),
+    'Engineering partnership': (
+      <g>
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" fill="rgba(96, 165, 250, 0.3)" />
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" {...doodleProps} />
+        <circle cx="9" cy="7" r="4" fill="#a5f3fc" stroke="currentColor" strokeWidth="2" />
+        <path d="M23 21v-2a4 4 0 00-3-3.87" {...doodleProps} />
+        <path d="M16 3.13a4 4 0 010 7.75" {...doodleProps} />
+        <path d="M18 10l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </g>
+    ),
+    'Built for the shop floor': (
+      <g>
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" fill="rgba(52, 211, 153, 0.3)" />
+        <rect x="3" y="3" width="18" height="18" rx="2" ry="2" {...doodleProps} />
+        <circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" />
+        <polyline points="21 15 16 10 5 21" {...doodleProps} />
+      </g>
+    ),
+    'Quality in every stage': (
+      <g>
+        <circle cx="12" cy="12" r="10" fill="rgba(251, 191, 36, 0.3)" />
+        <circle cx="12" cy="12" r="10" {...doodleProps} />
+        <path d="M9 12l2 2 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      </g>
+    ),
+    'Safety and responsibility': (
+      <g>
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" fill="rgba(167, 139, 250, 0.3)" />
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" {...doodleProps} />
+        <path d="M12 8v4" {...doodleProps} />
+        <circle cx="12" cy="16" r="1" fill="currentColor" />
+      </g>
+    ),
+    'A partner for the long term': (
+      <g>
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="rgba(244, 63, 94, 0.3)" />
+        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" {...doodleProps} />
+      </g>
+    ),
+  };
+
+  return (
+    <div className="doodle-icon-wrapper">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        {icons[type] || icons['What we do']}
+      </svg>
+    </div>
+  );
+}
+
+function AstronautDoodle() {
+  return (
+    <svg viewBox="0 0 800 600" className="doodle-hero-svg" style={{ width: '100%', height: '100%', display: 'block', backgroundColor: '#f8fafc', borderRadius: '16px' }}>
+      <g stroke="#0f172a" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none">
+        
+        {/* Background Stars / Wobbles */}
+        <path d="M 100 100 L 110 130 L 140 140 L 110 150 L 100 180 L 90 150 L 60 140 L 90 130 Z" fill="#fde047" />
+        <path d="M 650 80 L 655 100 L 675 105 L 655 110 L 650 130 L 645 110 L 625 105 L 645 100 Z" fill="#fde047" />
+        
+        {/* Planet Surface / Craters */}
+        <path d="M -50 500 Q 200 350 400 450 T 850 500 L 850 650 L -50 650 Z" fill="#e2e8f0" />
+        <ellipse cx="200" cy="480" rx="60" ry="20" strokeWidth="4" />
+        <ellipse cx="550" cy="520" rx="80" ry="25" strokeWidth="4" />
+        
+        {/* Cute Rocket (left) */}
+        <g transform="translate(150, 300) rotate(-20)">
+          <path d="M 0 -80 Q 40 -40 30 40 L -30 40 Q -40 -40 0 -80" fill="#fbcfe8" />
+          {/* Fins */}
+          <path d="M -30 20 Q -60 30 -50 60 L -25 40" fill="#fbcfe8" />
+          <path d="M 30 20 Q 60 30 50 60 L 25 40" fill="#fbcfe8" />
+          {/* Window */}
+          <circle cx="0" cy="-20" r="15" fill="#a5f3fc" />
+          {/* Flame */}
+          <path d="M -20 40 Q 0 80 20 40 Q 0 60 -20 40" fill="#f97316" />
+        </g>
+        
+        {/* Astronaut Relaxing */}
+        <g transform="translate(450, 320)">
+          {/* Chair */}
+          <path d="M -150 -50 L 0 50 L 100 -50" strokeWidth="8" />
+          <path d="M -50 20 L -80 120" strokeWidth="8" />
+          <path d="M 50 -10 L 80 100" strokeWidth="8" />
+          
+          {/* Astronaut Body */}
+          <path d="M -60 -20 Q -20 80 40 40" fill="#ffffff" strokeWidth="6" />
+          {/* Astronaut Head/Helmet */}
+          <circle cx="50" cy="-60" r="50" fill="#ffffff" />
+          <circle cx="45" cy="-60" r="35" fill="#0f172a" stroke="none" />
+          {/* Astronaut Arm waving */}
+          <path d="M -20 -40 Q -80 -100 -100 -80" fill="#ffffff" />
+          <circle cx="-100" cy="-80" r="15" fill="#ffffff" />
+          {/* Astronaut Legs */}
+          <path d="M -60 -20 Q -100 -20 -100 -60" fill="#ffffff" />
+          <path d="M -40 0 Q -80 0 -80 -40" fill="#ffffff" />
+        </g>
+        
+      </g>
+    </svg>
+  );
+}
+
 export default function InformationPage({ page }) {
   const content = pageContent[page];
 
@@ -119,7 +241,7 @@ export default function InformationPage({ page }) {
           <p className="information-intro">{content.intro}</p>
           {page === 'about' && (
             <div className="about-visual" aria-label="Industrial manufacturing overview">
-              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1400&q=85" alt="Industrial manufacturing equipment" />
+              <AstronautDoodle />
               <div className="about-visual-overlay">
                 <span className="about-orbit about-orbit--one" />
                 <span className="about-orbit about-orbit--two" />
@@ -173,8 +295,12 @@ export default function InformationPage({ page }) {
           ) : (
             <div className="information-grid">
               {content.sections.map(([title, text], index) => (
-                <article className="information-card" key={title}>
-                  <span className="information-card-number">{String(index + 1).padStart(2, '0')}</span>
+                <article className="information-card doodle-card" key={title}>
+                  {page === 'about' ? (
+                    <DoodleIcon type={title} />
+                  ) : (
+                    <span className="information-card-number">{String(index + 1).padStart(2, '0')}</span>
+                  )}
                   <h2>{title}</h2>
                   <p>{text}</p>
                 </article>
