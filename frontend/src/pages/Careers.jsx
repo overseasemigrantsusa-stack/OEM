@@ -648,7 +648,10 @@ export default function Careers() {
                     </svg>
                   </div>
                   <h3>Application Submitted!</h3>
-                  <p>{formMessage}</p>
+                  <p>
+                    Your application has been submitted successfully.<br />
+                    Please Email Our HR TEAM at careers@oregonem.com
+                  </p>
                   <button
                     className="apply-btn"
                     onClick={() => {
