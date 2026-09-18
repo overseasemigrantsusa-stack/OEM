@@ -4,6 +4,7 @@ import Home from './pages/Home'
 import Careers from './pages/Careers'
 import OfferVerification from './pages/OfferVerification'
 import InformationPage from './pages/InformationPage'
+import About from './pages/About'
 import ServiceDetail from './pages/ServiceDetail'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
@@ -104,7 +105,7 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/careers" element={<Careers />} />
               <Route path="/offer-verification" element={<OfferVerification />} />
-              <Route path="/about" element={<InformationPage page="about" />} />
+              <Route path="/about" element={<About />} />
               <Route path="/materials" element={<InformationPage page="materials" />} />
               <Route path="/industries" element={<InformationPage page="industries" />} />
               <Route path="/capabilities" element={<InformationPage page="capabilities" />} />
