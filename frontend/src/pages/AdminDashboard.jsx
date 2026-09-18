@@ -169,101 +169,261 @@ export default function AdminDashboard({ onLogout }) {
   };
 
   return (
-    <section className={`admin-dashboard ${selectedApplication || detailStatus === 'loading' || detailStatus === 'error' ? 'admin-dashboard--modal-open' : ''}`}>
-      <aside className="admin-dashboard__sidebar">
-        <div className="admin-dashboard__brand-mark">OEM</div>
-        <div className="admin-dashboard__topbar">
-          <div>
-            <span className="admin-dashboard__eyebrow">OEM CONTROL CENTER</span>
-            <h1>Admin dashboard</h1>
-            <p>Keep an eye on new talent and the latest activity.</p>
+    <div className={`admin-layout ${selectedApplication || detailStatus === 'loading' || detailStatus === 'error' ? 'modal-open' : ''}`}>
+      
+      {/* Top Navigation Bar */}
+      <header className="admin-header">
+        <div className="admin-header__brand">
+          <div className="brand-logo">OEM</div>
+          <div className="brand-text">
+            <span className="brand-name">Oregon Engineering</span>
+            <span className="brand-sub">Admin Control Center</span>
           </div>
         </div>
-        <div className="admin-dashboard__sidebar-stats">
-          <article><span>Total applications</span><strong>{stats.total}</strong><small>All submitted candidates</small></article>
-          <article><span>Latest applications</span><strong>{stats.recent}</strong><small>Received in the last 7 days</small></article>
-          <article><span>Portal status</span><strong className="admin-dashboard__status">Live</strong><small>Application portal connected</small></article>
+        <div className="admin-header__actions">
+          <button type="button" className="btn-logout" onClick={handleLogout}>
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            Log out
+          </button>
         </div>
-        <button type="button" className="admin-dashboard__logout" onClick={handleLogout}>Log out</button>
-      </aside>
+      </header>
 
-      <main className="admin-dashboard__workspace">
-        <div className="admin-dashboard__list-header">
-          <div><span className="admin-dashboard__eyebrow">RECRUITMENT</span><h2>Recent applications</h2></div>
-          <div className="admin-dashboard__controls">
-            <input value={search} onChange={(event) => setSearch(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && loadApplications()} placeholder="Search name, email or registration" aria-label="Search applications" />
-            <button type="button" className="admin-dashboard__refresh" onClick={() => loadApplications()}>Search</button>
+      <div className="admin-body">
+        
+        {/* Left Sidebar Navigation */}
+        <aside className="admin-sidebar">
+          <nav className="admin-nav">
+            <a href="#" className="nav-item active" aria-current="page">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              Applications
+            </a>
+            <a href="#" className="nav-item disabled" title="Coming soon">
+              <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              Settings
+            </a>
+          </nav>
+        </aside>
+
+        {/* Main Content Workspace */}
+        <main className="admin-main">
+          
+          <div className="page-header">
+            <h1>Dashboard</h1>
+            <p>Monitor recruitment metrics and review recent candidate applications.</p>
           </div>
-        </div>
 
-        {status === 'loading' && <div className="admin-dashboard__empty">Loading applications...</div>}
-        {status === 'error' && <div className="admin-dashboard__empty">Applications could not be loaded. Start the backend API and refresh.</div>}
-        {status === 'ready' && applications.length === 0 && <div className="admin-dashboard__empty">No applications have been submitted yet.</div>}
-        {status === 'ready' && applications.length > 0 && (
-          <div className="admin-dashboard__table-wrap">
-            <table>
-              <thead><tr><th>Registration</th><th>Candidate</th><th>Position</th><th>Email</th><th>CV</th><th>Submitted</th></tr></thead>
-              <tbody>{applications.map((application) => <tr key={application._id} onClick={() => openApplication(application._id)}><td><span className="admin-dashboard__registration-cell">{application.registrationNumber || 'Not assigned'}{application.registrationNumber && <button type="button" className="admin-dashboard__copy-button" onClick={(event) => { event.stopPropagation(); copyRegistrationNumber(application.registrationNumber); }} aria-label={`Copy registration number ${application.registrationNumber}`} title="Copy registration number"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="1" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg></button>}</span></td><td>{application.firstName} {application.lastName}</td><td>{application.position}</td><td>{application.email}</td><td>{application.hasCv ? <button type="button" className="admin-dashboard__view-cv" onClick={(event) => { event.stopPropagation(); viewCv(application._id); }}>View CV</button> : 'Not available'}</td><td>{new Date(application.createdAt).toLocaleDateString()}</td></tr>)}</tbody>
-            </table>
+          {/* KPI Stats Row */}
+          <div className="stats-grid">
+            <article className="stat-card">
+              <div className="stat-card__icon stat-icon--blue">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <div className="stat-card__info">
+                <span className="stat-label">Total Applications</span>
+                <strong className="stat-value">{stats.total}</strong>
+              </div>
+            </article>
+
+            <article className="stat-card">
+              <div className="stat-card__icon stat-icon--red">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              </div>
+              <div className="stat-card__info">
+                <span className="stat-label">Last 7 Days</span>
+                <strong className="stat-value">{stats.recent}</strong>
+              </div>
+            </article>
+
+            <article className="stat-card">
+              <div className="stat-card__icon stat-icon--green">
+                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              </div>
+              <div className="stat-card__info">
+                <span className="stat-label">Portal Status</span>
+                <strong className="stat-value stat-status">Live</strong>
+              </div>
+            </article>
           </div>
-        )}
-      </main>
 
+          {/* Main Table Card */}
+          <div className="table-card">
+            <div className="table-card__header">
+              <h2>Recent Applications</h2>
+              <div className="table-card__controls">
+                <div className="search-wrapper">
+                  <svg className="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                  <input value={search} onChange={(event) => setSearch(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && loadApplications()} placeholder="Search by name, email or ID..." aria-label="Search applications" />
+                </div>
+                <button type="button" className="btn-primary" onClick={() => loadApplications()}>Search</button>
+              </div>
+            </div>
+
+            <div className="table-card__body">
+              {status === 'loading' && <div className="table-empty-state">Loading applications data...</div>}
+              {status === 'error' && <div className="table-empty-state table-error">Failed to load applications. Please verify API connection.</div>}
+              {status === 'ready' && applications.length === 0 && <div className="table-empty-state">No applications found matching your criteria.</div>}
+              {status === 'ready' && applications.length > 0 && (
+                <div className="table-responsive">
+                  <table className="data-table">
+                    <thead>
+                      <tr>
+                        <th>Registration ID</th>
+                        <th>Candidate Name</th>
+                        <th>Position Applied</th>
+                        <th>Email Address</th>
+                        <th>Resume/CV</th>
+                        <th>Date Submitted</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {applications.map((application) => (
+                        <tr key={application._id} onClick={() => openApplication(application._id)}>
+                          <td>
+                            <span className="registration-badge">
+                              {application.registrationNumber || 'Pending'}
+                              {application.registrationNumber && (
+                                <button type="button" className="btn-copy" onClick={(event) => { event.stopPropagation(); copyRegistrationNumber(application.registrationNumber); }} aria-label="Copy ID" title="Copy ID">
+                                  <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                </button>
+                              )}
+                            </span>
+                          </td>
+                          <td className="candidate-name">{application.firstName} {application.lastName}</td>
+                          <td><span className="position-text">{application.position}</span></td>
+                          <td className="email-text">{application.email}</td>
+                          <td>
+                            {application.hasCv ? (
+                              <button type="button" className="btn-view-cv" onClick={(event) => { event.stopPropagation(); viewCv(application._id); }}>
+                                View File
+                              </button>
+                            ) : (
+                              <span className="no-cv">N/A</span>
+                            )}
+                          </td>
+                          <td className="date-text">{new Date(application.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          </div>
+        </main>
+      </div>
+
+      {/* Modal Overlay */}
       {(detailStatus === 'loading' || detailStatus === 'error' || (detailStatus === 'ready' && selectedApplication)) && (
-        <div className="admin-dashboard__modal-shell">
-          <div className="admin-dashboard__modal-backdrop" onClick={closeApplicationDetails} />
-          <div className="admin-dashboard__details-modal" role="dialog" aria-modal="true" aria-labelledby="application-details-title">
-            {detailStatus === 'loading' && <div className="admin-dashboard__modal-status">Loading applicant details...</div>}
+        <div className="modal-overlay">
+          <div className="modal-backdrop" onClick={closeApplicationDetails}></div>
+          <div className="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            
+            {detailStatus === 'loading' && <div className="modal-status">Fetching applicant records...</div>}
+            
             {detailStatus === 'error' && (
-              <div className="admin-dashboard__modal-status">
-                <p>Unable to load applicant details.</p>
-                <button type="button" className="admin-dashboard__refresh" onClick={closeApplicationDetails}>Close</button>
+              <div className="modal-status error">
+                <p>Failed to retrieve applicant details.</p>
+                <button type="button" className="btn-secondary" onClick={closeApplicationDetails}>Close</button>
               </div>
             )}
+
             {detailStatus === 'ready' && selectedApplication && (
-              <>
-                <div className="admin-dashboard__details-header">
-                  <div><span className="admin-dashboard__eyebrow">APPLICATION DETAILS</span><h2 id="application-details-title">{selectedApplication.firstName} {selectedApplication.lastName}</h2></div>
-                  <div className="admin-dashboard__detail-actions">
-                    <button type="button" className="admin-dashboard__refresh" onClick={closeApplicationDetails}>Close</button>
-                    {!isEditing && <button type="button" className="admin-dashboard__edit" onClick={startEditing}>Edit</button>}
-                    {!isEditing && <button type="button" className="admin-dashboard__delete" onClick={deleteApplication}>Delete</button>}
+              <div className="modal-content">
+                <header className="modal-header">
+                  <div>
+                    <span className="modal-eyebrow">Applicant Profile</span>
+                    <h2 id="modal-title">{selectedApplication.firstName} {selectedApplication.lastName}</h2>
                   </div>
-                </div>
-                {isEditing ? (
-                  <div className="admin-dashboard__edit-form">
-                    <label>First name<input value={selectedApplication.firstName} onChange={(event) => updateEditField('firstName', event.target.value)} /></label>
-                    <label>Last name<input value={selectedApplication.lastName} onChange={(event) => updateEditField('lastName', event.target.value)} /></label>
-                    <label>Passport number<input value={selectedApplication.passportNumber || ''} onChange={(event) => updateEditField('passportNumber', event.target.value)} required /></label>
-                    <label>Email<input type="email" value={selectedApplication.email} onChange={(event) => updateEditField('email', event.target.value)} /></label>
-                    <label>Phone<input value={selectedApplication.phone} onChange={(event) => updateEditField('phone', event.target.value)} /></label>
-                    <label>Position<input value={selectedApplication.position} onChange={(event) => updateEditField('position', event.target.value)} /></label>
-                    <label>Experience<input value={selectedApplication.experience} onChange={(event) => updateEditField('experience', event.target.value)} /></label>
-                    <label>Status<select value={selectedApplication.status} onChange={(event) => updateEditField('status', event.target.value)}><option value="pending">Pending</option><option value="reviewed">Reviewed</option><option value="accepted">Accepted</option><option value="rejected">Rejected</option></select></label>
-                    <label className="admin-dashboard__edit-message">Message<textarea value={selectedApplication.message || ''} onChange={(event) => updateEditField('message', event.target.value)} /></label>
-                    {editStatus === 'error' && <p className="admin-dashboard__edit-error">Unable to save changes.</p>}
-                    <div className="admin-dashboard__detail-actions"><button type="button" className="admin-dashboard__edit" onClick={saveApplication} disabled={editStatus === 'loading'}>{editStatus === 'loading' ? 'Saving...' : 'Save changes'}</button><button type="button" className="admin-dashboard__refresh" onClick={() => setIsEditing(false)}>Cancel</button></div>
+                  <div className="modal-actions">
+                    {!isEditing && <button type="button" className="btn-secondary" onClick={startEditing}>Edit</button>}
+                    {!isEditing && <button type="button" className="btn-danger" onClick={deleteApplication}>Delete</button>}
+                    <button type="button" className="btn-icon" onClick={closeApplicationDetails} aria-label="Close">
+                      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                    </button>
                   </div>
-                ) : (
-                  <>
-                    <div className="admin-dashboard__detail-grid">
-                      <p><strong>Registration Number</strong><span className="admin-dashboard__registration-cell">{selectedApplication.registrationNumber}<button type="button" className="admin-dashboard__copy-button" onClick={() => copyRegistrationNumber(selectedApplication.registrationNumber)} aria-label="Copy registration number" title={copiedRegistration === selectedApplication.registrationNumber ? 'Copied' : 'Copy registration number'}><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="1" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" /></svg></button>{copiedRegistration === selectedApplication.registrationNumber && <small className="admin-dashboard__copied-label">Copied</small>}</span></p>
-                      <p><strong>Passport Number</strong>{selectedApplication.passportNumber}</p>
-                      <p><strong>Email</strong>{selectedApplication.email}</p>
-                      <p><strong>Phone</strong>{selectedApplication.phone}</p>
-                      <p><strong>Position</strong>{selectedApplication.position}</p>
-                      <p><strong>Experience</strong>{selectedApplication.experience}</p>
-                      <p><strong>Status</strong>{selectedApplication.status}</p>
+                </header>
+
+                <div className="modal-body">
+                  {isEditing ? (
+                    <div className="edit-form-grid">
+                      <div className="form-group"><label>First Name</label><input value={selectedApplication.firstName} onChange={(event) => updateEditField('firstName', event.target.value)} /></div>
+                      <div className="form-group"><label>Last Name</label><input value={selectedApplication.lastName} onChange={(event) => updateEditField('lastName', event.target.value)} /></div>
+                      <div className="form-group"><label>Passport Number</label><input value={selectedApplication.passportNumber || ''} onChange={(event) => updateEditField('passportNumber', event.target.value)} required /></div>
+                      <div className="form-group"><label>Email Address</label><input type="email" value={selectedApplication.email} onChange={(event) => updateEditField('email', event.target.value)} /></div>
+                      <div className="form-group"><label>Phone Number</label><input value={selectedApplication.phone} onChange={(event) => updateEditField('phone', event.target.value)} /></div>
+                      <div className="form-group"><label>Applied Position</label><input value={selectedApplication.position} onChange={(event) => updateEditField('position', event.target.value)} /></div>
+                      <div className="form-group"><label>Years Experience</label><input value={selectedApplication.experience} onChange={(event) => updateEditField('experience', event.target.value)} /></div>
+                      <div className="form-group">
+                        <label>Application Status</label>
+                        <select value={selectedApplication.status} onChange={(event) => updateEditField('status', event.target.value)}>
+                          <option value="pending">Pending</option>
+                          <option value="reviewed">Under Review</option>
+                          <option value="accepted">Accepted</option>
+                          <option value="rejected">Rejected</option>
+                        </select>
+                      </div>
+                      <div className="form-group full-width"><label>Cover Letter / Message</label><textarea value={selectedApplication.message || ''} onChange={(event) => updateEditField('message', event.target.value)} /></div>
+                      
+                      {editStatus === 'error' && <div className="form-error">Could not save changes. Please try again.</div>}
+                      
+                      <div className="form-actions full-width">
+                        <button type="button" className="btn-primary" onClick={saveApplication} disabled={editStatus === 'loading'}>
+                          {editStatus === 'loading' ? 'Saving Data...' : 'Save Profile Changes'}
+                        </button>
+                        <button type="button" className="btn-secondary" onClick={() => setIsEditing(false)}>Cancel Edit</button>
+                      </div>
                     </div>
-                    {selectedApplication.message && <div className="admin-dashboard__message"><strong>Message</strong><p>{selectedApplication.message}</p></div>}
-                    {selectedApplication.hasCv && <div className="admin-dashboard__cv-actions"><button type="button" className="admin-dashboard__download" onClick={() => viewCv(selectedApplication._id)}>View CV</button><button type="button" className="admin-dashboard__download admin-dashboard__download--secondary" onClick={() => downloadCv(selectedApplication._id)}>Download CV</button></div>}
-                  </>
-                )}
-              </>
+                  ) : (
+                    <>
+                      <div className="profile-grid">
+                        <div className="profile-item">
+                          <label>Registration ID</label>
+                          <div className="registration-badge large">
+                            {selectedApplication.registrationNumber}
+                            <button type="button" className="btn-copy" onClick={() => copyRegistrationNumber(selectedApplication.registrationNumber)} aria-label="Copy ID">
+                              <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            </button>
+                            {copiedRegistration === selectedApplication.registrationNumber && <span className="copy-success">Copied!</span>}
+                          </div>
+                        </div>
+                        <div className="profile-item"><label>Passport / ID Number</label><p>{selectedApplication.passportNumber}</p></div>
+                        <div className="profile-item"><label>Email Address</label><p>{selectedApplication.email}</p></div>
+                        <div className="profile-item"><label>Phone Number</label><p>{selectedApplication.phone}</p></div>
+                        <div className="profile-item"><label>Target Position</label><p>{selectedApplication.position}</p></div>
+                        <div className="profile-item"><label>Experience</label><p>{selectedApplication.experience}</p></div>
+                        <div className="profile-item"><label>Current Status</label><p className={`status-badge status-${selectedApplication.status}`}>{selectedApplication.status}</p></div>
+                      </div>
+
+                      {selectedApplication.message && (
+                        <div className="profile-message">
+                          <label>Applicant Message</label>
+                          <p>{selectedApplication.message}</p>
+                        </div>
+                      )}
+
+                      {selectedApplication.hasCv && (
+                        <div className="profile-documents">
+                          <label>Attached Documents</label>
+                          <div className="document-actions">
+                            <button type="button" className="btn-secondary" onClick={() => viewCv(selectedApplication._id)}>
+                              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                              Preview CV
+                            </button>
+                            <button type="button" className="btn-primary" onClick={() => downloadCv(selectedApplication._id)}>
+                              <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                              Download PDF
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </div>
+              </div>
             )}
           </div>
         </div>
       )}
-    </section>
+    </div>
   );
 }
