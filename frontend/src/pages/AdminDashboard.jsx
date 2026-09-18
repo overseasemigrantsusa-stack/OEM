@@ -351,7 +351,7 @@ export default function AdminDashboard({ onLogout }) {
                 <div className="table-card__header">
                   <h2>Update Credentials</h2>
                 </div>
-                <div className="table-card__body p-6">
+                <div className="settings-card-body">
                   <form className="settings-form" onSubmit={handleSettingsUpdate}>
                     <div className="form-group">
                       <label>New Email Address (Optional)</label>
