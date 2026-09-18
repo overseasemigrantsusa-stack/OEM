@@ -288,10 +288,9 @@
   letter-spacing: 0.5px;
 }
 
-/* ── 2. STATS BAR ────────────────────────────────────────────────── */
 .about-stats-bar {
   padding: 55px 0;
-  background: #111111;
+  background: transparent;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   position: relative;
   z-index: 2;
@@ -345,7 +344,7 @@
 /* ── 3. STORY SECTION ────────────────────────────────────────────── */
 .about-story-section {
   padding: 110px 0;
-  background: #0a0a0a;
+  background: transparent;
   position: relative;
 }
 
@@ -529,7 +528,7 @@
 /* ── 4. PILLARS & VALUES ─────────────────────────────────────────── */
 .about-pillars-section {
   padding: 100px 0;
-  background: #0e0e0e;
+  background: rgba(14, 14, 14, 0.85);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
@@ -624,7 +623,7 @@
 /* ── 5. CAPABILITY SHOWCASE ──────────────────────────────────────── */
 .about-capabilities-showcase {
   padding: 110px 0;
-  background: #0a0a0a;
+  background: transparent;
 }
 
 .capabilities-header {
@@ -961,10 +960,10 @@
   color: rgba(255, 255, 255, 0.55);
 }
 
-/* ── 8. FAQ ACCORDION ────────────────────────────────────────────── */
+/* ── 7. FAQ SECTION ──────────────────────────────────────────────── */
 .about-faq-section {
   padding: 100px 0;
-  background: #0d0d0d;
+  background: transparent;
 }
 
 .faq-header {
