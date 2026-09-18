@@ -98,102 +98,84 @@ function FeaturedProjectCard({ project, index }) {
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   TESTIMONIALS — INFINITE CENTER-MODE CAROUSEL (BLACK BG)
+   TESTIMONIALS — SCATTERED IMAGES LAYOUT
    ───────────────────────────────────────────────────────────────── */
 
 const TESTIMONIALS = [
-  { quote: "Oregon Engineering delivered 1,200 PEEK bracket assemblies with zero rejects. Their CMM documentation passed our full AS9100 audit without a single finding.", author: "Marcus Vance", role: "VP of Manufacturing Operations" },
-  { quote: "Polymer machining and extrusion welding expertise that is unmatched in the Northwest. Our fluoropolymer manifolds held ±0.0008\" tolerances under aggressive acid cycling.", author: "Dr. Elena Rostova", role: "Lead Equipment Architect" },
-  { quote: "Emergency shutdown — UHMW star wheels needed fast. OEM had parts on our floor in 36 hours from initial CAD review. That kind of response is extremely rare.", author: "David Chen", role: "Plant Maintenance Director" },
-  { quote: "Their DFM feedback cut 18% from our tooling costs. Thermoformed ABS cowlings arrived trimmed to spec and chassis-ready with absolutely zero rework needed.", author: "Sarah Jenkins", role: "Principal Mechanical Engineer" },
-  { quote: "7 years, 15,000+ units, zero delivery failures. Oregon Engineering is a true manufacturing extension of our team — that level of reliability is extremely rare.", author: "Robert Keller", role: "Senior Procurement Manager" },
-  { quote: "Museum-grade optical clarity on our acrylic glove boxes — bubble-free solvent joints, diamond-polished edges, and full helium leak-test verification passed first time.", author: "Michael Thorne", role: "Director of Facilities & Safety" },
+  { quote: "Oregon Engineering delivered 1,200 PEEK bracket assemblies with zero rejects.", author: "Marcus Vance", company: "AeroTech Defense", image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=400&q=80" },
+  { quote: "Polymer machining and extrusion welding expertise that is unmatched.", author: "Dr. Elena Rostova", company: "Pacific Semi", image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=400&q=80" },
+  { quote: "Emergency shutdown — OEM had parts on our floor in 36 hours. Extremely rare.", author: "David Chen", company: "Cascade Food", image: "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=400&q=80" },
+  { quote: "Their DFM feedback cut 18% from our tooling costs. Arrived ready with zero rework.", author: "Sarah Jenkins", company: "Apex Robotics", image: "https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=400&q=80" },
+  { quote: "7 years, 15,000+ units, zero delivery failures. A true extension of our team.", author: "Robert Keller", company: "NW Precision", image: "https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=400&q=80" },
+  { quote: "Museum-grade optical clarity — full helium leak-test verification passed first time.", author: "Michael Thorne", company: "BioPharm Labs", image: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=400&q=80" },
+];
+
+const BASE_POSITIONS = [
+  { left: "10%", top: "10%", rotate: -12, zIndex: 1 },
+  { left: "75%", top: "12%", rotate: 15, zIndex: 2 },
+  { left: "5%",  top: "65%", rotate: 8, zIndex: 3 },
+  { left: "75%", top: "65%", rotate: -10, zIndex: 1 },
+  { left: "30%", top: "80%", rotate: -5, zIndex: 2 },
+  { left: "60%", top: "15%", rotate: 5, zIndex: 3 },
 ];
 
 function Testimonials() {
-  const [active, setActive] = useState(0);
-  const total = TESTIMONIALS.length;
+  const [positions, setPositions] = useState(BASE_POSITIONS);
 
-  // Auto loop
   useEffect(() => {
     const id = setInterval(() => {
-      setActive((prev) => (prev + 1) % total);
-    }, 4500);
+      setPositions((prev) => {
+        const newPos = [...prev];
+        // Fisher-Yates shuffle for positions
+        for (let i = newPos.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [newPos[i], newPos[j]] = [newPos[j], newPos[i]];
+        }
+        return newPos;
+      });
+    }, 3500); // Shuffles every 3.5 seconds
     return () => clearInterval(id);
-  }, [total]);
-
-  const handleNext = () => setActive((prev) => (prev + 1) % total);
-  const handlePrev = () => setActive((prev) => (prev - 1 + total) % total);
+  }, []);
 
   return (
-    <section className="imc-section" id="testimonials">
-      <div className="imc-container">
+    <section className="scatter-section" id="testimonials">
+      <div className="scatter-container">
         
-        {/* Header */}
-        <div className="imc-header">
-          <h2 className="imc-title">What Our Clients Say</h2>
-          <p className="imc-sub">Real results from the teams that depend on us.</p>
+        {/* Central Text */}
+        <div className="scatter-center-text">
+          <h2>Precision<br />shuffles through<br /><span className="red-text">every project</span><br />in an endless deck.</h2>
+          <p>Real results from the teams that depend on us.</p>
         </div>
 
-        {/* Carousel */}
-        <div className="imc-carousel">
-          {TESTIMONIALS.map((t, idx) => {
-            // Calculate relative offset for infinite loop
-            let offset = idx - active;
-            if (offset > Math.floor(total / 2)) offset -= total;
-            if (offset < -Math.floor(total / 2)) offset += total;
-
-            // Determine classes based on offset
-            let cardClass = "imc-card";
-            if (offset === 0) cardClass += " imc-card-active";
-            else if (offset === 1) cardClass += " imc-card-right";
-            else if (offset === -1) cardClass += " imc-card-left";
-            else if (offset > 1) cardClass += " imc-card-hidden-right";
-            else cardClass += " imc-card-hidden-left";
-
-            // Initials for avatar
-            const initials = t.author.split(' ').map(n => n[0]).join('');
-
-            return (
-              <div key={idx} className={cardClass}>
-                <div className="imc-card-top">
-                  <span className="imc-quote-mark">“</span>
-                  <div className="imc-stars">
-                    {[...Array(5)].map((_, i) => (
-                      <svg key={i} viewBox="0 0 24 24" fill="currentColor">
-                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                      </svg>
-                    ))}
-                  </div>
-                </div>
-                
-                <p className="imc-text">{t.quote}</p>
-                
-                <div className="imc-author">
-                  <div className="imc-avatar">{initials}</div>
-                  <div className="imc-author-info">
-                    <strong>{t.author}</strong>
-                    <span>{t.role}</span>
-                  </div>
-                </div>
+        {/* Scattered Cards */}
+        {TESTIMONIALS.map((t, idx) => {
+          const pos = positions[idx];
+          return (
+            <motion.div
+              key={idx}
+              className="scatter-card"
+              initial={false}
+              animate={{
+                left: pos.left,
+                top: pos.top,
+                rotate: pos.rotate,
+                zIndex: pos.zIndex
+              }}
+              transition={{
+                duration: 1.4,
+                ease: [0.16, 1, 0.3, 1] // Custom snappy spring-like ease
+              }}
+            >
+              <div className="scatter-img-wrap">
+                <img src={t.image} alt={t.company} />
               </div>
-            );
-          })}
-        </div>
-
-        {/* Navigation */}
-        <div className="imc-nav">
-          <button className="imc-btn" onClick={handlePrev} aria-label="Previous testimonial">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
-          </button>
-          <button className="imc-btn" onClick={handleNext} aria-label="Next testimonial">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M9 18l6-6-6-6" />
-            </svg>
-          </button>
-        </div>
+              <div className="scatter-content">
+                <p>"{t.quote}"</p>
+                <strong>- {t.author}</strong>
+              </div>
+            </motion.div>
+          );
+        })}
 
       </div>
     </section>
