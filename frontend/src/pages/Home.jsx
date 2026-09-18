@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
-import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, AnimatePresence, useMotionValue, animate } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import './Home.css';
 
@@ -98,230 +98,201 @@ function FeaturedProjectCard({ project, index }) {
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   TESTIMONIALS — ANIMATED AUTO-SLIDING SPOTLIGHT
+   TESTIMONIALS — HORIZONTAL DRAG-TO-SNAP CAROUSEL
    ───────────────────────────────────────────────────────────────── */
 
 const testimonials = [
-  { quote: "Oregon Engineering delivered 1,200 PEEK bracket assemblies with zero dimensional rejects. Their CMM inspection documentation satisfied our AS9100 audit seamlessly.", author: "Marcus Vance", role: "VP of Manufacturing Operations", company: "AeroTech Defense Systems", industry: "Aerospace & Defense", tag: "5-Axis PEEK Machining", metric: "100% Quality Yield", initials: "MV", color: "#e02020" },
-  { quote: "Their polymer machining and extrusion welding expertise is unmatched in the Pacific Northwest. Custom manifold assemblies held tolerances down to ±0.0008\" under aggressive acid testing.", author: "Dr. Elena Rostova", role: "Lead Equipment Architect", company: "Pacific Semi Instruments", industry: "Semiconductor OEM", tag: "Fluoropolymer Wet Benches", metric: "±0.0008\" Tolerances", initials: "ER", color: "#7c3aed" },
-  { quote: "Emergency line shutdown—we needed UHMW star wheels fast. OEM completed the CAD review, routed the parts, and had them on our floor in 36 hours. Remarkable responsiveness.", author: "David Chen", role: "Plant Maintenance Director", company: "Cascade Food & Dairy", industry: "Food Processing", tag: "FDA UHMW Wear Rails", metric: "36-Hr Emergency Delivery", initials: "DC", color: "#059669" },
-  { quote: "Their DFM feedback shaved 18% off our tooling costs. The thermoformed ABS robot cowlings arrived flawlessly trimmed and ready for direct chassis integration with zero rework.", author: "Sarah Jenkins", role: "Principal Mechanical Engineer", company: "Apex Robotics & Automation", industry: "Robotics & Automation", tag: "Thermoformed ABS Housings", metric: "-18% Tooling Cost", initials: "SJ", color: "#d97706" },
-  { quote: "We've partnered with Oregon Engineering for over 7 years across prototype and production runs of 15,000+ units. Their part consistency and on-time reliability have never once wavered.", author: "Robert Keller", role: "Senior Procurement Manager", company: "NW Precision Systems", industry: "Industrial OEM", tag: "Delrin Gears & Bushings", metric: "7+ Year Partnership", initials: "RK", color: "#0ea5e9" },
-  { quote: "The optical clarity on our custom acrylic glove boxes was museum-grade—bubble-free joints, diamond-polished edges, and complete helium leak-test verification. Exceptional craft.", author: "Michael Thorne", role: "Director of Facilities & Safety", company: "BioPharm Analytical Labs", industry: "Life Sciences", tag: "Cleanroom Acrylic Enclosures", metric: "Zero Helium Leakage", initials: "MT", color: "#e02020" },
+  { quote: "Oregon Engineering delivered 1,200 PEEK bracket assemblies with zero dimensional rejects. Their CMM documentation satisfied our AS9100 audit without a single finding.", author: "Marcus Vance", role: "VP of Manufacturing Operations", company: "AeroTech Defense Systems", industry: "Aerospace & Defense", tag: "5-Axis PEEK Machining", metric: "100% Quality Yield", initials: "MV", color: "#e02020", accentBg: "rgba(224,32,32,0.08)" },
+  { quote: "Their polymer machining and extrusion welding expertise is unmatched in the Pacific Northwest. Custom manifold assemblies held tolerances to ±0.0008\" under aggressive acid testing.", author: "Dr. Elena Rostova", role: "Lead Equipment Architect", company: "Pacific Semi Instruments", industry: "Semiconductor OEM", tag: "Fluoropolymer Wet Benches", metric: "±0.0008\" Tolerances", initials: "ER", color: "#7c3aed", accentBg: "rgba(124,58,237,0.08)" },
+  { quote: "Emergency line shutdown—we needed UHMW star wheels fast. OEM completed CAD review, routed the parts, and had them on our facility floor in just 36 hours. Remarkable.", author: "David Chen", role: "Plant Maintenance Director", company: "Cascade Food & Dairy", industry: "Food Processing", tag: "FDA UHMW Wear Rails", metric: "36-Hr Emergency Delivery", initials: "DC", color: "#059669", accentBg: "rgba(5,150,105,0.08)" },
+  { quote: "Their DFM feedback shaved 18% off our tooling costs. The thermoformed ABS robot cowlings arrived flawlessly trimmed and ready for direct chassis integration with zero rework.", author: "Sarah Jenkins", role: "Principal Mechanical Engineer", company: "Apex Robotics & Automation", industry: "Robotics & Automation", tag: "Thermoformed ABS Housings", metric: "-18% Tooling Cost", initials: "SJ", color: "#d97706", accentBg: "rgba(217,119,6,0.08)" },
+  { quote: "7 years, 15,000+ units, zero delivery failures. Oregon Engineering has become an extension of our own production team—that level of trust is genuinely rare to find.", author: "Robert Keller", role: "Senior Procurement Manager", company: "NW Precision Systems", industry: "Industrial OEM", tag: "Delrin Gears & Bushings", metric: "7+ Year Partnership", initials: "RK", color: "#0ea5e9", accentBg: "rgba(14,165,233,0.08)" },
+  { quote: "The optical clarity on our acrylic glove boxes was museum-grade—bubble-free solvent joints, diamond-polished edges, and complete helium leak-test verification. Exceptional.", author: "Michael Thorne", role: "Director of Facilities & Safety", company: "BioPharm Analytical Labs", industry: "Life Sciences", tag: "Cleanroom Acrylic Enclosures", metric: "Zero Helium Leakage", initials: "MT", color: "#e02020", accentBg: "rgba(224,32,32,0.08)" },
 ];
 
+const CARD_WIDTH  = 420;
+const CARD_GAP    = 24;
+const CARD_STRIDE = CARD_WIDTH + CARD_GAP;
+
+function TestimonialHCard({ item, isActive }) {
+  return (
+    <motion.div
+      className={`tsl-hcard ${isActive ? 'tsl-hcard-active' : ''}`}
+      animate={{ scale: isActive ? 1 : 0.91, opacity: isActive ? 1 : 0.45 }}
+      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+      style={{ background: isActive ? item.accentBg : 'transparent' }}
+    >
+      {/* Top accent bar */}
+      <div className="tsl-hcard-bar" style={{ background: item.color }} />
+
+      {/* Quote icon */}
+      <svg className="tsl-hcard-qicon" viewBox="0 0 40 30" fill={item.color} opacity="0.18">
+        <path d="M0 30V18C0 8 6 2 18 0l2 4C12 6 9 10 9 16h7v14H0zm22 0V18c0-10 6-16 18-18l2 4c-8 2-11 6-11 12h7v14H22z"/>
+      </svg>
+
+      {/* Stars */}
+      <div className="tsl-hcard-stars">
+        {[...Array(5)].map((_, i) => (
+          <svg key={i} viewBox="0 0 24 24" fill={item.color} width="16" height="16">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+          </svg>
+        ))}
+      </div>
+
+      {/* Quote */}
+      <p className="tsl-hcard-quote">&ldquo;{item.quote}&rdquo;</p>
+
+      {/* Divider */}
+      <div className="tsl-hcard-divider" />
+
+      {/* Author */}
+      <div className="tsl-hcard-author">
+        <div className="tsl-hcard-avatar" style={{ background: item.color }}>{item.initials}</div>
+        <div className="tsl-hcard-info">
+          <strong>{item.author}</strong>
+          <span>{item.role}</span>
+          <em>{item.company}</em>
+        </div>
+      </div>
+
+      {/* Footer tags */}
+      <div className="tsl-hcard-footer">
+        <span className="tsl-hcard-tag" style={{ color: item.color, borderColor: `${item.color}55` }}>{item.tag}</span>
+        <span className="tsl-hcard-metric">{item.metric}</span>
+      </div>
+    </motion.div>
+  );
+}
+
 function AnimatedTestimonials() {
-  const [active, setActive] = useState(0);
-  const [direction, setDirection] = useState(1);
-  const [paused, setPaused] = useState(false);
+  const trackRef   = useRef(null);
+  const x          = useMotionValue(0);
+  const [active, setActive]   = useState(0);
+  const [dragging, setDragging] = useState(false);
   const total = testimonials.length;
 
-  const goTo = useCallback((idx) => {
-    setDirection(idx > active ? 1 : -1);
-    setActive(idx);
-  }, [active]);
+  /* ── Snap to a specific index ─────────────────────────── */
+  const snapTo = useCallback((idx) => {
+    const clamped = Math.max(0, Math.min(idx, total - 1));
+    setActive(clamped);
+    const trackW   = trackRef.current?.offsetWidth || 0;
+    const offset   = -(clamped * CARD_STRIDE - trackW / 2 + CARD_WIDTH / 2);
+    animate(x, offset, { type: 'spring', stiffness: 260, damping: 32 });
+  }, [total, x]);
 
-  const next = useCallback(() => {
-    setDirection(1);
-    setActive((p) => (p + 1) % total);
-  }, [total]);
+  /* ── Initialise position ──────────────────────────────── */
+  useEffect(() => { snapTo(0); }, []);
 
-  const prev = useCallback(() => {
-    setDirection(-1);
-    setActive((p) => (p - 1 + total) % total);
-  }, [total]);
-
+  /* ── Auto-advance every 4 s ───────────────────────────── */
   useEffect(() => {
-    if (paused) return;
-    const id = setInterval(next, 5000);
+    const id = setInterval(() => {
+      setActive((p) => {
+        const next = (p + 1) % total;
+        const trackW = trackRef.current?.offsetWidth || 0;
+        const offset = -(next * CARD_STRIDE - trackW / 2 + CARD_WIDTH / 2);
+        animate(x, offset, { type: 'spring', stiffness: 260, damping: 32 });
+        return next;
+      });
+    }, 4500);
     return () => clearInterval(id);
-  }, [paused, next]);
+  }, [total, x]);
 
-  const current = testimonials[active];
-  const prevIdx = (active - 1 + total) % total;
-  const nextIdx = (active + 1) % total;
-
-  const variants = {
-    enter: (d) => ({ opacity: 0, x: d > 0 ? 120 : -120, scale: 0.92 }),
-    center: { opacity: 1, x: 0, scale: 1, transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] } },
-    exit: (d) => ({ opacity: 0, x: d > 0 ? -120 : 120, scale: 0.92, transition: { duration: 0.4, ease: [0.22, 1, 0.36, 1] } }),
+  /* ── After drag ends, snap to nearest card ────────────── */
+  const handleDragEnd = () => {
+    setDragging(false);
+    const trackW = trackRef.current?.offsetWidth || 0;
+    const cur    = x.get();
+    const idx    = Math.round(-(cur - trackW / 2 + CARD_WIDTH / 2) / CARD_STRIDE);
+    snapTo(Math.max(0, Math.min(idx, total - 1)));
   };
 
+  const current = testimonials[active];
+
   return (
-    <section
-      className="tsl-section"
-      id="testimonials"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-    >
-      {/* Background accent glow tied to active color */}
+    <section className="tsl-section" id="testimonials">
+      {/* Soft ambient glow */}
       <div className="tsl-bg-glow" style={{ background: current.color }} />
 
       {/* Header */}
       <motion.div
         className="tsl-header"
-        initial={{ opacity: 0, y: 30 }}
+        initial={{ opacity: 0, y: 28 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.65 }}
+        transition={{ duration: 0.6 }}
       >
         <span className="panel-tag">CLIENT VALIDATION</span>
         <h2 className="panel-title" style={{ textAlign: 'center' }}>
           Trusted by <span className="red-text">Industry Leaders.</span>
         </h2>
-        <p className="tsl-sub">Mission-critical results that speak for themselves.</p>
+        <p className="tsl-sub">Mission-critical results, verified by the teams that depend on them.</p>
       </motion.div>
 
-      {/* Main slider area */}
-      <div className="tsl-stage">
-        {/* Prev ghost card */}
-        <button
-          type="button"
-          className="tsl-ghost tsl-ghost-left"
-          onClick={prev}
-          aria-label="Previous testimonial"
+      {/* ── Drag rail ───────────────────────────────────────── */}
+      <div className="tsl-rail-wrap" ref={trackRef}>
+        <motion.div
+          className="tsl-rail"
+          style={{ x }}
+          drag="x"
+          dragConstraints={{ left: -(CARD_STRIDE * (total - 1)), right: CARD_WIDTH }}
+          dragElastic={0.1}
+          onDragStart={() => setDragging(true)}
+          onDragEnd={handleDragEnd}
+          whileTap={{ cursor: 'grabbing' }}
         >
-          <div className="tsl-ghost-card">
-            <div className="tsl-ghost-avatar" style={{ background: testimonials[prevIdx].color }}>
-              {testimonials[prevIdx].initials}
-            </div>
-            <div className="tsl-ghost-info">
-              <strong>{testimonials[prevIdx].author}</strong>
-              <span>{testimonials[prevIdx].company}</span>
-            </div>
-          </div>
-          <div className="tsl-ghost-arrow left">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M15 18l-6-6 6-6" />
-            </svg>
-          </div>
-        </button>
-
-        {/* Active card */}
-        <div className="tsl-main-card-wrap">
-          <AnimatePresence custom={direction} mode="wait">
-            <motion.div
-              key={active}
-              className="tsl-main-card"
-              custom={direction}
-              variants={variants}
-              initial="enter"
-              animate="center"
-              exit="exit"
+          {testimonials.map((item, idx) => (
+            <div
+              key={idx}
+              style={{ width: CARD_WIDTH, flexShrink: 0 }}
+              onClick={() => { if (!dragging) snapTo(idx); }}
             >
-              {/* Quote mark */}
-              <div className="tsl-quote-mark" style={{ color: current.color }}>&#8220;</div>
-
-              {/* Stars */}
-              <div className="tsl-stars">
-                {[...Array(5)].map((_, i) => (
-                  <motion.svg
-                    key={i}
-                    viewBox="0 0 24 24"
-                    fill={current.color}
-                    initial={{ opacity: 0, scale: 0 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.2 + i * 0.06, type: 'spring', stiffness: 400 }}
-                  >
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-                  </motion.svg>
-                ))}
-              </div>
-
-              {/* Quote text */}
-              <motion.p
-                className="tsl-quote-text"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.15, duration: 0.5 }}
-              >
-                &ldquo;{current.quote}&rdquo;
-              </motion.p>
-
-              {/* Author row */}
-              <motion.div
-                className="tsl-author-row"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3, duration: 0.45 }}
-              >
-                <div className="tsl-avatar" style={{ background: current.color }}>
-                  {current.initials}
-                </div>
-                <div className="tsl-author-text">
-                  <strong>{current.author}</strong>
-                  <span>{current.role}</span>
-                  <em>{current.company}</em>
-                </div>
-                <div className="tsl-metric-chip" style={{ borderColor: current.color, color: current.color }}>
-                  {current.metric}
-                </div>
-              </motion.div>
-
-              {/* Industry tag */}
-              <motion.div
-                className="tsl-tag-row"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.4, duration: 0.4 }}
-              >
-                <span className="tsl-tag-dot" style={{ background: current.color }} />
-                <span className="tsl-tag-label">{current.tag}</span>
-                <span className="tsl-tag-sep">·</span>
-                <span className="tsl-tag-industry">{current.industry}</span>
-              </motion.div>
-
-              {/* Progress bar */}
-              <div className="tsl-progress-bar">
-                <motion.div
-                  className="tsl-progress-fill"
-                  key={`prog-${active}-${paused}`}
-                  style={{ background: current.color }}
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: paused ? undefined : 1 }}
-                  transition={{ duration: 5, ease: 'linear' }}
-                />
-              </div>
-            </motion.div>
-          </AnimatePresence>
-        </div>
-
-        {/* Next ghost card */}
-        <button
-          type="button"
-          className="tsl-ghost tsl-ghost-right"
-          onClick={next}
-          aria-label="Next testimonial"
-        >
-          <div className="tsl-ghost-arrow right">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M9 18l6-6-6-6" />
-            </svg>
-          </div>
-          <div className="tsl-ghost-card">
-            <div className="tsl-ghost-avatar" style={{ background: testimonials[nextIdx].color }}>
-              {testimonials[nextIdx].initials}
+              <TestimonialHCard item={item} isActive={idx === active} />
             </div>
-            <div className="tsl-ghost-info">
-              <strong>{testimonials[nextIdx].author}</strong>
-              <span>{testimonials[nextIdx].company}</span>
-            </div>
-          </div>
-        </button>
+          ))}
+        </motion.div>
       </div>
 
-      {/* Dot navigation */}
-      <div className="tsl-dots">
-        {testimonials.map((t, idx) => (
-          <button
-            key={idx}
-            type="button"
-            className={`tsl-dot ${idx === active ? 'tsl-dot-active' : ''}`}
-            onClick={() => goTo(idx)}
-            aria-label={`Go to testimonial ${idx + 1}`}
-            style={idx === active ? { background: current.color, width: 28, borderColor: current.color } : {}}
-          />
-        ))}
+      {/* ── Controls row ────────────────────────────────────── */}
+      <div className="tsl-controls">
+        {/* Prev */}
+        <button
+          type="button"
+          className="tsl-ctrl-btn"
+          onClick={() => snapTo(active - 1)}
+          disabled={active === 0}
+          aria-label="Previous"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+
+        {/* Dot indicators */}
+        <div className="tsl-dots">
+          {testimonials.map((t, idx) => (
+            <button
+              key={idx}
+              type="button"
+              className={`tsl-dot ${idx === active ? 'tsl-dot-active' : ''}`}
+              onClick={() => snapTo(idx)}
+              aria-label={`Jump to ${t.author}`}
+              style={idx === active ? { background: current.color, width: 24, borderColor: current.color } : {}}
+            />
+          ))}
+        </div>
+
+        {/* Next */}
+        <button
+          type="button"
+          className="tsl-ctrl-btn"
+          onClick={() => snapTo(active + 1)}
+          disabled={active === total - 1}
+          aria-label="Next"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+            <path d="M9 18l6-6-6-6" />
+          </svg>
+        </button>
       </div>
     </section>
   );
