@@ -1418,13 +1418,13 @@
   font-family: Georgia, serif;
   font-size: 64px;
   line-height: 1;
-  color: #d4af37; /* Gold */
+  color: #e02020; /* Brand Red */
 }
 
 .imc-stars {
   display: flex;
   gap: 4px;
-  color: #d4af37; /* Gold */
+  color: #e02020; /* Brand Red */
 }
 
 .imc-stars svg {
@@ -1451,7 +1451,6 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.2);
   display: grid;
   place-items: center;
   font-weight: 700;
@@ -1467,44 +1466,49 @@
 .imc-author-info strong {
   font-size: 15px;
   font-weight: 700;
+  color: #ffffff;
 }
 
 .imc-author-info span {
   font-size: 13px;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 
 /* ── Positioning States ── */
 
 /* Active (Center) */
 .imc-card-active {
-  background: #005b6e; /* Dark teal from screenshot */
+  background: #121212;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 3px solid #e02020;
   color: #ffffff;
   transform: translateX(0) scale(1.05);
   z-index: 3;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.8), 0 0 40px rgba(224, 32, 32, 0.08);
 }
 
 .imc-card-active .imc-avatar {
-  background: rgba(255, 255, 255, 0.15);
+  background: rgba(224, 32, 32, 0.15);
+  color: #e02020;
+  border: 1px solid rgba(224, 32, 32, 0.3);
 }
 
 /* Left & Right (Inactive) */
 .imc-card-left, .imc-card-right {
-  background: #ffffff;
-  color: #334155;
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.6);
   z-index: 2;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .imc-card-left .imc-avatar, .imc-card-right .imc-avatar {
-  background: #f1f5f9;
-  color: #0f172a;
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .imc-card-left {
-  /* Move left by (half center card + half side card + gap) */
-  /* center width is 440 * 1.05 = 462. Side width is 440 * 0.9 = 396 */
   /* offset = (462/2) + (396/2) + 20px gap = 231 + 198 + 20 = 449px */
   transform: translateX(-460px) scale(0.9);
 }
@@ -1515,8 +1519,9 @@
 
 /* Hidden States */
 .imc-card-hidden-left {
-  background: #ffffff;
-  color: #334155;
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.6);
   transform: translateX(-800px) scale(0.8);
   opacity: 0;
   z-index: 1;
@@ -1524,8 +1529,9 @@
 }
 
 .imc-card-hidden-right {
-  background: #ffffff;
-  color: #334155;
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.6);
   transform: translateX(800px) scale(0.8);
   opacity: 0;
   z-index: 1;
@@ -1546,17 +1552,19 @@
   height: 48px;
   border-radius: 8px;
   background: transparent;
-  border: 1px solid #005b6e;
-  color: #005b6e;
+  border: 1px solid rgba(224, 32, 32, 0.4);
+  color: #e02020;
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .imc-btn:hover {
-  background: #005b6e;
-  color: white;
+  background: #e02020;
+  color: #ffffff;
+  border-color: #e02020;
+  box-shadow: 0 4px 12px rgba(224, 32, 32, 0.4);
 }
 
 .imc-btn svg {
