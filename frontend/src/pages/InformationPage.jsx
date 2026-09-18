@@ -243,30 +243,12 @@ export default function InformationPage({ page }) {
 
   return (
     <main className="information-page">
-      <section className="information-hero">
-        <div className="information-container">
-          <p className="information-eyebrow">{content.eyebrow}</p>
-          <h1>{content.title}</h1>
-          <p className="information-intro">{content.intro}</p>
-          {page === 'about' && (
-            <div className="about-visual" aria-label="Industrial manufacturing overview">
-              <AstronautDoodle />
-              <div className="about-visual-overlay">
-                <span className="about-orbit about-orbit--one" />
-                <span className="about-orbit about-orbit--two" />
-                <div className="about-icon about-icon--precision" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M4 20 20 4M7 4h13v13M4 7v13h13" /></svg>
-                </div>
-                <div className="about-icon about-icon--quality" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="m12 3 7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Zm-3 9 2 2 4-4" /></svg>
-                </div>
-                <div className="about-icon about-icon--delivery" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M3 6h11v11H3zM14 10h4l3 3v4h-7zM7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm11 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" /></svg>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
+      <section 
+        className="unified-hero" 
+        style={{ backgroundImage: page === 'industries' ? "url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1920&q=80')" : "url('https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1920&q=80')" }}
+      >
+        <div className="unified-hero-overlay" />
+        <h1>{content.title}</h1>
       </section>
       <section className="information-body">
         <div className="information-container">

@@ -221,6 +221,13 @@ export default function About() {
   return (
     <div className="about-page">
       {/* ── 1. HERO SECTION ────────────────────────────────────────────── */}
+      <section 
+        className="unified-hero" 
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80')" }}
+      >
+        <div className="unified-hero-overlay" />
+        <h1>About Us</h1>
+      </section>
       <section className="about-hero">
         <div className="about-hero-bg-glow" />
         <div className="about-hero-grid-pattern" />

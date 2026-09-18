@@ -364,58 +364,12 @@ export default function Materials() {
   return (
     <div className="materials-page">
       {/* ── 1. HERO SECTION ────────────────────────────────────────────── */}
-      <section className="materials-hero">
-        <div className="materials-hero-glow" />
-        <div className="materials-hero-grid-pattern" />
-
-        <div className="materials-container">
-          <motion.div
-            className="materials-hero-content"
-            initial="hidden"
-            animate="visible"
-            variants={staggerContainer}
-          >
-            <motion.div className="materials-status-badge" variants={fadeUp}>
-              <span className="materials-status-dot" />
-              <span>50+ INDUSTRIAL POLYMERS &amp; ADVANCED COMPOSITES</span>
-            </motion.div>
-
-            <motion.h1 className="materials-hero-title" variants={fadeUp} custom={0.1}>
-              The Right Polymer. <br />
-              <span className="text-gradient">Engineered for the Job.</span>
-            </motion.h1>
-
-            <motion.p className="materials-hero-desc" variants={fadeUp} custom={0.2}>
-              Engineering plastics behave differently than metals—they expand with heat, absorb moisture,
-              and require specialized tool geometries. At Oregon Engineering &amp; Manufacturing, we guide
-              material selection from prototype to production to ensure flawless performance in your operating
-              environment.
-            </motion.p>
-
-            {/* Quick Metrics Bar */}
-            <motion.div className="materials-hero-metrics" variants={fadeUp} custom={0.3}>
-              <div className="hero-metric-item">
-                <strong>14+</strong>
-                <span>Core Polymer Families</span>
-              </div>
-              <div className="hero-metric-divider" />
-              <div className="hero-metric-item">
-                <strong>100%</strong>
-                <span>US Traceable Stock</span>
-              </div>
-              <div className="hero-metric-divider" />
-              <div className="hero-metric-item">
-                <strong>±0.001"</strong>
-                <span>Machining Precision</span>
-              </div>
-              <div className="hero-metric-divider" />
-              <div className="hero-metric-item">
-                <strong>FDA / NSF</strong>
-                <span>Sanitary Certifications</span>
-              </div>
-            </motion.div>
-          </motion.div>
-        </div>
+      <section 
+        className="unified-hero" 
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1920&q=80')" }}
+      >
+        <div className="unified-hero-overlay" />
+        <h1>Materials</h1>
       </section>
 
       {/* ── 2. FILTER & SEARCH CONTROL BAR ─────────────────────────────── */}
