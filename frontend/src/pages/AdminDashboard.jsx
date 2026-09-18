@@ -15,6 +15,33 @@ export default function AdminDashboard({ onLogout }) {
   const [editStatus, setEditStatus] = useState('idle');
   const [copiedRegistration, setCopiedRegistration] = useState(null);
 
+  const [activeTab, setActiveTab] = useState('applications');
+  const [settingsForm, setSettingsForm] = useState({ newEmail: '', currentPassword: '', newPassword: '' });
+  const [settingsStatus, setSettingsStatus] = useState('idle');
+  const [settingsMessage, setSettingsMessage] = useState('');
+
+  const handleSettingsUpdate = async (e) => {
+    e.preventDefault();
+    setSettingsStatus('loading');
+    setSettingsMessage('');
+    const token = localStorage.getItem('oem_admin_token');
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/admin/credentials`, {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify(settingsForm),
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || 'Update failed');
+      setSettingsStatus('success');
+      setSettingsMessage('Credentials updated successfully. Next time you log in, use your new credentials.');
+      setSettingsForm({ newEmail: '', currentPassword: '', newPassword: '' });
+    } catch (error) {
+      setSettingsStatus('error');
+      setSettingsMessage(error.message);
+    }
+  };
+
   const loadApplications = (searchTerm = search) => {
     const token = localStorage.getItem('oem_admin_token');
     setStatus('loading');
@@ -193,11 +220,11 @@ export default function AdminDashboard({ onLogout }) {
         {/* Left Sidebar Navigation */}
         <aside className="admin-sidebar">
           <nav className="admin-nav">
-            <a href="#" className="nav-item active" aria-current="page">
+            <a href="#" className={`nav-item ${activeTab === 'applications' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setActiveTab('applications'); }} aria-current={activeTab === 'applications' ? 'page' : undefined}>
               <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
               Applications
             </a>
-            <a href="#" className="nav-item disabled" title="Coming soon">
+            <a href="#" className={`nav-item ${activeTab === 'settings' ? 'active' : ''}`} onClick={(e) => { e.preventDefault(); setActiveTab('settings'); }}>
               <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
               Settings
             </a>
@@ -207,12 +234,14 @@ export default function AdminDashboard({ onLogout }) {
         {/* Main Content Workspace */}
         <main className="admin-main">
           
-          <div className="page-header">
-            <h1>Dashboard</h1>
-            <p>Monitor recruitment metrics and review recent candidate applications.</p>
-          </div>
+          {activeTab === 'applications' ? (
+            <>
+              <div className="page-header">
+                <h1>Dashboard</h1>
+                <p>Monitor recruitment metrics and review recent candidate applications.</p>
+              </div>
 
-          {/* KPI Stats Row */}
+              {/* KPI Stats Row */}
           <div className="stats-grid">
             <article className="stat-card">
               <div className="stat-card__icon stat-icon--blue">
@@ -309,6 +338,46 @@ export default function AdminDashboard({ onLogout }) {
               )}
             </div>
           </div>
+            </>
+          ) : (
+            <div className="settings-view">
+              <div className="page-header">
+                <h1>Settings</h1>
+                <p>Manage your admin account credentials.</p>
+              </div>
+
+              <div className="table-card settings-card">
+                <div className="table-card__header">
+                  <h2>Update Credentials</h2>
+                </div>
+                <div className="table-card__body p-6">
+                  <form className="settings-form" onSubmit={handleSettingsUpdate}>
+                    <div className="form-group">
+                      <label>New Email Address (Optional)</label>
+                      <input type="email" value={settingsForm.newEmail} onChange={(e) => setSettingsForm({ ...settingsForm, newEmail: e.target.value })} placeholder="Leave blank to keep current email" />
+                    </div>
+                    <div className="form-group">
+                      <label>New Password (Optional)</label>
+                      <input type="password" value={settingsForm.newPassword} onChange={(e) => setSettingsForm({ ...settingsForm, newPassword: e.target.value })} placeholder="Leave blank to keep current password" />
+                    </div>
+                    <div className="form-group">
+                      <label>Current Password (Required)</label>
+                      <input type="password" value={settingsForm.currentPassword} onChange={(e) => setSettingsForm({ ...settingsForm, currentPassword: e.target.value })} required placeholder="Enter current password to confirm changes" />
+                    </div>
+                    
+                    {settingsStatus === 'error' && <div className="form-error settings-error">{settingsMessage}</div>}
+                    {settingsStatus === 'success' && <div className="form-success settings-success">{settingsMessage}</div>}
+
+                    <div className="form-actions">
+                      <button type="submit" className="btn-primary" disabled={settingsStatus === 'loading' || !settingsForm.currentPassword}>
+                        {settingsStatus === 'loading' ? 'Saving...' : 'Save Changes'}
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          )}
         </main>
       </div>
 

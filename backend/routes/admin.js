@@ -3,21 +3,47 @@ const fs = require('fs');
 const path = require('path');
 const jwt = require('jsonwebtoken');
 const JobApplication = require('../models/JobApplication');
+const Admin = require('../models/Admin');
+const bcrypt = require('bcryptjs');
 const authenticateAdmin = require('../middleware/authenticateAdmin');
 
 const router = express.Router();
 
-router.post('/login', (req, res) => {
-  const { email, password } = req.body;
-  const validEmail = String(email || '').trim().toLowerCase() === String(process.env.ADMIN_EMAIL || '').trim().toLowerCase();
-  const validPassword = password === process.env.ADMIN_PASSWORD;
+router.post('/login', async (req, res) => {
+  try {
+    const { email, password } = req.body;
+    const inputEmail = String(email || '').trim().toLowerCase();
 
-  if (!validEmail || !validPassword) {
-    return res.status(401).json({ success: false, message: 'Incorrect email or password.' });
+    let admin = await Admin.findOne();
+
+    if (!admin) {
+      const envEmail = String(process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+      const envPassword = process.env.ADMIN_PASSWORD;
+      
+      if (inputEmail === envEmail && password === envPassword) {
+        const salt = await bcrypt.genSalt(10);
+        const hashedPassword = await bcrypt.hash(envPassword, salt);
+        admin = new Admin({ email: envEmail, password: hashedPassword });
+        await admin.save();
+      } else {
+        return res.status(401).json({ success: false, message: 'Incorrect email or password.' });
+      }
+    } else {
+      if (admin.email !== inputEmail) {
+        return res.status(401).json({ success: false, message: 'Incorrect email or password.' });
+      }
+      const isMatch = await bcrypt.compare(password, admin.password);
+      if (!isMatch) {
+        return res.status(401).json({ success: false, message: 'Incorrect email or password.' });
+      }
+    }
+
+    const token = jwt.sign({ type: 'admin', email: admin.email, id: admin._id }, process.env.JWT_SECRET, { expiresIn: '8h' });
+    return res.json({ success: true, token, expiresIn: 8 * 60 * 60 });
+  } catch (error) {
+    console.error('Login error:', error);
+    return res.status(500).json({ success: false, message: 'Server error during login.' });
   }
-
-  const token = jwt.sign({ type: 'admin', email: process.env.ADMIN_EMAIL }, process.env.JWT_SECRET, { expiresIn: '8h' });
-  return res.json({ success: true, token, expiresIn: 8 * 60 * 60 });
 });
 
 router.get('/session', authenticateAdmin, (req, res) => {
@@ -123,6 +149,36 @@ router.delete('/applications/:id', authenticateAdmin, async (req, res) => {
     res.json({ success: true, message: 'Application deleted successfully.' });
   } catch {
     res.status(500).json({ success: false, message: 'Unable to delete application.' });
+  }
+});
+
+router.put('/credentials', authenticateAdmin, async (req, res) => {
+  try {
+    const { newEmail, currentPassword, newPassword } = req.body;
+    
+    const admin = await Admin.findOne({ email: req.admin.email });
+    if (!admin) {
+      return res.status(404).json({ success: false, message: 'Admin not found.' });
+    }
+
+    const isMatch = await bcrypt.compare(currentPassword, admin.password);
+    if (!isMatch) {
+      return res.status(400).json({ success: false, message: 'Incorrect current password.' });
+    }
+
+    if (newEmail) {
+      admin.email = String(newEmail).trim().toLowerCase();
+    }
+    if (newPassword) {
+      const salt = await bcrypt.genSalt(10);
+      admin.password = await bcrypt.hash(newPassword, salt);
+    }
+
+    await admin.save();
+    res.json({ success: true, message: 'Credentials updated successfully.' });
+  } catch (error) {
+    console.error('Credentials update error:', error);
+    res.status(500).json({ success: false, message: 'Unable to update credentials.' });
   }
 });
 
