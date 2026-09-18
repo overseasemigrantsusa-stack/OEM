@@ -1348,159 +1348,111 @@
 }
 
 /* ─────────────────────────────────────────────────────────────────
-   TESTIMONIALS — HORIZONTAL DRAG-TO-SNAP CAROUSEL
+   TESTIMONIALS — LIGHTWEIGHT CSS FADE SLIDER
    ───────────────────────────────────────────────────────────────── */
 
-/* Section wrapper */
 .tsl-section {
-  position: relative;
-  padding: 100px 0 80px;
-  background: #0c0c0c;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  overflow: hidden;
+  padding: 90px 24px 80px;
+  background: #0d0d0d;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
 }
 
-/* Ambient color glow */
-.tsl-bg-glow {
-  position: absolute;
-  top: -180px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 800px;
-  height: 500px;
-  border-radius: 50%;
-  filter: blur(140px);
-  opacity: 0.1;
-  pointer-events: none;
-  transition: background 0.9s ease;
-}
-
-/* Header */
 .tsl-header {
   text-align: center;
-  max-width: 640px;
-  margin: 0 auto 52px;
-  padding: 0 24px;
+  max-width: 600px;
+  margin: 0 auto 48px;
 }
 
 .tsl-sub {
-  font-size: 15.5px;
-  color: rgba(255, 255, 255, 0.55);
+  font-size: 15px;
+  color: rgba(255,255,255,0.5);
   margin: 0;
-  line-height: 1.65;
+  line-height: 1.6;
 }
 
-/* ── Drag rail ──────────────────────────────────────────────────── */
-.tsl-rail-wrap {
-  width: 100%;
-  overflow: hidden;
-  cursor: grab;
-  /* Fade edges */
-  mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
-  padding: 16px 0 24px;
+/* ── Card wrap ─────────────────────────────────────────────────── */
+.tsl-card-wrap {
+  max-width: 760px;
+  margin: 0 auto 36px;
+  min-height: 220px;
 }
 
-.tsl-rail-wrap:active {
-  cursor: grabbing;
-}
-
-.tsl-rail {
+/* Card with left accent strip */
+.tsl-card {
   display: flex;
-  gap: 24px;
-  padding: 8px calc(50vw - 210px);   /* center first card */
-  will-change: transform;
-  user-select: none;
+  background: rgba(22,22,22,0.95);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 
-/* ── Individual card ────────────────────────────────────────────── */
-.tsl-hcard {
-  width: 420px;
+/* Fade-in animation when key changes */
+@keyframes tsl-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tsl-card-in {
+  animation: tsl-fade-in 0.4s ease both;
+}
+
+/* Left color strip */
+.tsl-card-strip {
+  width: 5px;
   flex-shrink: 0;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
-  padding: 0 0 24px;
+}
+
+/* Body */
+.tsl-card-body {
+  padding: 32px 36px;
   display: flex;
   flex-direction: column;
-  gap: 0;
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
-  cursor: pointer;
-}
-
-.tsl-hcard-active {
-  border-color: rgba(255, 255, 255, 0.16);
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.06);
-}
-
-/* Top color accent bar */
-.tsl-hcard-bar {
-  width: 100%;
-  height: 4px;
-  flex-shrink: 0;
-  border-radius: 20px 20px 0 0;
-  margin-bottom: 28px;
-}
-
-/* Decorative quote SVG */
-.tsl-hcard-qicon {
-  position: absolute;
-  top: 20px;
-  right: 24px;
-  width: 50px;
-  height: 38px;
-  pointer-events: none;
-}
-
-/* Inner content padding */
-.tsl-hcard-stars,
-.tsl-hcard-quote,
-.tsl-hcard-divider,
-.tsl-hcard-author,
-.tsl-hcard-footer {
-  padding-left: 28px;
-  padding-right: 28px;
-}
-
-/* Stars */
-.tsl-hcard-stars {
-  display: flex;
-  gap: 3px;
-  margin-bottom: 14px;
-}
-
-/* Quote text */
-.tsl-hcard-quote {
-  font-size: 14.5px;
-  line-height: 1.72;
-  color: rgba(255, 255, 255, 0.88);
-  font-style: italic;
-  margin: 0 0 20px;
+  gap: 16px;
   flex: 1;
 }
 
-/* Divider */
-.tsl-hcard-divider {
-  height: 1px;
-  background: rgba(255, 255, 255, 0.06);
-  margin: 0 0 18px;
-  padding: 0;
+/* Stars + metric row */
+.tsl-stars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tsl-metric {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  border-radius: 100px;
+  opacity: 0.9;
+}
+
+/* Quote */
+.tsl-quote {
+  font-size: 16px;
+  line-height: 1.72;
+  color: rgba(255,255,255,0.88);
+  font-style: italic;
+  margin: 0;
 }
 
 /* Author row */
-.tsl-hcard-author {
+.tsl-author {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  flex-wrap: wrap;
 }
 
-.tsl-hcard-avatar {
-  width: 42px;
-  height: 42px;
+.tsl-avatar {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -1508,151 +1460,72 @@
   font-weight: 900;
   color: #fff;
   flex-shrink: 0;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
 }
 
-.tsl-hcard-info {
+.tsl-author-info {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 1px;
+  gap: 2px;
 }
 
-.tsl-hcard-info strong {
+.tsl-author-info strong {
   font-size: 13.5px;
   font-weight: 700;
-  color: #ffffff;
-}
-
-.tsl-hcard-info span {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.5);
-}
-
-.tsl-hcard-info em {
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.72);
-  font-style: normal;
-  font-weight: 600;
-}
-
-/* Footer: tag + metric */
-.tsl-hcard-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.tsl-hcard-tag {
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.3px;
-  padding: 4px 10px;
-  border: 1px solid;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.tsl-hcard-metric {
-  font-size: 10.5px;
-  font-weight: 800;
-  color: rgba(255, 255, 255, 0.5);
-  letter-spacing: 0.3px;
-  white-space: nowrap;
-}
-
-/* ── Controls row ───────────────────────────────────────────────── */
-.tsl-controls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  margin-top: 16px;
-}
-
-/* Prev / Next buttons */
-.tsl-ctrl-btn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(255, 255, 255, 0.75);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: all 0.22s ease;
-}
-
-.tsl-ctrl-btn svg {
-  width: 18px;
-  height: 18px;
-}
-
-.tsl-ctrl-btn:hover:not(:disabled) {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.35);
   color: #fff;
 }
 
-.tsl-ctrl-btn:disabled {
-  opacity: 0.25;
-  cursor: not-allowed;
+.tsl-author-info span {
+  font-size: 11.5px;
+  color: rgba(255,255,255,0.45);
 }
 
-/* Dot indicators */
+.tsl-tag {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 4px 11px;
+  border: 1px solid;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+/* ── Dot nav ───────────────────────────────────────────────────── */
 .tsl-dots {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
 }
 
 .tsl-dot {
   width: 7px;
   height: 7px;
   border-radius: 100px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(255,255,255,0.12);
   cursor: pointer;
   padding: 0;
-  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.3s ease;
 }
 
-.tsl-dot:hover {
-  background: rgba(255, 255, 255, 0.4);
-}
+.tsl-dot:hover { background: rgba(255,255,255,0.4); }
 
 .tsl-dot-active {
-  height: 7px;
-  border-radius: 100px;
+  width: 22px;
 }
 
 /* ── Responsive ─────────────────────────────────────────────────── */
-@media (max-width: 768px) {
-  .tsl-hcard {
-    width: 320px;
+@media (max-width: 600px) {
+  .tsl-card-body {
+    padding: 24px 20px;
   }
 
-  .tsl-rail {
-    padding: 8px calc(50vw - 160px);
+  .tsl-quote {
+    font-size: 14.5px;
   }
 
-  .tsl-hcard-quote {
-    font-size: 13.5px;
-  }
-}
-
-@media (max-width: 480px) {
-  .tsl-section {
-    padding: 72px 0 60px;
-  }
-
-  .tsl-hcard {
-    width: 285px;
-  }
-
-  .tsl-rail {
-    padding: 8px calc(50vw - 142px);
+  .tsl-tag {
+    display: none;
   }
 }
