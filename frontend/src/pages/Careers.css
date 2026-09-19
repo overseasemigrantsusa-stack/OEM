@@ -112,22 +112,17 @@
   text-align: center;
   padding: 120px 24px 80px;
   overflow: hidden;
-  background: radial-gradient(
-    ellipse 80% 70% at 50% 0%,
-    rgba(204, 31, 31, 0.18) 0%,
-    transparent 70%
-  ),
-  rgba(10, 10, 10, 0.7);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
-.hero-bg-pattern {
+.hero-bg-overlay {
   position: absolute;
   inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
-  background-size: 60px 60px;
+  background: rgba(10, 10, 10, 0.75);
   pointer-events: none;
+  z-index: 1;
 }
 
 /* Animated bottom fade */
@@ -140,6 +135,7 @@
   height: 200px;
   background: linear-gradient(transparent, var(--black));
   pointer-events: none;
+  z-index: 1;
 }
 
 .hero-content {

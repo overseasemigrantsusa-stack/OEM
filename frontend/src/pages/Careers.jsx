@@ -333,8 +333,15 @@ export default function Careers() {
   return (
     <main className="careers-page">
       {/* ── HERO ─────────────────────────────────────────────── */}
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="careers-hero">
-        <div className="hero-bg-pattern" />
+      <motion.section 
+        initial={{ opacity: 0, y: 50 }} 
+        whileInView={{ opacity: 1, y: 0 }} 
+        viewport={{ once: true, amount: 0.02 }} 
+        transition={{ duration: 0.7, ease: "easeOut" }} 
+        className="careers-hero"
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80')" }}
+      >
+        <div className="hero-bg-overlay" />
         <div className="hero-content">
           <span className="hero-eyebrow">Join Our Team</span>
           <h1 className="hero-title">
