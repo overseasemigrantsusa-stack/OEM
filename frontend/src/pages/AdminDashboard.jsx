@@ -105,6 +105,7 @@ export default function AdminDashboard({ onLogout }) {
 
   const [showAddModal, setShowAddModal] = useState(false);
   const [addForm, setAddForm] = useState({ firstName: '', lastName: '', passportNumber: '', email: '', phone: '', position: '', experience: '', message: '', cv: null });
+  const [isCustomPosition, setIsCustomPosition] = useState(false);
   const [addStatus, setAddStatus] = useState('idle');
   const [addError, setAddError] = useState('');
 
@@ -132,6 +133,7 @@ export default function AdminDashboard({ onLogout }) {
 
   const openAddModal = () => {
     setAddForm({ firstName: '', lastName: '', passportNumber: '', email: '', phone: '', position: '', experience: '', message: '', cv: null });
+    setIsCustomPosition(false);
     setAddStatus('idle');
     setAddError('');
     setShowAddModal(true);
@@ -667,11 +669,44 @@ export default function AdminDashboard({ onLogout }) {
                     <input value={addForm.phone} onChange={(e) => setAddForm({ ...addForm, phone: e.target.value })} placeholder="Not Available if blank" />
                   </div>
                   <div className="form-group">
-                    <label>Applied Position <span className="optional-tag">Optional</span></label>
-                    <select value={addForm.position} onChange={(e) => setAddForm({ ...addForm, position: e.target.value })}>
-                      <option value="">— Select a position —</option>
-                      {POSITIONS.map((pos) => <option key={pos} value={pos}>{pos}</option>)}
-                    </select>
+                    <div className="label-with-action">
+                      <label>Applied Position <span className="optional-tag">{isCustomPosition ? 'Custom Text' : 'Optional'}</span></label>
+                      <button
+                        type="button"
+                        className="btn-toggle-custom"
+                        onClick={() => {
+                          setIsCustomPosition(!isCustomPosition);
+                          setAddForm({ ...addForm, position: '' });
+                        }}
+                      >
+                        {isCustomPosition ? '← Select from list' : '✏️ Type custom position'}
+                      </button>
+                    </div>
+                    {isCustomPosition ? (
+                      <input
+                        type="text"
+                        value={addForm.position}
+                        onChange={(e) => setAddForm({ ...addForm, position: e.target.value })}
+                        placeholder="Type custom position..."
+                        autoFocus
+                      />
+                    ) : (
+                      <select
+                        value={addForm.position}
+                        onChange={(e) => {
+                          if (e.target.value === '__custom__') {
+                            setIsCustomPosition(true);
+                            setAddForm({ ...addForm, position: '' });
+                          } else {
+                            setAddForm({ ...addForm, position: e.target.value });
+                          }
+                        }}
+                      >
+                        <option value="">— Select a position —</option>
+                        <option value="__custom__">✏️ + Type Custom Position...</option>
+                        {POSITIONS.map((pos) => <option key={pos} value={pos}>{pos}</option>)}
+                      </select>
+                    )}
                   </div>
                   <div className="form-group">
                     <label>Years of Experience <span className="optional-tag">Optional</span></label>

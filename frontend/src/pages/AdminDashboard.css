@@ -933,3 +933,33 @@
   border-color: var(--accent-red);
   color: #fca5a5;
 }
+
+/* Custom position toggle styles */
+.label-with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.label-with-action label {
+  margin-bottom: 0 !important;
+}
+
+.btn-toggle-custom {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.btn-toggle-custom:hover {
+  color: #f87171;
+  text-decoration: underline;
+}
