@@ -127,7 +127,7 @@ function App() {
             role="presentation"
             onClick={() => setShowWelcomeModal(false)}
           >
-            <section
+            <div
               className="welcome-modal"
               role="dialog"
               aria-modal="true"
@@ -160,7 +160,7 @@ function App() {
                   Close
                 </button>
               </div>
-            </section>
+            </div>
           </div>
         )}
         {showAdminLogin && (

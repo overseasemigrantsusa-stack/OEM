@@ -184,7 +184,7 @@ export default function OfferVerification() {
       </motion.section>
       {result && (
         <div className="verification-modal-backdrop" role="presentation" onClick={() => setResult(null)}>
-          <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="verification-modal" role="dialog" aria-modal="true" aria-labelledby="verification-modal-title" onClick={(event) => event.stopPropagation()}>
+          <div className="verification-modal" role="dialog" aria-modal="true" aria-labelledby="verification-modal-title" onClick={(event) => event.stopPropagation()}>
             <button type="button" className="verification-modal-close" onClick={() => setResult(null)} aria-label="Close verification result">&times;</button>
             <span className="verification-modal-label" id="verification-modal-title">Verification Successful</span>
             <div className="verification-modal-brand">
@@ -192,7 +192,7 @@ export default function OfferVerification() {
               <strong>Oregon Engineering <span>&amp; Manufacturing</span></strong>
             </div>
             <img className="verification-card-image" src={createVerificationImage(result)} alt={`Verified employment record for ${result.firstName} ${result.lastName}`} />
-          </motion.section>
+          </div>
         </div>
       )}
     </main>
