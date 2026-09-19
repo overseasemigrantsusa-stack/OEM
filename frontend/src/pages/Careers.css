@@ -48,7 +48,6 @@
   font-family: var(--font);
   background: transparent;
   color: var(--white);
-  overflow-x: hidden;
   display: flex;
   flex-direction: column;
 }

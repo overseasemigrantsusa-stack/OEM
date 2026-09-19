@@ -211,7 +211,7 @@ function Testimonials() {
 
 export default function Home() {
   const containerRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: containerRef });
+  const { scrollYProgress } = useScroll();
 
   // Parallax transforms
   const heroY = useTransform(scrollYProgress, [0, 0.25], [0, -200]);
