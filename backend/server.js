@@ -1,3 +1,11 @@
+const dns = require('dns');
+// Use public DNS to resolve MongoDB Atlas SRV records on networks/ISPs that block them
+try {
+  dns.setServers(['8.8.8.8', '8.8.4.4', '1.1.1.1']);
+} catch (e) {
+  console.warn('Could not set custom DNS servers:', e.message);
+}
+
 const express = require('express');
 const mongoose = require('mongoose');
 require('dotenv').config();
