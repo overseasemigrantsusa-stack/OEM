@@ -339,7 +339,7 @@ export default function Careers() {
         viewport={{ once: true, amount: 0.02 }} 
         transition={{ duration: 0.7, ease: "easeOut" }} 
         className="careers-hero"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80')" }}
+        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1920&q=80')" }}
       >
         <div className="hero-bg-overlay" />
         <div className="hero-content">
