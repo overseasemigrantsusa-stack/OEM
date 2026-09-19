@@ -226,25 +226,44 @@
 
 /* CTA Button */
 .navbar__cta {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #CC1F1F;
+  background: transparent;
+  border: 1px solid #CC1F1F;
   color: #ffffff;
   font-size: 13px;
   font-weight: 700;
   padding: 10px 24px;
   border-radius: 50px;
   text-decoration: none;
-  transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: 0 4px 16px rgba(204, 31, 31, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 16px rgba(204, 31, 31, 0.15);
   letter-spacing: 0.3px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.navbar__cta::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: #CC1F1F;
+  transition: height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: -1;
 }
 
 .navbar__cta:hover {
-  background: #E02020;
   transform: translateY(-2px);
   box-shadow: 0 8px 28px rgba(204, 31, 31, 0.45);
+}
+
+.navbar__cta:hover::before {
+  height: 100%;
 }
 
 .navbar__cta svg {
@@ -456,20 +475,40 @@
 }
 
 .navbar__mobile-cta {
+  position: relative;
   margin-top: 24px;
-  background: #CC1F1F;
+  background: transparent;
+  border: 1px solid #CC1F1F;
   color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   padding: 16px 40px;
   border-radius: 50px;
   text-decoration: none;
-  transition: background 0.3s ease;
-  box-shadow: 0 6px 20px rgba(204, 31, 31, 0.35);
+  transition: box-shadow 0.3s ease;
+  box-shadow: 0 6px 20px rgba(204, 31, 31, 0.15);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.navbar__mobile-cta::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: #CC1F1F;
+  transition: height 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: -1;
 }
 
 .navbar__mobile-cta:hover {
-  background: #E02020;
+  box-shadow: 0 6px 20px rgba(204, 31, 31, 0.35);
+}
+
+.navbar__mobile-cta:hover::before {
+  height: 100%;
 }
 
 .navbar__mobile-admin {
