@@ -6,7 +6,10 @@ let isConnected = false;
 let connectionPromise;
 
 async function connectDB() {
-  if (isConnected && mongoose.connection.readyState === 1) return;
+  if (mongoose.connection.readyState === 1) {
+    isConnected = true;
+    return;
+  }
 
   if (!connectionPromise) {
     const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
