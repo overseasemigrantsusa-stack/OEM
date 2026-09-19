@@ -22,48 +22,48 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Brands Marquee */}
+      {/* Industries Served Marquee */}
       <div className="footer-marquee-section">
         <div className="marquee-line line-right">
           <div className="marquee-content">
-            <span>BOEING</span> <span className="separator">•</span>
-            <span>INTEL</span> <span className="separator">•</span>
-            <span>LAM RESEARCH</span> <span className="separator">•</span>
-            <span>NIKE</span> <span className="separator">•</span>
-            <span>DAIMLER</span> <span className="separator">•</span>
-            <span>BOEING</span> <span className="separator">•</span>
-            <span>INTEL</span> <span className="separator">•</span>
-            <span>LAM RESEARCH</span> <span className="separator">•</span>
-            <span>NIKE</span> <span className="separator">•</span>
-            <span>DAIMLER</span>
+            <span>AEROSPACE & DEFENSE</span> <span className="separator">•</span>
+            <span>SEMICONDUCTOR EQUIPMENT</span> <span className="separator">•</span>
+            <span>INDUSTRIAL AUTOMATION</span> <span className="separator">•</span>
+            <span>ENERGY & POWER</span> <span className="separator">•</span>
+            <span>HEAVY MACHINERY</span> <span className="separator">•</span>
+            <span>AEROSPACE & DEFENSE</span> <span className="separator">•</span>
+            <span>SEMICONDUCTOR EQUIPMENT</span> <span className="separator">•</span>
+            <span>INDUSTRIAL AUTOMATION</span> <span className="separator">•</span>
+            <span>ENERGY & POWER</span> <span className="separator">•</span>
+            <span>HEAVY MACHINERY</span>
           </div>
         </div>
         <div className="marquee-line line-left">
           <div className="marquee-content">
-            <span>TEKTRONIX</span> <span className="separator">•</span>
-            <span>PRECISION CASTPARTS</span> <span className="separator">•</span>
-            <span>FLIR SYSTEMS</span> <span className="separator">•</span>
-            <span>COLUMBIA</span> <span className="separator">•</span>
-            <span>HP</span> <span className="separator">•</span>
-            <span>TEKTRONIX</span> <span className="separator">•</span>
-            <span>PRECISION CASTPARTS</span> <span className="separator">•</span>
-            <span>FLIR SYSTEMS</span> <span className="separator">•</span>
-            <span>COLUMBIA</span> <span className="separator">•</span>
-            <span>HP</span>
+            <span>PRECISION ROBOTICS</span> <span className="separator">•</span>
+            <span>MEDICAL & BIOPHARMA</span> <span className="separator">•</span>
+            <span>AUTOMOTIVE & TRANSPORT</span> <span className="separator">•</span>
+            <span>CHEMICAL PROCESSING</span> <span className="separator">•</span>
+            <span>MATERIAL HANDLING</span> <span className="separator">•</span>
+            <span>PRECISION ROBOTICS</span> <span className="separator">•</span>
+            <span>MEDICAL & BIOPHARMA</span> <span className="separator">•</span>
+            <span>AUTOMOTIVE & TRANSPORT</span> <span className="separator">•</span>
+            <span>CHEMICAL PROCESSING</span> <span className="separator">•</span>
+            <span>MATERIAL HANDLING</span>
           </div>
         </div>
         <div className="marquee-line line-right-slow">
           <div className="marquee-content">
-            <span>MICROSOFT</span> <span className="separator">•</span>
-            <span>AMAZON</span> <span className="separator">•</span>
-            <span>TESLA</span> <span className="separator">•</span>
-            <span>NVIDIA</span> <span className="separator">•</span>
-            <span>APPLE</span> <span className="separator">•</span>
-            <span>MICROSOFT</span> <span className="separator">•</span>
-            <span>AMAZON</span> <span className="separator">•</span>
-            <span>TESLA</span> <span className="separator">•</span>
-            <span>NVIDIA</span> <span className="separator">•</span>
-            <span>APPLE</span>
+            <span>ELECTRONICS MANUFACTURING</span> <span className="separator">•</span>
+            <span>STRUCTURAL FABRICATION</span> <span className="separator">•</span>
+            <span>CLEANROOM SYSTEMS</span> <span className="separator">•</span>
+            <span>COMMERCIAL OEM</span> <span className="separator">•</span>
+            <span>MARINE & INFRASTRUCTURE</span> <span className="separator">•</span>
+            <span>ELECTRONICS MANUFACTURING</span> <span className="separator">•</span>
+            <span>STRUCTURAL FABRICATION</span> <span className="separator">•</span>
+            <span>CLEANROOM SYSTEMS</span> <span className="separator">•</span>
+            <span>COMMERCIAL OEM</span> <span className="separator">•</span>
+            <span>MARINE & INFRASTRUCTURE</span>
           </div>
         </div>
       </div>
