@@ -1,5 +1,5 @@
 import { useRef, useState, useEffect } from 'react';
-import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring, useInView, animate } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import './Home.css';
 
@@ -59,6 +59,29 @@ function ServiceCard({ icon, title, description, index }) {
    ───────────────────────────────────────────────────────────────── */
 
 function StatItem({ number, label }) {
+  const nodeRef = useRef(null);
+  const isInView = useInView(nodeRef, { once: true, margin: "-50px" });
+
+  useEffect(() => {
+    const match = String(number).match(/^([\d.]+)(.*)$/);
+    const targetValue = match ? parseFloat(match[1]) : 0;
+    const suffix = match ? match[2] : '';
+    const isFloat = String(number).includes('.');
+
+    if (isInView && nodeRef.current) {
+      const controls = animate(0, targetValue, {
+        duration: 2,
+        ease: "easeOut",
+        onUpdate: (value) => {
+          if (nodeRef.current) {
+            nodeRef.current.textContent = (isFloat ? value.toFixed(1) : Math.round(value)) + suffix;
+          }
+        }
+      });
+      return () => controls.stop();
+    }
+  }, [isInView, number]);
+
   return (
     <motion.div
       className="stat-block"
@@ -67,7 +90,7 @@ function StatItem({ number, label }) {
       whileInView="visible"
       viewport={{ once: true }}
     >
-      <span className="stat-num">{number}</span>
+      <span className="stat-num" ref={nodeRef}>0</span>
       <span className="stat-lbl">{label}</span>
     </motion.div>
   );

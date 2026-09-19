@@ -430,7 +430,7 @@
 .stat-num {
   font-size: 40px;
   font-weight: 800;
-  color: var(--red-bright);
+  color: var(--white);
   line-height: 1;
   margin-bottom: 6px;
 }
