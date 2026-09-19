@@ -7,6 +7,7 @@ const JobApplication = require('../models/JobApplication');
 const Admin = require('../models/Admin');
 const bcrypt = require('bcryptjs');
 const authenticateAdmin = require('../middleware/authenticateAdmin');
+const { uploadToSupabase } = require('../config/supabase');
 
 const router = express.Router();
 
@@ -112,7 +113,6 @@ router.get('/applications/:id', authenticateAdmin, async (req, res) => {
     const application = await JobApplication.findById(req.params.id).select('-__v');
     if (!application) return res.status(404).json({ success: false, message: 'Application not found.' });
     const data = application.toObject();
-    delete data.resumeUrl;
     data.hasCv = Boolean(application.resumeUrl || application.resumeName);
     res.json({ success: true, data });
   } catch {
@@ -125,21 +125,44 @@ router.get('/applications/:id/cv', authenticateAdmin, async (req, res) => {
     const application = await JobApplication.findById(req.params.id).select('+resumeData resumeName resumeMimeType resumeUrl');
     if (!application) return res.status(404).json({ success: false, message: 'CV not found.' });
 
+    // 1. If stored on Supabase (or external URL)
+    if (application.resumeUrl && application.resumeUrl.startsWith('http')) {
+      try {
+        const fileResponse = await fetch(application.resumeUrl);
+        if (fileResponse.ok) {
+          const buffer = Buffer.from(await fileResponse.arrayBuffer());
+          res.type(application.resumeMimeType || 'application/pdf');
+          res.set('Content-Disposition', `${req.query.view === '1' ? 'inline' : 'attachment'}; filename="${application.resumeName || 'applicant-cv'}"`);
+          return res.send(buffer);
+        }
+      } catch (fetchErr) {
+        console.error('Error proxying Supabase file, redirecting:', fetchErr.message);
+        return res.redirect(application.resumeUrl);
+      }
+    }
+
+    // 2. Legacy MongoDB buffer storage
     if (application.resumeData?.length) {
       res.type(application.resumeMimeType || 'application/octet-stream');
       res.set('Content-Disposition', `${req.query.view === '1' ? 'inline' : 'attachment'}; filename="${application.resumeName || 'applicant-cv'}"`);
       return res.send(application.resumeData);
     }
 
-    if (!application.resumeUrl) return res.status(404).json({ success: false, message: 'CV not found.' });
-    const filePath = path.resolve(application.resumeUrl);
-    if (!fs.existsSync(filePath)) return res.status(404).json({ success: false, message: 'CV not found.' });
-    if (req.query.view === '1') {
-      res.type(path.extname(filePath));
-      return res.sendFile(filePath);
+    // 3. Local filesystem fallback
+    if (application.resumeUrl) {
+      const filePath = path.resolve(application.resumeUrl);
+      if (fs.existsSync(filePath)) {
+        if (req.query.view === '1') {
+          res.type(path.extname(filePath));
+          return res.sendFile(filePath);
+        }
+        return res.download(filePath, path.basename(filePath));
+      }
     }
-    return res.download(filePath, path.basename(filePath));
-  } catch {
+
+    return res.status(404).json({ success: false, message: 'CV not found.' });
+  } catch (err) {
+    console.error('CV endpoint error:', err);
     return res.status(404).json({ success: false, message: 'CV not found.' });
   }
 });
@@ -164,6 +187,19 @@ router.post('/applications', authenticateAdmin, handleAdminUpload, async (req, r
 
     const passportRaw = passportNumber ? String(passportNumber).trim().toUpperCase() : null;
 
+    // Upload CV to Supabase Storage Bucket [uploads]
+    let resumeUrl = '';
+    let resumeData = undefined;
+    if (req.file) {
+      try {
+        const uploadResult = await uploadToSupabase(req.file.buffer, req.file.originalname, req.file.mimetype);
+        resumeUrl = uploadResult.publicUrl;
+      } catch (uploadErr) {
+        console.warn('Admin Supabase upload warning, falling back to buffer:', uploadErr.message);
+        resumeData = req.file.buffer;
+      }
+    }
+
     let application;
     for (let attempt = 0; attempt < 5 && !application; attempt += 1) {
       try {
@@ -177,8 +213,8 @@ router.post('/applications', authenticateAdmin, handleAdminUpload, async (req, r
           position: position ? String(position).trim() : NA,
           experience: experience ? String(experience).trim() : NA,
           message: message ? String(message).trim() : '',
-          resumeUrl: '',
-          resumeData: req.file ? req.file.buffer : undefined,
+          resumeUrl,
+          resumeData,
           resumeName: req.file ? req.file.originalname : '',
           resumeMimeType: req.file ? req.file.mimetype : '',
         });

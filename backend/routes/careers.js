@@ -2,6 +2,7 @@ const express = require('express');
 const multer = require('multer');
 const router = express.Router();
 const JobApplication = require('../models/JobApplication');
+const { uploadToSupabase } = require('../config/supabase');
 
 const storage = multer.memoryStorage();
 const upload = multer({
@@ -45,6 +46,17 @@ router.post(['/apply', '/apply/'], handleUpload, async (req, res) => {
       return res.status(400).json({ success: false, message: 'Please enter a valid email and phone number.' });
     }
 
+    // Upload CV to Supabase Storage Bucket [uploads]
+    let resumeUrl = '';
+    let resumeData = undefined;
+    try {
+      const uploadResult = await uploadToSupabase(req.file.buffer, req.file.originalname, req.file.mimetype);
+      resumeUrl = uploadResult.publicUrl;
+    } catch (uploadErr) {
+      console.warn('Supabase upload warning, falling back to buffer:', uploadErr.message);
+      resumeData = req.file.buffer;
+    }
+
     let application;
     for (let attempt = 0; attempt < 5 && !application; attempt += 1) {
       try {
@@ -58,8 +70,8 @@ router.post(['/apply', '/apply/'], handleUpload, async (req, res) => {
           position,
           experience,
           message,
-          resumeUrl: '',
-          resumeData: req.file.buffer,
+          resumeUrl,
+          resumeData,
           resumeName: req.file.originalname,
           resumeMimeType: req.file.mimetype,
         });
