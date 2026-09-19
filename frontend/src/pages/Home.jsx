@@ -441,6 +441,20 @@ export default function Home() {
               </p>
               <Link to="/careers" className="cta-button">Learn More →</Link>
             </motion.div>
+
+            <motion.div
+              className="about-image-wrapper right-align"
+              initial={{ opacity: 0, x: 80 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: '-100px' }}
+              transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
+            >
+              <img 
+                src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&q=80&w=800" 
+                alt="Oregon Engineering Facility" 
+                className="about-image" 
+              />
+            </motion.div>
           </div>
         </motion.section>
 
