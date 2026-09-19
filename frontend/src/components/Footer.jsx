@@ -22,6 +22,52 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Brands Marquee */}
+      <div className="footer-marquee-section">
+        <div className="marquee-line line-right">
+          <div className="marquee-content">
+            <span>BOEING</span> <span className="separator">•</span>
+            <span>INTEL</span> <span className="separator">•</span>
+            <span>LAM RESEARCH</span> <span className="separator">•</span>
+            <span>NIKE</span> <span className="separator">•</span>
+            <span>DAIMLER</span> <span className="separator">•</span>
+            <span>BOEING</span> <span className="separator">•</span>
+            <span>INTEL</span> <span className="separator">•</span>
+            <span>LAM RESEARCH</span> <span className="separator">•</span>
+            <span>NIKE</span> <span className="separator">•</span>
+            <span>DAIMLER</span>
+          </div>
+        </div>
+        <div className="marquee-line line-left">
+          <div className="marquee-content">
+            <span>TEKTRONIX</span> <span className="separator">•</span>
+            <span>PRECISION CASTPARTS</span> <span className="separator">•</span>
+            <span>FLIR SYSTEMS</span> <span className="separator">•</span>
+            <span>COLUMBIA</span> <span className="separator">•</span>
+            <span>HP</span> <span className="separator">•</span>
+            <span>TEKTRONIX</span> <span className="separator">•</span>
+            <span>PRECISION CASTPARTS</span> <span className="separator">•</span>
+            <span>FLIR SYSTEMS</span> <span className="separator">•</span>
+            <span>COLUMBIA</span> <span className="separator">•</span>
+            <span>HP</span>
+          </div>
+        </div>
+        <div className="marquee-line line-right-slow">
+          <div className="marquee-content">
+            <span>MICROSOFT</span> <span className="separator">•</span>
+            <span>AMAZON</span> <span className="separator">•</span>
+            <span>TESLA</span> <span className="separator">•</span>
+            <span>NVIDIA</span> <span className="separator">•</span>
+            <span>APPLE</span> <span className="separator">•</span>
+            <span>MICROSOFT</span> <span className="separator">•</span>
+            <span>AMAZON</span> <span className="separator">•</span>
+            <span>TESLA</span> <span className="separator">•</span>
+            <span>NVIDIA</span> <span className="separator">•</span>
+            <span>APPLE</span>
+          </div>
+        </div>
+      </div>
+
       {/* Main Footer */}
       <div className="footer-main">
         <div className="footer-container">
