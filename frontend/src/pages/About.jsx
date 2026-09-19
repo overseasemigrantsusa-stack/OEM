@@ -221,16 +221,16 @@ export default function About() {
   return (
     <div className="about-page">
       {/* ── 1. HERO SECTION ────────────────────────────────────────────── */}
-      <section 
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} 
         className="unified-hero" 
         style={{ backgroundImage: "url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1920&q=80')" }}
       >
         <div className="unified-hero-overlay" />
         <h1>About Us</h1>
-      </section>
+      </motion.section>
 
       {/* ── 2. IMPACT STATS BAR ────────────────────────────────────────── */}
-      <section className="about-stats-bar">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="about-stats-bar">
         <div className="about-container">
           <motion.div
             className="about-stats-grid"
@@ -264,10 +264,10 @@ export default function About() {
             </motion.div>
           </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── 3. STORY & MISSION ─────────────────────────────────────────── */}
-      <section className="about-story-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="about-story-section">
         <div className="about-container">
           <div className="about-story-layout">
             <motion.div
@@ -349,10 +349,10 @@ export default function About() {
             </motion.div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── 4. CORE PILLARS & OPERATIONAL VALUES ───────────────────────── */}
-      <section className="about-pillars-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="about-pillars-section">
         <div className="about-container">
           <div className="pillars-header">
             <div className="section-eyebrow">
@@ -389,10 +389,10 @@ export default function About() {
             ))}
           </motion.div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── 5. INTERACTIVE CAPABILITY SHOWCASE ─────────────────────────── */}
-      <section className="about-capabilities-showcase" id="capabilities-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="about-capabilities-showcase" id="capabilities-section">
         <div className="about-container">
           <div className="capabilities-header">
             <div className="section-eyebrow">
@@ -482,10 +482,10 @@ export default function About() {
             </motion.div>
           </AnimatePresence>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── 6. PRODUCTION WORKFLOW TIMELINE ───────────────────────────── */}
-      <section className="about-workflow-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="about-workflow-section">
         <div className="about-container">
           <div className="workflow-header">
             <div className="section-eyebrow">
@@ -517,10 +517,10 @@ export default function About() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── 7. QUALITY CERTIFICATIONS & STANDARDS ──────────────────────── */}
-      <section className="about-certifications-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="about-certifications-section">
         <div className="about-container">
           <div className="certifications-box">
             <div className="certifications-intro">
@@ -568,10 +568,10 @@ export default function About() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── 8. ENGINEERING FAQ ACCORDION ───────────────────────────────── */}
-      <section className="about-faq-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="about-faq-section">
         <div className="about-container">
           <div className="faq-header">
             <div className="section-eyebrow">
@@ -628,10 +628,10 @@ export default function About() {
             })}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── 9. CLOSING CALL TO ACTION ─────────────────────────────────── */}
-      <section className="about-cta-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="about-cta-section">
         <div className="about-container">
           <div className="about-cta-card">
             <div className="about-cta-glow" />
@@ -659,7 +659,7 @@ export default function About() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }

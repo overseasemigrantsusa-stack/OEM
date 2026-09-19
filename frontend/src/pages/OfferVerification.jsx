@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { API_BASE_URL } from '../api';
 import './OfferVerification.css';
+import { motion } from 'framer-motion';
 
 const verificationSteps = [
   {
@@ -101,13 +102,13 @@ export default function OfferVerification() {
 
   return (
     <main className="offer-page">
-      <section className="offer-page-hero">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="offer-page-hero">
         <span className="offer-page-eyebrow">Secure Candidate Services</span>
         <h1>Offer Letter Verification</h1>
         <p>Verify an authorized employment offer using your registration number or passport number.</p>
-      </section>
+      </motion.section>
 
-      <section className="offer-process-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="offer-process-section">
         <div className="offer-verification-card">
           <div className="offer-form-column">
             <span className="offer-form-label">Authorized Lookup</span>
@@ -180,10 +181,10 @@ export default function OfferVerification() {
           onboarding, or placement. For career-related queries, contact{' '}
           <a href="mailto:hr@oregonem.com">hr@oregonem.com</a>.
         </p>
-      </section>
+      </motion.section>
       {result && (
         <div className="verification-modal-backdrop" role="presentation" onClick={() => setResult(null)}>
-          <section className="verification-modal" role="dialog" aria-modal="true" aria-labelledby="verification-modal-title" onClick={(event) => event.stopPropagation()}>
+          <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="verification-modal" role="dialog" aria-modal="true" aria-labelledby="verification-modal-title" onClick={(event) => event.stopPropagation()}>
             <button type="button" className="verification-modal-close" onClick={() => setResult(null)} aria-label="Close verification result">&times;</button>
             <span className="verification-modal-label" id="verification-modal-title">Verification Successful</span>
             <div className="verification-modal-brand">
@@ -191,7 +192,7 @@ export default function OfferVerification() {
               <strong>Oregon Engineering <span>&amp; Manufacturing</span></strong>
             </div>
             <img className="verification-card-image" src={createVerificationImage(result)} alt={`Verified employment record for ${result.firstName} ${result.lastName}`} />
-          </section>
+          </motion.section>
         </div>
       )}
     </main>

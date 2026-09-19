@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { API_BASE_URL } from '../api';
 import './Careers.css';
+import { motion } from 'framer-motion';
 
 const featuredJobOpenings = [
   {
@@ -332,7 +333,7 @@ export default function Careers() {
   return (
     <main className="careers-page">
       {/* ── HERO ─────────────────────────────────────────────── */}
-      <section className="careers-hero">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="careers-hero">
         <div className="hero-bg-pattern" />
         <div className="hero-content">
           <span className="hero-eyebrow">Join Our Team</span>
@@ -377,10 +378,10 @@ export default function Careers() {
         <div className="hero-scroll-indicator">
           <div className="scroll-dot" />
         </div>
-      </section>
+      </motion.section>
 
       {/* ── WHY JOIN US ──────────────────────────────────────── */}
-      <section className="why-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="why-section">
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Why Oregon Engineering</span>
@@ -459,10 +460,10 @@ export default function Careers() {
             ))}
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── OPEN POSITIONS ───────────────────────────────────── */}
-      <section className="openings-section" id="openings">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="openings-section" id="openings">
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">Open Positions</h2>
@@ -575,10 +576,10 @@ export default function Careers() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── APPLICATION FORM ─────────────────────────────────── */}
-      <section className="form-section" id="apply-form" ref={formRef}>
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="form-section" id="apply-form" ref={formRef}>
         <div className="container">
           <div className="form-wrapper">
             <div className="form-left">
@@ -826,10 +827,10 @@ export default function Careers() {
             </div>
           </div>
         </div>
-      </section>
+      </motion.section>
 
       {/* ── FOOTER CTA ───────────────────────────────────────── */}
-      <section className="careers-footer-cta">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="careers-footer-cta">
         <div className="container">
           <div className="footer-cta-inner">
             <div className="footer-cta-logo">
@@ -854,7 +855,7 @@ export default function Careers() {
             </a>
           </div>
         </div>
-      </section>
+      </motion.section>
     </main>
   );
 }

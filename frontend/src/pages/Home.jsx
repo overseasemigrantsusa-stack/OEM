@@ -161,7 +161,7 @@ function Testimonials() {
   }, []);
 
   return (
-    <section className="scatter-section" id="testimonials">
+    <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="scatter-section" id="testimonials">
       <div className="scatter-container">
         
         {/* Central Text */}
@@ -201,7 +201,7 @@ function Testimonials() {
         })}
 
       </div>
-    </section>
+    </motion.section>
   );
 }
 
@@ -396,7 +396,7 @@ export default function Home() {
         </motion.section>
 
         {/* ── STATS BAR ───────────────────────────────────── */}
-        <section className="stats-bar">
+        <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="stats-bar">
           <div className="stats-inner">
             <StatItem number="25+" label="Years of Experience" />
             <div className="stats-divider" />
@@ -406,7 +406,7 @@ export default function Home() {
             <div className="stats-divider" />
             <StatItem number="99.7%" label="Quality Rate" />
           </div>
-        </section>
+        </motion.section>
 
         {/* ── REDESIGNED ABOUT ────────────────────────────────────────── */}
         <motion.section
@@ -475,7 +475,7 @@ export default function Home() {
         </motion.section>
 
         {/* ── FEATURED WORK ─────────────────────────────────── */}
-        <section className="featured-section">
+        <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="featured-section">
           <div className="featured-content">
             <motion.div
               className="featured-header"
@@ -502,7 +502,7 @@ export default function Home() {
               <Link to="/careers" className="featured-action-secondary">Meet the team</Link>
             </div>
           </div>
-        </section>
+        </motion.section>
 
         {/* ── SERVICES ─────────────────────────────────────── */}
         <motion.section
@@ -580,7 +580,7 @@ export default function Home() {
         </motion.section>
 
         {/* ── CAREERS & OFFER VERIFICATION ───────────────────── */}
-        <section className="home-careers-section" id="offer-verification">
+        <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="home-careers-section" id="offer-verification">
           <div className="home-hiring-banner">
             <div>
               <h2>We Are Hiring <span>— Skilled &amp; General Opportunities</span></h2>
@@ -638,7 +638,7 @@ export default function Home() {
               </a>
             </div>
           </div>
-        </section>
+        </motion.section>
 
       </div>
     </div>

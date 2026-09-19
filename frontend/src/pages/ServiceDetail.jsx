@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import './InformationPage.css';
+import { motion } from 'framer-motion';
 
 const serviceContent = {
   'cnc-plastic-routing': {
@@ -50,14 +51,14 @@ export default function ServiceDetail({ service }) {
 
   return (
     <main className="information-page service-detail-page">
-      <section 
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} 
         className="unified-hero" 
         style={{ backgroundImage: "url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80')" }}
       >
         <div className="unified-hero-overlay" />
         <h1>{content.title}</h1>
-      </section>
-      <section className="information-body">
+      </motion.section>
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="information-body">
         <div className="information-container service-page-content">
           <div className="service-intro-row">
             <div><p className="information-eyebrow">What we deliver</p><h2>Reliable work for real production requirements.</h2></div>
@@ -71,16 +72,16 @@ export default function ServiceDetail({ service }) {
               </article>
             ))}
           </div>
-          <section className="service-process">
+          <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="service-process">
             <div><p className="information-eyebrow">Our process</p><h2>From requirement to finished component.</h2></div>
             <ol>{content.process.map((step, index) => <li key={step}><span>0{index + 1}</span><p>{step}</p></li>)}</ol>
-          </section>
+          </motion.section>
           <div className="service-cta">
             <div><p className="information-eyebrow">Start a conversation</p><h2>Have a part, panel, or assembly in mind?</h2></div>
             <Link className="information-action" to="/#contact">Discuss your project <span aria-hidden="true">-&gt;</span></Link>
           </div>
         </div>
-      </section>
+      </motion.section>
     </main>
   );
 }

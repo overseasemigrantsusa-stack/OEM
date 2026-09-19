@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import About from './About';
 import Materials from './Materials';
 import './InformationPage.css';
+import { motion } from 'framer-motion';
 
 const pageContent = {
   about: {
@@ -243,14 +244,14 @@ export default function InformationPage({ page }) {
 
   return (
     <main className="information-page">
-      <section 
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} 
         className="unified-hero" 
         style={{ backgroundImage: page === 'industries' ? "url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1920&q=80')" : "url('https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1920&q=80')" }}
       >
         <div className="unified-hero-overlay" />
         <h1>{content.title}</h1>
-      </section>
-      <section className="information-body">
+      </motion.section>
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="information-body">
         <div className="information-container">
           {page === 'materials' ? (
             <div className="materials-grid">
@@ -308,7 +309,7 @@ export default function InformationPage({ page }) {
                   </div>
                 ))}
               </div>
-              <section className="about-process">
+              <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="about-process">
                 <div className="about-section-heading">
                   <span className="information-eyebrow">HOW WE WORK</span>
                   <h2>Clear steps. Practical results.</h2>
@@ -321,27 +322,27 @@ export default function InformationPage({ page }) {
                     </div>
                   ))}
                 </div>
-              </section>
-              <section className="about-values">
+              </motion.section>
+              <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="about-values">
                 <div>
                   <span className="information-eyebrow">OUR COMMITMENT</span>
                   <h2>Manufacturing that earns trust through the details.</h2>
                 </div>
                 <p>Clear project communication, flexible production support, and attention to real operating conditions guide the way we work. Every completed job should make the next conversation easier.</p>
-              </section>
+              </motion.section>
             </>
           )}
           {page === 'materials' && (
-            <section className="page-feature-band materials-feature-band">
+            <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="page-feature-band materials-feature-band">
               <div>
                 <span className="information-eyebrow">MATERIAL SELECTION</span>
                 <h2>Performance starts with the right material.</h2>
               </div>
               <p>Material choice affects durability, weight, friction, chemical resistance, appearance, and service life. We help match the material to the job before production begins.</p>
-            </section>
+            </motion.section>
           )}
           {page === 'industries' && (
-            <section className="industry-coverage-panel">
+            <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="industry-coverage-panel">
               <div className="industry-coverage-heading">
                 <span className="information-eyebrow">MARKET COVERAGE</span>
                 <h2>One production partner across different operating environments.</h2>
@@ -351,10 +352,10 @@ export default function InformationPage({ page }) {
                 <div><strong>02</strong><span>Components for equipment and operations</span></div>
                 <div><strong>03</strong><span>Material and process guidance</span></div>
               </div>
-            </section>
+            </motion.section>
           )}
           {page === 'capabilities' && (
-            <section className="capability-pathway">
+            <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="capability-pathway">
               <div className="capability-pathway-heading">
                 <span className="information-eyebrow">OUR WORKFLOW</span>
                 <h2>Connected capability from first conversation to finished work.</h2>
@@ -364,14 +365,14 @@ export default function InformationPage({ page }) {
                 <div><span>02</span><h3>Develop</h3><p>Review manufacturability and select a practical production approach.</p></div>
                 <div><span>03</span><h3>Deliver</h3><p>Build, inspect, document, and prepare the result for service.</p></div>
               </div>
-            </section>
+            </motion.section>
           )}
           <div className="information-link-row">
             <span>Need a practical manufacturing partner?</span>
             <Link to="/#contact">Contact our team <span aria-hidden="true">-&gt;</span></Link>
           </div>
         </div>
-      </section>
+      </motion.section>
     </main>
   );
 }
