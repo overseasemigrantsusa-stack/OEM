@@ -338,53 +338,11 @@ export default function Careers() {
         whileInView={{ opacity: 1, y: 0 }} 
         viewport={{ once: true, amount: 0.02 }} 
         transition={{ duration: 0.7, ease: "easeOut" }} 
-        className="careers-hero"
+        className="unified-hero"
         style={{ backgroundImage: "url('https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1920&q=80')" }}
       >
-        <div className="hero-bg-overlay" />
-        <div className="hero-content">
-          <span className="hero-eyebrow">Join Our Team</span>
-          <h1 className="hero-title">
-            Build Your Career at <br />
-            <span className="red-text">Oregon Engineering</span>
-          </h1>
-          <p className="hero-subtitle">
-            We're looking for talented, passionate professionals to shape the future of
-            industrial engineering and precision manufacturing.
-          </p>
-          <div className="hero-stats">
-            <div className="stat-item">
-              <span className="stat-number">25+</span>
-              <span className="stat-label">Years of Excellence</span>
-            </div>
-            <div className="stat-divider" />
-            <div className="stat-item">
-              <span className="stat-number">200+</span>
-              <span className="stat-label">Team Members</span>
-            </div>
-            <div className="stat-divider" />
-            <div className="stat-item">
-              <span className="stat-number">500+</span>
-              <span className="stat-label">Projects Delivered</span>
-            </div>
-          </div>
-          <a
-            href="#openings"
-            className="hero-cta"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById('openings').scrollIntoView({ behavior: 'smooth' });
-            }}
-          >
-            View Open Positions
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M12 5v14M5 12l7 7 7-7" />
-            </svg>
-          </a>
-        </div>
-        <div className="hero-scroll-indicator">
-          <div className="scroll-dot" />
-        </div>
+        <div className="unified-hero-overlay" />
+        <h1>Build Your Career at <span className="red-text">Oregon Engineering</span></h1>
       </motion.section>
 
       {/* ── WHY JOIN US ──────────────────────────────────────── */}
