@@ -408,52 +408,68 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── ABOUT ────────────────────────────────────────── */}
+        {/* ── REDESIGNED ABOUT ────────────────────────────────────────── */}
         <motion.section
           className="home-section about-section"
           id="about"
-          initial={{ opacity: 0, y: 56 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.75, ease: 'easeOut' }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.8 }}
         >
-          <div className="about-content">
-            <motion.div
-              className="glass-panel left-align"
-              initial={{ opacity: 0, x: -80 }}
-              whileInView={{ opacity: 1, x: 0 }}
+          <div className="about-container">
+            {/* Background Accent */}
+            <div className="about-bg-accent" aria-hidden="true">1998</div>
+
+            {/* Left Image Side */}
+            <motion.div 
+              className="about-visual"
+              initial={{ opacity: 0, scale: 0.95, y: 40 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
               viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.8, ease: 'easeOut' }}
+              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="panel-tag">Who We Are</span>
-              <h2 className="panel-title">
-                Engineering Excellence Since <span className="red-text">1998</span>
+              <div className="about-visual-inner">
+                <img 
+                  src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=1200" 
+                  alt="Oregon Engineering Facility" 
+                />
+                <div className="about-visual-overlay"></div>
+              </div>
+            </motion.div>
+
+            {/* Right Content Side */}
+            <motion.div 
+              className="about-text-card"
+              initial={{ opacity: 0, x: 60, y: 30 }}
+              whileInView={{ opacity: 1, x: 0, y: 0 }}
+              viewport={{ once: true, margin: '-100px' }}
+              transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <span className="about-kicker">Who We Are</span>
+              <h2 className="about-title">
+                Engineering <br/> Excellence <span className="red-text">Since 1998</span>
               </h2>
-              <p className="panel-text">
+              <div className="about-divider"></div>
+              <p className="about-desc">
                 Oregon Engineering & Manufacturing is a full-service industrial engineering
                 and precision manufacturing company. From custom CNC machining to large-scale
                 structural fabrication, we deliver solutions that meet the most demanding specifications.
               </p>
-              <p className="panel-text">
+              <p className="about-desc">
                 Our state-of-the-art facility houses advanced multi-axis CNC centers,
                 robotic welding stations, and a dedicated quality lab — all operated by a team
                 of highly skilled engineers and tradespeople committed to precision.
               </p>
-              <Link to="/careers" className="cta-button">Learn More →</Link>
-            </motion.div>
-
-            <motion.div
-              className="about-image-wrapper right-align"
-              initial={{ opacity: 0, x: 80 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-100px' }}
-              transition={{ duration: 0.8, ease: 'easeOut', delay: 0.2 }}
-            >
-              <img 
-                src="https://images.unsplash.com/photo-1565514020179-026b92b84bb6?auto=format&fit=crop&q=80&w=800" 
-                alt="Oregon Engineering Facility" 
-                className="about-image" 
-              />
+              
+              <div className="about-action">
+                <Link to="/careers" className="cta-button cta-primary">
+                  Learn More
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </Link>
+              </div>
             </motion.div>
           </div>
         </motion.section>
