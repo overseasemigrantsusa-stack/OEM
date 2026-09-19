@@ -51,14 +51,14 @@ export default function ServiceDetail({ service }) {
 
   return (
     <main className="information-page service-detail-page">
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} 
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} 
         className="unified-hero" 
         style={{ backgroundImage: "url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1920&q=80')" }}
       >
         <div className="unified-hero-overlay" />
         <h1>{content.title}</h1>
       </motion.section>
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="information-body">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="information-body">
         <div className="information-container service-page-content">
           <div className="service-intro-row">
             <div><p className="information-eyebrow">What we deliver</p><h2>Reliable work for real production requirements.</h2></div>
@@ -72,7 +72,7 @@ export default function ServiceDetail({ service }) {
               </article>
             ))}
           </div>
-          <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="service-process">
+          <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="service-process">
             <div><p className="information-eyebrow">Our process</p><h2>From requirement to finished component.</h2></div>
             <ol>{content.process.map((step, index) => <li key={step}><span>0{index + 1}</span><p>{step}</p></li>)}</ol>
           </motion.section>

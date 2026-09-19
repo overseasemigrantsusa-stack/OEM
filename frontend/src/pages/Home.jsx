@@ -161,7 +161,7 @@ function Testimonials() {
   }, []);
 
   return (
-    <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="scatter-section" id="testimonials">
+    <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="scatter-section" id="testimonials">
       <div className="scatter-container">
         
         {/* Central Text */}
@@ -396,7 +396,7 @@ export default function Home() {
         </motion.section>
 
         {/* ── STATS BAR ───────────────────────────────────── */}
-        <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="stats-bar">
+        <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="stats-bar">
           <div className="stats-inner">
             <StatItem number="25+" label="Years of Experience" />
             <div className="stats-divider" />
@@ -475,7 +475,7 @@ export default function Home() {
         </motion.section>
 
         {/* ── FEATURED WORK ─────────────────────────────────── */}
-        <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="featured-section">
+        <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="featured-section">
           <div className="featured-content">
             <motion.div
               className="featured-header"
@@ -580,7 +580,7 @@ export default function Home() {
         </motion.section>
 
         {/* ── CAREERS & OFFER VERIFICATION ───────────────────── */}
-        <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="home-careers-section" id="offer-verification">
+        <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="home-careers-section" id="offer-verification">
           <div className="home-hiring-banner">
             <div>
               <h2>We Are Hiring <span>— Skilled &amp; General Opportunities</span></h2>

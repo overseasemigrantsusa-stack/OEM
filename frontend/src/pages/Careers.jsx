@@ -333,7 +333,7 @@ export default function Careers() {
   return (
     <main className="careers-page">
       {/* ── HERO ─────────────────────────────────────────────── */}
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="careers-hero">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="careers-hero">
         <div className="hero-bg-pattern" />
         <div className="hero-content">
           <span className="hero-eyebrow">Join Our Team</span>
@@ -381,7 +381,7 @@ export default function Careers() {
       </motion.section>
 
       {/* ── WHY JOIN US ──────────────────────────────────────── */}
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="why-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="why-section">
         <div className="container">
           <div className="section-header">
             <span className="section-tag">Why Oregon Engineering</span>
@@ -463,7 +463,7 @@ export default function Careers() {
       </motion.section>
 
       {/* ── OPEN POSITIONS ───────────────────────────────────── */}
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="openings-section" id="openings">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="openings-section" id="openings">
         <div className="container">
           <div className="section-header">
             <h2 className="section-title">Open Positions</h2>
@@ -579,7 +579,7 @@ export default function Careers() {
       </motion.section>
 
       {/* ── APPLICATION FORM ─────────────────────────────────── */}
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="form-section" id="apply-form" ref={formRef}>
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="form-section" id="apply-form" ref={formRef}>
         <div className="container">
           <div className="form-wrapper">
             <div className="form-left">
@@ -830,7 +830,7 @@ export default function Careers() {
       </motion.section>
 
       {/* ── FOOTER CTA ───────────────────────────────────────── */}
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="careers-footer-cta">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="careers-footer-cta">
         <div className="container">
           <div className="footer-cta-inner">
             <div className="footer-cta-logo">

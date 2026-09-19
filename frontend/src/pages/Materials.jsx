@@ -364,7 +364,7 @@ export default function Materials() {
   return (
     <div className="materials-page">
       {/* ── 1. HERO SECTION ────────────────────────────────────────────── */}
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} 
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} 
         className="unified-hero" 
         style={{ backgroundImage: "url('https://images.unsplash.com/photo-1565043589221-1a6fd9ae45c7?auto=format&fit=crop&w=1920&q=80')" }}
       >
@@ -373,7 +373,7 @@ export default function Materials() {
       </motion.section>
 
       {/* ── 2. FILTER & SEARCH CONTROL BAR ─────────────────────────────── */}
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="materials-control-bar">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="materials-control-bar">
         <div className="materials-container">
           <div className="control-bar-inner">
             {/* Category Filter Pills */}
@@ -433,7 +433,7 @@ export default function Materials() {
       </motion.section>
 
       {/* ── 3. MATERIALS CATALOG GRID ─────────────────────────────────── */}
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="materials-grid-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="materials-grid-section">
         <div className="materials-container">
           {filteredMaterials.length === 0 ? (
             <div className="materials-empty-state">
@@ -598,7 +598,7 @@ export default function Materials() {
 
 
       {/* ── 6. CLOSING CTA BANNER ─────────────────────────────────────── */}
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="materials-cta-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="materials-cta-section">
         <div className="materials-container">
           <div className="materials-cta-card">
             <div className="materials-cta-glow" />

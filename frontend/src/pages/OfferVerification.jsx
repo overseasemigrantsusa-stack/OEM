@@ -102,13 +102,13 @@ export default function OfferVerification() {
 
   return (
     <main className="offer-page">
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="offer-page-hero">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="offer-page-hero">
         <span className="offer-page-eyebrow">Secure Candidate Services</span>
         <h1>Offer Letter Verification</h1>
         <p>Verify an authorized employment offer using your registration number or passport number.</p>
       </motion.section>
 
-      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="offer-process-section">
+      <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="offer-process-section">
         <div className="offer-verification-card">
           <div className="offer-form-column">
             <span className="offer-form-label">Authorized Lookup</span>
@@ -184,7 +184,7 @@ export default function OfferVerification() {
       </motion.section>
       {result && (
         <div className="verification-modal-backdrop" role="presentation" onClick={() => setResult(null)}>
-          <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.7, ease: "easeOut" }} className="verification-modal" role="dialog" aria-modal="true" aria-labelledby="verification-modal-title" onClick={(event) => event.stopPropagation()}>
+          <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} className="verification-modal" role="dialog" aria-modal="true" aria-labelledby="verification-modal-title" onClick={(event) => event.stopPropagation()}>
             <button type="button" className="verification-modal-close" onClick={() => setResult(null)} aria-label="Close verification result">&times;</button>
             <span className="verification-modal-label" id="verification-modal-title">Verification Successful</span>
             <div className="verification-modal-brand">
