@@ -665,7 +665,7 @@
 
 .featured-card {
   width: clamp(130px, 14vw, 190px);
-  height: 240px;
+  height: auto;
   flex: 0 0 auto;
   background: #1a1a1a;
   border: 1px solid rgba(255,255,255,0.08);
@@ -694,7 +694,7 @@
 }
 
 .featured-card-art {
-  height: 170px;
+  height: 140px;
   position: relative;
   overflow: hidden;
   background: #ddd;
@@ -728,9 +728,9 @@
 }
 
 .featured-card-content {
-  min-height: 72px;
-  padding: 14px 16px 15px;
+  padding: 12px 12px 14px;
   position: relative;
+  min-height: 0;
 }
 
 .featured-card-kicker {
@@ -742,10 +742,11 @@
 }
 
 .featured-card h3 {
-  margin: 5px 25px 0 0;
+  margin: 4px 22px 0 0;
   color: #ffffff;
-  font-size: 14px;
-  line-height: 1.2;
+  font-size: 12px;
+  line-height: 1.3;
+  word-break: break-word;
 }
 
 .featured-card-arrow {
