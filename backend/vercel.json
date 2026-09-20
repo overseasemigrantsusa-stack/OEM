@@ -9,12 +9,7 @@
   ],
   "routes": [
     {
-      "src": "/api/careers/apply/",
-      "dest": "index.js",
-      "methods": ["POST", "OPTIONS"]
-    },
-    {
-      "src": "/(.*)",
+      "src": "/api/(.*)",
       "dest": "index.js",
       "methods": ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]
     }

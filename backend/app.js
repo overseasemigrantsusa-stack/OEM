@@ -42,19 +42,35 @@ app.get('/api/health', (req, res) => {
 
 // Serve frontend React production build
 const clientBuildPath = path.join(__dirname, 'client_build');
-if (fs.existsSync(clientBuildPath)) {
-  app.use(express.static(clientBuildPath));
 
-  // Express 5 compatible SPA fallback middleware (avoids pathToRegexpError)
-  app.use((req, res, next) => {
-    if (req.method === 'GET' && !req.path.startsWith('/api')) {
-      const indexPath = path.join(clientBuildPath, 'index.html');
-      if (fs.existsSync(indexPath)) {
-        return res.sendFile(indexPath);
-      }
-    }
-    next();
-  });
+if (fs.existsSync(clientBuildPath)) {
+  // Serve static files (JS, CSS, images, etc.)
+  app.use(express.static(clientBuildPath, { index: false }));
 }
+
+// SPA fallback: all non-API GET requests → index.html
+// This MUST be outside the if-block so it always runs
+app.use((req, res, next) => {
+  if (req.method === 'GET' && !req.path.startsWith('/api')) {
+    const indexPath = path.join(clientBuildPath, 'index.html');
+    if (fs.existsSync(indexPath)) {
+      return res.sendFile(indexPath);
+    }
+    // client_build missing — friendly error instead of 500
+    return res.status(503).send(`
+      <!DOCTYPE html><html><head><title>503</title></head>
+      <body style="font-family:sans-serif;text-align:center;padding:60px">
+        <h1>Service Unavailable</h1>
+        <p>Frontend build not found. Please redeploy.</p>
+      </body></html>
+    `);
+  }
+  next();
+});
+
+// Catch-all 404 for unmatched API routes
+app.use((req, res) => {
+  res.status(404).json({ error: 'Route not found.' });
+});
 
 module.exports = app;
