@@ -81,6 +81,23 @@ router.get('/stats', authenticateAdmin, async (req, res) => {
   }
 });
 
+const isNotAvailable = (val) => {
+  if (!val) return true;
+  const s = String(val).trim().toLowerCase();
+  return s === '' || s === 'not available' || s === 'n/a' || s.startsWith('na-');
+};
+
+const formatApplicationDoc = (application) => {
+  if (!application) return null;
+  const data = application.toObject ? application.toObject() : { ...application };
+  data.hasCv = Boolean(data.resumeUrl || data.resumeName);
+  delete data.resumeUrl;
+  if (isNotAvailable(data.passportNumber)) {
+    data.passportNumber = 'Not Available';
+  }
+  return data;
+};
+
 router.get('/applications', authenticateAdmin, async (req, res) => {
   try {
     const search = String(req.query.search || '').trim();
@@ -96,12 +113,7 @@ router.get('/applications', authenticateAdmin, async (req, res) => {
         }
       : {};
     const records = await JobApplication.find(query).sort({ createdAt: -1 }).select('-__v');
-    const applications = records.map((application) => {
-      const data = application.toObject();
-      data.hasCv = Boolean(data.resumeUrl || data.resumeName);
-      delete data.resumeUrl;
-      return data;
-    });
+    const applications = records.map(formatApplicationDoc);
     res.json({ success: true, count: applications.length, data: applications });
   } catch {
     res.status(500).json({ success: false, message: 'Unable to load applications.' });
@@ -112,9 +124,7 @@ router.get('/applications/:id', authenticateAdmin, async (req, res) => {
   try {
     const application = await JobApplication.findById(req.params.id).select('-__v');
     if (!application) return res.status(404).json({ success: false, message: 'Application not found.' });
-    const data = application.toObject();
-    data.hasCv = Boolean(application.resumeUrl || application.resumeName);
-    res.json({ success: true, data });
+    res.json({ success: true, data: formatApplicationDoc(application) });
   } catch {
     res.status(404).json({ success: false, message: 'Application not found.' });
   }
@@ -185,7 +195,17 @@ router.post('/applications', authenticateAdmin, handleAdminUpload, async (req, r
     const NA = 'Not Available';
     const { firstName, lastName, passportNumber, email, phone, position, experience, message } = req.body;
 
-    const passportRaw = passportNumber ? String(passportNumber).trim().toUpperCase() : null;
+    const passportVal = !isNotAvailable(passportNumber) ? String(passportNumber).trim().toUpperCase() : null;
+
+    if (passportVal) {
+      const existing = await JobApplication.findOne({ passportNumber: passportVal });
+      if (existing) {
+        return res.status(400).json({
+          success: false,
+          message: `Passport number "${passportVal}" is already registered to another applicant (${existing.firstName} ${existing.lastName}).`,
+        });
+      }
+    }
 
     // Upload CV to Supabase Storage Bucket [uploads]
     let resumeUrl = '';
@@ -200,23 +220,30 @@ router.post('/applications', authenticateAdmin, handleAdminUpload, async (req, r
       }
     }
 
+    const appData = {
+      firstName: firstName ? String(firstName).trim() : NA,
+      lastName: lastName ? String(lastName).trim() : NA,
+      email: email ? String(email).trim().toLowerCase() : NA,
+      phone: phone ? String(phone).trim() : NA,
+      position: position ? String(position).trim() : NA,
+      experience: experience ? String(experience).trim() : NA,
+      message: message ? String(message).trim() : '',
+      resumeUrl,
+      resumeData,
+      resumeName: req.file ? req.file.originalname : '',
+      resumeMimeType: req.file ? req.file.mimetype : '',
+    };
+
+    if (passportVal) {
+      appData.passportNumber = passportVal;
+    }
+
     let application;
     for (let attempt = 0; attempt < 5 && !application; attempt += 1) {
       try {
         application = await JobApplication.create({
           registrationNumber: await createAdminRegistrationNumber(),
-          firstName: firstName ? String(firstName).trim() : NA,
-          lastName: lastName ? String(lastName).trim() : NA,
-          passportNumber: passportRaw || `NA-${Date.now()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`,
-          email: email ? String(email).trim().toLowerCase() : NA,
-          phone: phone ? String(phone).trim() : NA,
-          position: position ? String(position).trim() : NA,
-          experience: experience ? String(experience).trim() : NA,
-          message: message ? String(message).trim() : '',
-          resumeUrl,
-          resumeData,
-          resumeName: req.file ? req.file.originalname : '',
-          resumeMimeType: req.file ? req.file.mimetype : '',
+          ...appData,
         });
       } catch (error) {
         if (error.code !== 11000 || !error.keyPattern?.registrationNumber) throw error;
@@ -224,25 +251,59 @@ router.post('/applications', authenticateAdmin, handleAdminUpload, async (req, r
     }
 
     if (!application) throw new Error('Unable to create a unique registration number');
-    return res.status(201).json({ success: true, message: 'Application created successfully.', data: application });
+    return res.status(201).json({ success: true, message: 'Application created successfully.', data: formatApplicationDoc(application) });
   } catch (error) {
     console.error('Admin create application error:', error);
     return res.status(500).json({ success: false, message: 'Unable to create application.' });
   }
 });
 
-router.patch('/applications/:id', authenticateAdmin, async (req, res) => {
+const handleUpdateApplication = async (req, res) => {
   try {
     const allowedFields = ['firstName', 'lastName', 'passportNumber', 'email', 'phone', 'position', 'experience', 'message', 'status'];
     const updates = Object.fromEntries(Object.entries(req.body).filter(([field]) => allowedFields.includes(field)));
-    if (updates.passportNumber) updates.passportNumber = String(updates.passportNumber).trim().toUpperCase();
-    const application = await JobApplication.findByIdAndUpdate(req.params.id, updates, { new: true, runValidators: true }).select('-__v -resumeUrl');
+    
+    const unsetFields = {};
+
+    if ('passportNumber' in updates) {
+      if (isNotAvailable(updates.passportNumber)) {
+        delete updates.passportNumber;
+        unsetFields.passportNumber = 1;
+      } else {
+        updates.passportNumber = String(updates.passportNumber).trim().toUpperCase();
+        const existing = await JobApplication.findOne({
+          passportNumber: updates.passportNumber,
+          _id: { $ne: req.params.id },
+        });
+        if (existing) {
+          return res.status(400).json({
+            success: false,
+            message: `Passport number "${updates.passportNumber}" is already registered to another applicant (${existing.firstName} ${existing.lastName}).`,
+          });
+        }
+      }
+    }
+
+    if (updates.status) {
+      updates.status = String(updates.status).trim().toLowerCase();
+    }
+
+    const updateQuery = { ...updates };
+    if (Object.keys(unsetFields).length > 0) {
+      updateQuery.$unset = unsetFields;
+    }
+
+    const application = await JobApplication.findByIdAndUpdate(req.params.id, updateQuery, { new: true, runValidators: true }).select('-__v');
     if (!application) return res.status(404).json({ success: false, message: 'Application not found.' });
-    res.json({ success: true, data: { ...application.toObject(), hasCv: Boolean(application.resumeUrl || application.resumeName) } });
-  } catch {
-    res.status(400).json({ success: false, message: 'Unable to update application.' });
+    res.json({ success: true, message: 'Application updated successfully.', data: formatApplicationDoc(application) });
+  } catch (error) {
+    console.error('Update application error:', error);
+    res.status(400).json({ success: false, message: error.message || 'Unable to update application.' });
   }
-});
+};
+
+router.put('/applications/:id', authenticateAdmin, handleUpdateApplication);
+router.patch('/applications/:id', authenticateAdmin, handleUpdateApplication);
 
 router.delete('/applications/:id', authenticateAdmin, async (req, res) => {
   try {

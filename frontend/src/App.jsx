@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route, Link, Navigate, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import Home from './pages/Home'
 import Careers from './pages/Careers'
 import OfferVerification from './pages/OfferVerification'
@@ -51,7 +51,11 @@ function DocumentTitleSetter() {
   return null;
 }
 
-function App() {
+function AppContent() {
+  const location = useLocation()
+  const navigate = useNavigate()
+  const isAdminRoute = location.pathname.startsWith('/admin')
+
   const [showSplash, setShowSplash] = useState(true)
   const [showWelcomeModal, setShowWelcomeModal] = useState(false)
   const [showAdminLogin, setShowAdminLogin] = useState(false)
@@ -60,7 +64,10 @@ function App() {
 
   useEffect(() => {
     const token = localStorage.getItem('oem_admin_token')
-    if (!token) return undefined
+    if (!token) {
+      setAuthStatus('ready')
+      return undefined
+    }
 
     fetch(`${API_BASE_URL}/api/admin/session`, { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => {
@@ -79,102 +86,141 @@ function App() {
   const handleAdminLogin = (token) => {
     localStorage.setItem('oem_admin_token', token)
     setIsAdminAuthenticated(true)
+    navigate('/admin')
   }
 
   const handleAdminLogout = () => {
     localStorage.removeItem('oem_admin_token')
     setIsAdminAuthenticated(false)
+    navigate('/')
+  }
+
+  const dismissWelcomeModal = () => {
+    sessionStorage.setItem('oem_welcomed', 'true')
+    setShowWelcomeModal(false)
   }
 
   const handleSplashComplete = () => {
     setShowSplash(false)
-    setShowWelcomeModal(true)
+    if (!sessionStorage.getItem('oem_welcomed')) {
+      setShowWelcomeModal(true)
+    }
+  }
+
+  const handleAdminButtonClick = () => {
+    if (isAdminAuthenticated) {
+      navigate('/admin')
+    } else {
+      setShowAdminLogin(true)
+    }
   }
 
   return (
     <>
-      {showSplash && (
+      {showSplash && !isAdminRoute && (
         <SplashScreen onComplete={handleSplashComplete} />
       )}
 
-      <BrowserRouter>
-        <DocumentTitleSetter />
-        <div className="app-container">
-          {authStatus !== 'checking' && !isAdminAuthenticated && <Navbar onAdminClick={() => setShowAdminLogin(true)} />}
-          <IndustrialCanvas />
-          <main className="main-content">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/careers" element={<Careers />} />
-              <Route path="/offer-verification" element={<OfferVerification />} />
-              <Route path="/about" element={<About />} />
-              <Route path="/materials" element={<Materials />} />
-              <Route path="/industries" element={<InformationPage page="industries" />} />
-              <Route path="/capabilities" element={<InformationPage page="capabilities" />} />
-              <Route path="/services/cnc-plastic-routing" element={<ServiceDetail service="cnc-plastic-routing" />} />
-              <Route path="/services/cnc-plastic-machining" element={<ServiceDetail service="cnc-plastic-machining" />} />
-              <Route path="/services/acrylic-fabrication" element={<ServiceDetail service="acrylic-fabrication" />} />
-              <Route path="/services/plastic-welding" element={<ServiceDetail service="plastic-welding" />} />
-              <Route path="/services/thermoforming" element={<ServiceDetail service="thermoforming" />} />
-              <Route path="/admin" element={authStatus === 'checking' ? <div className="admin-auth-loading">Checking admin session...</div> : isAdminAuthenticated ? <AdminDashboard onLogout={handleAdminLogout} /> : <Navigate to="/" replace />} />
-            </Routes>
-          </main>
-          {authStatus !== 'checking' && !isAdminAuthenticated && <Footer />}
-        </div>
-        {showWelcomeModal && (
-          <div
-            className="welcome-modal-backdrop"
-            role="presentation"
-            onClick={() => setShowWelcomeModal(false)}
-          >
-            <div
-              className="welcome-modal"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="welcome-modal-title"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <button
-                type="button"
-                className="welcome-modal-close"
-                aria-label="Close welcome message"
-                onClick={() => setShowWelcomeModal(false)}
-              >
-                &times;
-              </button>
-              <span className="welcome-modal-eyebrow">OREGON ENGINEERING &amp; MANUFACTURING</span>
-              <h2 id="welcome-modal-title">We Are Hiring <span>— Skilled &amp; Unskilled</span><br />Opportunities Available</h2>
-              <p>
-                Oregon Engineering &amp; Manufacturing is accepting applications across skilled
-                technical roles and general industrial support positions. Explore current openings
-                or connect with our HR team for queries.
-              </p>
-              <div className="welcome-modal-actions">
-                <Link to="/careers" className="welcome-modal-primary" onClick={() => setShowWelcomeModal(false)}>
-                  View Careers
-                </Link>
-                <a href="mailto:info@oregonem.com?subject=HR%20Inquiry" className="welcome-modal-secondary">
-                  Contact HR
-                </a>
-                <button type="button" className="welcome-modal-dismiss" onClick={() => setShowWelcomeModal(false)}>
-                  Close
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-        {showAdminLogin && (
-          <AdminLoginModal
-            onClose={() => setShowAdminLogin(false)}
-              onSuccess={(token) => {
-              handleAdminLogin(token)
-              setShowAdminLogin(false)
-            }}
+      <DocumentTitleSetter />
+      <div className={`app-container ${isAdminRoute ? 'app-container--admin' : ''}`}>
+        {!isAdminRoute && (
+          <Navbar
+            onAdminClick={handleAdminButtonClick}
+            isAdminLoggedIn={isAdminAuthenticated}
           />
         )}
-        <ScrollToTopButton />
-      </BrowserRouter>
+        {!isAdminRoute && <IndustrialCanvas />}
+        <main className={`main-content ${isAdminRoute ? 'main-content--admin' : ''}`}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/careers" element={<Careers />} />
+            <Route path="/offer-verification" element={<OfferVerification />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/materials" element={<Materials />} />
+            <Route path="/industries" element={<InformationPage page="industries" />} />
+            <Route path="/capabilities" element={<InformationPage page="capabilities" />} />
+            <Route path="/services/cnc-plastic-routing" element={<ServiceDetail service="cnc-plastic-routing" />} />
+            <Route path="/services/cnc-plastic-machining" element={<ServiceDetail service="cnc-plastic-machining" />} />
+            <Route path="/services/acrylic-fabrication" element={<ServiceDetail service="acrylic-fabrication" />} />
+            <Route path="/services/plastic-welding" element={<ServiceDetail service="plastic-welding" />} />
+            <Route path="/services/thermoforming" element={<ServiceDetail service="thermoforming" />} />
+            <Route
+              path="/admin"
+              element={
+                authStatus === 'checking' ? (
+                  <div className="admin-auth-loading">Checking admin session...</div>
+                ) : isAdminAuthenticated ? (
+                  <AdminDashboard onLogout={handleAdminLogout} />
+                ) : (
+                  <Navigate to="/" replace />
+                )
+              }
+            />
+          </Routes>
+        </main>
+        {!isAdminRoute && <Footer />}
+      </div>
+      {showWelcomeModal && !isAdminRoute && (
+        <div
+          className="welcome-modal-backdrop"
+          role="presentation"
+          onClick={dismissWelcomeModal}
+        >
+          <div
+            className="welcome-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="welcome-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="welcome-modal-close"
+              aria-label="Close welcome message"
+              onClick={dismissWelcomeModal}
+            >
+              &times;
+            </button>
+            <span className="welcome-modal-eyebrow">OREGON ENGINEERING &amp; MANUFACTURING</span>
+            <h2 id="welcome-modal-title">We Are Hiring <span>— Skilled &amp; Unskilled</span><br />Opportunities Available</h2>
+            <p>
+              Oregon Engineering &amp; Manufacturing is accepting applications across skilled
+              technical roles and general industrial support positions. Explore current openings
+              or connect with our HR team for queries.
+            </p>
+            <div className="welcome-modal-actions">
+              <Link to="/careers" className="welcome-modal-primary" onClick={dismissWelcomeModal}>
+                View Careers
+              </Link>
+              <a href="mailto:info@oregonem.com?subject=HR%20Inquiry" className="welcome-modal-secondary">
+                Contact HR
+              </a>
+              <button type="button" className="welcome-modal-dismiss" onClick={dismissWelcomeModal}>
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+      {showAdminLogin && (
+        <AdminLoginModal
+          onClose={() => setShowAdminLogin(false)}
+          onSuccess={(token) => {
+            handleAdminLogin(token)
+            setShowAdminLogin(false)
+          }}
+        />
+      )}
+      {!isAdminRoute && <ScrollToTopButton />}
     </>
+  )
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AppContent />
+    </BrowserRouter>
   )
 }
 

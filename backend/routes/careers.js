@@ -111,7 +111,11 @@ router.get('/verify', async (req, res) => {
     if (!lookup) return res.status(400).json({ success: false, message: 'Please provide a registration or passport number.' });
     const application = await JobApplication.findOne(lookup).select('registrationNumber passportNumber firstName lastName position status createdAt');
     if (!application) return res.status(404).json({ success: false, message: 'Invalid registration or passport number.' });
-    return res.json({ success: true, verified: true, data: application });
+    const data = application.toObject();
+    if (!data.passportNumber || data.passportNumber.startsWith('NA-')) {
+      data.passportNumber = 'Not Available';
+    }
+    return res.json({ success: true, verified: true, data });
   } catch {
     return res.status(404).json({ success: false, message: 'Invalid registration or passport number.' });
   }

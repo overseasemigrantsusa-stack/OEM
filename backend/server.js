@@ -13,18 +13,19 @@ const app = require('./app');
 const PORT = process.env.PORT || 5000;
 const mongoUri = process.env.MONGO_URI || process.env.MONGODB_URI;
 
-// Connect to MongoDB and start server
+// Start listening immediately so Hostinger port check passes
+const server = app.listen(PORT, () => {
+  console.log(`🚀 Server running on port ${PORT}`);
+});
+
+// Connect to MongoDB
 mongoose
   .connect(mongoUri)
   .then(() => {
     console.log('✅ MongoDB connected successfully');
-    app.listen(PORT, () => {
-      console.log(`🚀 Server running on http://localhost:${PORT}`);
-    });
   })
   .catch((err) => {
-    console.error('❌ MongoDB connection failed:', err.message);
-    process.exit(1);
+    console.error('❌ MongoDB connection warning:', err.message);
   });
 
 module.exports = app;

@@ -10,7 +10,7 @@ app.set('case sensitive routing', true);
 
 app.use((req, res, next) => {
   res.header('Access-Control-Allow-Origin', '*');
-  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+  res.header('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
   res.header('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content-Type, Accept, Authorization');
   if (req.method === 'OPTIONS') return res.sendStatus(200);
   return next();
@@ -19,7 +19,8 @@ app.use((req, res, next) => {
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use(async (req, res, next) => {
+// Only require DB for API routes, not static assets
+app.use('/api', async (req, res, next) => {
   try {
     await connectDB();
     next();
@@ -29,12 +30,31 @@ app.use(async (req, res, next) => {
   }
 });
 
+const path = require('path');
+const fs = require('fs');
+
 app.use('/api/careers', careersRouter);
-app.use('/careers', careersRouter);
 app.use('/api/admin', adminRouter);
 
 app.get('/api/health', (req, res) => {
   res.json({ success: true, message: 'Oregon Engineering & Manufacturing API is running.' });
 });
+
+// Serve frontend React production build
+const clientBuildPath = path.join(__dirname, 'client_build');
+if (fs.existsSync(clientBuildPath)) {
+  app.use(express.static(clientBuildPath));
+
+  // Express 5 compatible SPA fallback middleware (avoids pathToRegexpError)
+  app.use((req, res, next) => {
+    if (req.method === 'GET' && !req.path.startsWith('/api')) {
+      const indexPath = path.join(clientBuildPath, 'index.html');
+      if (fs.existsSync(indexPath)) {
+        return res.sendFile(indexPath);
+      }
+    }
+    next();
+  });
+}
 
 module.exports = app;

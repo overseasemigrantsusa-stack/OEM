@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { API_BASE_URL } from '../api';
 import './AdminDashboard.css';
 
@@ -95,8 +95,18 @@ export default function AdminDashboard({ onLogout }) {
   const [detailStatus, setDetailStatus] = useState('idle');
   const [isEditing, setIsEditing] = useState(false);
   const [editStatus, setEditStatus] = useState('idle');
+  const [editError, setEditError] = useState('');
   const [copiedRegistration, setCopiedRegistration] = useState(null);
   const [showLogoutConfirm, setShowLogoutConfirm] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('oem_admin_theme') || 'dark';
+  });
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    localStorage.setItem('oem_admin_theme', nextTheme);
+  };
 
   const [activeTab, setActiveTab] = useState('applications');
   const [settingsForm, setSettingsForm] = useState({ newEmail: '', currentPassword: '', newPassword: '' });
@@ -275,11 +285,13 @@ export default function AdminDashboard({ onLogout }) {
     setDetailStatus('idle');
     setIsEditing(false);
     setEditStatus('idle');
+    setEditError('');
   };
 
   const startEditing = () => {
     setIsEditing(true);
     setEditStatus('idle');
+    setEditError('');
   };
 
   const updateEditField = (field, value) => {
@@ -288,31 +300,65 @@ export default function AdminDashboard({ onLogout }) {
 
   const saveApplication = async () => {
     const token = localStorage.getItem('oem_admin_token');
-    setEditStatus('loading');
-    const response = await fetch(`${API_BASE_URL}/api/admin/applications/${selectedApplication._id}`, {
-      method: 'PATCH',
-      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        firstName: selectedApplication.firstName,
-        lastName: selectedApplication.lastName,
-        passportNumber: selectedApplication.passportNumber,
-        email: selectedApplication.email,
-        phone: selectedApplication.phone,
-        position: selectedApplication.position,
-        experience: selectedApplication.experience,
-        message: selectedApplication.message || '',
-        status: selectedApplication.status,
-      }),
-    });
-    if (!response.ok) {
+    if (!token) {
       setEditStatus('error');
+      setEditError('Admin session expired. Please log in again.');
       return;
     }
-    const result = await response.json();
-    setSelectedApplication(result.data);
-    setApplications((current) => current.map((application) => application._id === result.data._id ? { ...application, ...result.data } : application));
-    setIsEditing(false);
-    setEditStatus('saved');
+
+    setEditStatus('loading');
+    setEditError('');
+
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      const response = await fetch(`${API_BASE_URL}/api/admin/applications/${selectedApplication._id}`, {
+        method: 'PUT',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          firstName: selectedApplication.firstName,
+          lastName: selectedApplication.lastName,
+          passportNumber: selectedApplication.passportNumber,
+          email: selectedApplication.email,
+          phone: selectedApplication.phone,
+          position: selectedApplication.position,
+          experience: selectedApplication.experience,
+          message: selectedApplication.message || '',
+          status: selectedApplication.status ? String(selectedApplication.status).toLowerCase() : 'pending',
+        }),
+        signal: controller.signal,
+      });
+
+      clearTimeout(timeoutId);
+
+      const result = await response.json();
+      if (!response.ok) {
+        throw new Error(result.message || 'Failed to update application.');
+      }
+
+      setSelectedApplication(result.data);
+      setApplications((current) =>
+        current.map((application) =>
+          application._id === result.data._id ? { ...application, ...result.data } : application
+        )
+      );
+      setIsEditing(false);
+      setEditStatus('saved');
+      setEditError('');
+      setTimeout(() => setEditStatus('idle'), 4000);
+    } catch (error) {
+      console.error('Save application error:', error);
+      setEditStatus('error');
+      if (error.name === 'AbortError') {
+        setEditError('Request timed out. Please verify your backend server is reachable.');
+      } else {
+        setEditError(error.message || 'Failed to update application.');
+      }
+    }
   };
 
   const deleteApplication = async () => {
@@ -327,7 +373,7 @@ export default function AdminDashboard({ onLogout }) {
   };
 
   return (
-    <div className={`admin-layout ${selectedApplication || detailStatus === 'loading' || detailStatus === 'error' ? 'modal-open' : ''}`}>
+    <div className={`admin-layout ${theme === 'light' ? 'theme-light' : 'theme-dark'} ${selectedApplication || detailStatus === 'loading' || detailStatus === 'error' ? 'modal-open' : ''}`} data-theme={theme}>
       
       {/* Top Navigation Bar */}
       <header className="admin-header">
@@ -339,9 +385,51 @@ export default function AdminDashboard({ onLogout }) {
           </div>
         </div>
         <div className="admin-header__actions">
-          <button type="button" className="btn-logout" onClick={() => setShowLogoutConfirm(true)}>
+          <button
+            type="button"
+            className={`theme-toggle-btn ${theme === 'light' ? 'is-light' : 'is-dark'}`}
+            onClick={toggleTheme}
+            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+          >
+            <span className="theme-toggle-icon-wrap">
+              {theme === 'dark' ? (
+                <svg className="theme-icon sun" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line>
+                  <line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+              ) : (
+                <svg className="theme-icon moon" viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+              )}
+            </span>
+            <span className="theme-toggle-label">
+              {theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+            </span>
+          </button>
+
+          <div className="header-divider" aria-hidden="true" />
+
+          <Link to="/" className="btn-view-site" title="Return to public website">
+            <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span className="btn-text-label">View Website</span>
+          </Link>
+
+          <button type="button" className="btn-logout" onClick={() => setShowLogoutConfirm(true)} title="Log out">
             <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
-            Log out
+            <span className="btn-text-label">Log out</span>
           </button>
         </div>
       </header>
@@ -364,6 +452,26 @@ export default function AdminDashboard({ onLogout }) {
 
         {/* Main Content Workspace */}
         <main className="admin-main">
+          
+          {/* Mobile Tab Navigation */}
+          <div className="admin-mobile-tabs">
+            <button
+              type="button"
+              className={`mobile-tab-btn ${activeTab === 'applications' ? 'active' : ''}`}
+              onClick={() => setActiveTab('applications')}
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+              <span>Applications ({stats.total})</span>
+            </button>
+            <button
+              type="button"
+              className={`mobile-tab-btn ${activeTab === 'settings' ? 'active' : ''}`}
+              onClick={() => setActiveTab('settings')}
+            >
+              <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+              <span>Credentials</span>
+            </button>
+          </div>
           
           {activeTab === 'applications' ? (
             <>
@@ -410,14 +518,16 @@ export default function AdminDashboard({ onLogout }) {
             <div className="table-card__header">
               <h2>Recent Applications</h2>
               <div className="table-card__controls">
-                <div className="search-wrapper">
-                  <svg className="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                  <input value={search} onChange={(event) => setSearch(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && loadApplications()} placeholder="Search by name, email or ID..." aria-label="Search applications" />
+                <div className="table-card__search-bar">
+                  <div className="search-wrapper">
+                    <svg className="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                    <input value={search} onChange={(event) => setSearch(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && loadApplications()} placeholder="Search by name, email or ID..." aria-label="Search applications" />
+                  </div>
+                  <button type="button" className="btn-primary" onClick={() => loadApplications()}>Search</button>
                 </div>
-                <button type="button" className="btn-primary" onClick={() => loadApplications()}>Search</button>
                 <button type="button" className="btn-add-application" onClick={openAddModal}>
                   <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-                  Add Application
+                  <span>Add Application</span>
                 </button>
               </div>
             </div>
@@ -539,20 +649,70 @@ export default function AdminDashboard({ onLogout }) {
                     <h2 id="modal-title">{selectedApplication.firstName} {selectedApplication.lastName}</h2>
                   </div>
                   <div className="modal-actions">
-                    {!isEditing && <button type="button" className="btn-secondary" onClick={startEditing}>Edit</button>}
-                    {!isEditing && <button type="button" className="btn-danger" onClick={deleteApplication}>Delete</button>}
+                    {isEditing ? (
+                      <>
+                        <button
+                          type="button"
+                          className="btn-save-primary btn-save-header"
+                          onClick={saveApplication}
+                          disabled={editStatus === 'loading'}
+                          title="Save profile changes"
+                        >
+                          <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                          </svg>
+                          {editStatus === 'loading' ? 'Saving...' : 'Save Changes'}
+                        </button>
+                        <button
+                          type="button"
+                          className="btn-secondary"
+                          onClick={() => setIsEditing(false)}
+                          disabled={editStatus === 'loading'}
+                        >
+                          Cancel
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button type="button" className="btn-secondary" onClick={startEditing}>
+                          <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                          </svg>
+                          Edit
+                        </button>
+                        <button type="button" className="btn-danger" onClick={deleteApplication}>
+                          <svg viewBox="0 0 24 24" width="13" height="13" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                          </svg>
+                          Delete
+                        </button>
+                      </>
+                    )}
                     <button type="button" className="btn-icon" onClick={closeApplicationDetails} aria-label="Close">
-                      <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                      <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                     </button>
                   </div>
                 </header>
 
                 <div className="modal-body">
+                  {editStatus === 'saved' && (
+                    <div className="save-success-banner">
+                      <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                      Changes saved successfully!
+                    </div>
+                  )}
+
                   {isEditing ? (
                     <div className="edit-form-grid">
                       <div className="form-group"><label>First Name</label><input value={selectedApplication.firstName} onChange={(event) => updateEditField('firstName', event.target.value)} /></div>
                       <div className="form-group"><label>Last Name</label><input value={selectedApplication.lastName} onChange={(event) => updateEditField('lastName', event.target.value)} /></div>
-                      <div className="form-group"><label>Passport Number</label><input value={selectedApplication.passportNumber || ''} onChange={(event) => updateEditField('passportNumber', event.target.value)} required /></div>
+                      <div className="form-group"><label>Passport Number <span className="optional-tag">Optional</span></label><input value={selectedApplication.passportNumber || ''} onChange={(event) => updateEditField('passportNumber', event.target.value)} placeholder="Not Available if blank" /></div>
                       <div className="form-group"><label>Email Address</label><input type="email" value={selectedApplication.email} onChange={(event) => updateEditField('email', event.target.value)} /></div>
                       <div className="form-group"><label>Phone Number</label><input value={selectedApplication.phone} onChange={(event) => updateEditField('phone', event.target.value)} /></div>
                       <div className="form-group"><label>Applied Position</label><input value={selectedApplication.position} onChange={(event) => updateEditField('position', event.target.value)} /></div>
@@ -568,10 +728,24 @@ export default function AdminDashboard({ onLogout }) {
                       </div>
                       <div className="form-group full-width"><label>Cover Letter / Message</label><textarea value={selectedApplication.message || ''} onChange={(event) => updateEditField('message', event.target.value)} /></div>
                       
-                      {editStatus === 'error' && <div className="form-error">Could not save changes. Please try again.</div>}
+                      {editStatus === 'error' && (
+                        <div className="form-error full-width">
+                          <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                          </svg>
+                          <span>{editError || 'Could not save changes. Please try again.'}</span>
+                        </div>
+                      )}
                       
                       <div className="form-actions full-width">
-                        <button type="button" className="btn-primary" onClick={saveApplication} disabled={editStatus === 'loading'}>
+                        <button type="button" className="btn-save-primary" onClick={saveApplication} disabled={editStatus === 'loading'}>
+                          <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                            <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                            <polyline points="7 3 7 8 15 8"></polyline>
+                          </svg>
                           {editStatus === 'loading' ? 'Saving Data...' : 'Save Profile Changes'}
                         </button>
                         <button type="button" className="btn-secondary" onClick={() => setIsEditing(false)}>Cancel Edit</button>
@@ -590,7 +764,7 @@ export default function AdminDashboard({ onLogout }) {
                             {copiedRegistration === selectedApplication.registrationNumber && <span className="copy-success">Copied!</span>}
                           </div>
                         </div>
-                        <div className="profile-item"><label>Passport / ID Number</label><p>{selectedApplication.passportNumber}</p></div>
+                        <div className="profile-item"><label>Passport / ID Number</label><p>{(!selectedApplication.passportNumber || selectedApplication.passportNumber.startsWith('NA-')) ? 'Not Available' : selectedApplication.passportNumber}</p></div>
                         <div className="profile-item"><label>Email Address</label><p>{selectedApplication.email}</p></div>
                         <div className="profile-item"><label>Phone Number</label><p>{selectedApplication.phone}</p></div>
                         <div className="profile-item"><label>Target Position</label><p>{selectedApplication.position}</p></div>
@@ -623,6 +797,32 @@ export default function AdminDashboard({ onLogout }) {
                     </>
                   )}
                 </div>
+
+                {isEditing && (
+                  <footer className="modal-footer">
+                    <button
+                      type="button"
+                      className="btn-secondary"
+                      onClick={() => setIsEditing(false)}
+                      disabled={editStatus === 'loading'}
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      className="btn-save-primary"
+                      onClick={saveApplication}
+                      disabled={editStatus === 'loading'}
+                    >
+                      <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                        <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                        <polyline points="7 3 7 8 15 8"></polyline>
+                      </svg>
+                      {editStatus === 'loading' ? 'Saving Changes...' : 'Save Changes'}
+                    </button>
+                  </footer>
+                )}
               </div>
             )}
           </div>
@@ -747,7 +947,7 @@ export default function AdminDashboard({ onLogout }) {
 
       {/* Logout Confirmation Modal */}
       {showLogoutConfirm && (
-        <div className="modal-overlay">
+        <div className="modal-overlay modal-overlay--center">
           <div className="modal-backdrop" onClick={() => setShowLogoutConfirm(false)}></div>
           <div className="modal-dialog logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-modal-title">
             <div className="modal-body">

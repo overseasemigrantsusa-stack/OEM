@@ -11,10 +11,9 @@ const jobApplicationSchema = new mongoose.Schema(
     },
     passportNumber: {
       type: String,
-      required: [true, 'Passport number is required'],
+      required: false,
       unique: true,
       sparse: true,
-      index: true,
       trim: true,
       uppercase: true,
     },

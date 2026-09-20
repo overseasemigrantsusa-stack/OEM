@@ -9,3 +9,7 @@ npm-debug.log*
 backend/uploads/
 frontend/dist/
 frontend/build/
+
+*.zip
+backend/client_build/
+
