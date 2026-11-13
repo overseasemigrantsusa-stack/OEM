@@ -91,6 +91,8 @@ export default function AdminDashboard({ onLogout }) {
   const [stats, setStats] = useState({ total: 0, recent: 0 });
   const [status, setStatus] = useState('loading');
   const [search, setSearch] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [totalPages, setTotalPages] = useState(1);
   const [selectedApplication, setSelectedApplication] = useState(null);
   const [detailStatus, setDetailStatus] = useState('idle');
   const [isEditing, setIsEditing] = useState(false);
@@ -183,10 +185,10 @@ export default function AdminDashboard({ onLogout }) {
     }
   };
 
-  const loadApplications = (searchTerm = search) => {
+  const loadApplications = (searchTerm = search, page = 1) => {
     const token = localStorage.getItem('oem_admin_token');
     setStatus('loading');
-    fetch(`${API_BASE_URL}/api/admin/applications?search=${encodeURIComponent(searchTerm)}`, { headers: { Authorization: `Bearer ${token}` } })
+    fetch(`${API_BASE_URL}/api/admin/applications?search=${encodeURIComponent(searchTerm)}&page=${page}&limit=20`, { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => {
         if (response.status === 401) throw new Error('unauthorized');
         if (!response.ok) throw new Error('Unable to load applications');
@@ -194,6 +196,8 @@ export default function AdminDashboard({ onLogout }) {
       })
       .then((result) => {
         setApplications(result.data || []);
+        setCurrentPage(result.currentPage || 1);
+        setTotalPages(result.totalPages || 1);
         setStatus('ready');
       })
       .catch((error) => {
@@ -212,25 +216,7 @@ export default function AdminDashboard({ onLogout }) {
     fetch(`${API_BASE_URL}/api/admin/stats`, { headers: { Authorization: `Bearer ${token}` } })
       .then((response) => response.json())
       .then((result) => { if (result.success) setStats(result.data); });
-    fetch(`${API_BASE_URL}/api/admin/applications`, { headers: { Authorization: `Bearer ${token}` } })
-      .then((response) => {
-        if (response.status === 401) throw new Error('unauthorized');
-        if (!response.ok) throw new Error('Unable to load applications');
-        return response.json();
-      })
-      .then((result) => {
-        setApplications(result.data || []);
-        setStatus('ready');
-      })
-      .catch((error) => {
-        if (error.message === 'unauthorized') {
-          localStorage.removeItem('oem_admin_token');
-          onLogout();
-          navigate('/');
-        } else {
-          setStatus('error');
-        }
-      });
+    loadApplications('', 1);
   }, [navigate, onLogout]);
 
   const openApplication = (id) => {
@@ -522,6 +508,17 @@ export default function AdminDashboard({ onLogout }) {
                   <div className="search-wrapper">
                     <svg className="search-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                     <input value={search} onChange={(event) => setSearch(event.target.value)} onKeyDown={(event) => event.key === 'Enter' && loadApplications()} placeholder="Search by name, email or ID..." aria-label="Search applications" />
+                    {search && (
+                      <button 
+                        type="button" 
+                        className="btn-clear-search" 
+                        onClick={() => { setSearch(''); loadApplications('', 1); }}
+                        aria-label="Clear search"
+                        title="Clear search"
+                      >
+                        <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                      </button>
+                    )}
                   </div>
                   <button type="button" className="btn-primary" onClick={() => loadApplications()}>Search</button>
                 </div>
@@ -537,49 +534,75 @@ export default function AdminDashboard({ onLogout }) {
               {status === 'error' && <div className="table-empty-state table-error">Failed to load applications. Please verify API connection.</div>}
               {status === 'ready' && applications.length === 0 && <div className="table-empty-state">No applications found matching your criteria.</div>}
               {status === 'ready' && applications.length > 0 && (
-                <div className="table-responsive">
-                  <table className="data-table">
-                    <thead>
-                      <tr>
-                        <th>Registration ID</th>
-                        <th>Candidate Name</th>
-                        <th>Position Applied</th>
-                        <th>Email Address</th>
-                        <th>Resume/CV</th>
-                        <th>Date Submitted</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {applications.map((application) => (
-                        <tr key={application._id} onClick={() => openApplication(application._id)}>
-                          <td>
-                            <span className="registration-badge">
-                              {application.registrationNumber || 'Pending'}
-                              {application.registrationNumber && (
-                                <button type="button" className="btn-copy" onClick={(event) => { event.stopPropagation(); copyRegistrationNumber(application.registrationNumber); }} aria-label="Copy ID" title="Copy ID">
-                                  <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                                </button>
-                              )}
-                            </span>
-                          </td>
-                          <td className="candidate-name">{application.firstName} {application.lastName}</td>
-                          <td><span className="position-text">{application.position}</span></td>
-                          <td className="email-text">{application.email}</td>
-                          <td>
-                            {application.hasCv ? (
-                              <button type="button" className="btn-view-cv" onClick={(event) => { event.stopPropagation(); viewCv(application._id); }}>
-                                View File
-                              </button>
-                            ) : (
-                              <span className="no-cv">N/A</span>
-                            )}
-                          </td>
-                          <td className="date-text">{new Date(application.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}</td>
+                <>
+                  <div className="table-responsive">
+                    <table className="data-table">
+                      <thead>
+                        <tr>
+                          <th>Registration ID</th>
+                          <th>Candidate Name</th>
+                          <th>Position Applied</th>
+                          <th>Email Address</th>
+                          <th>Resume/CV</th>
+                          <th>Date Submitted</th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
+                      </thead>
+                      <tbody>
+                        {applications.map((application) => (
+                          <tr key={application._id} onClick={() => openApplication(application._id)}>
+                            <td>
+                              <span className="registration-badge">
+                                {application.registrationNumber || 'Pending'}
+                                {application.registrationNumber && (
+                                  <button type="button" className="btn-copy" onClick={(event) => { event.stopPropagation(); copyRegistrationNumber(application.registrationNumber); }} aria-label="Copy ID" title="Copy ID">
+                                    <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                                  </button>
+                                )}
+                              </span>
+                            </td>
+                            <td className="candidate-name">{application.firstName} {application.lastName}</td>
+                            <td><span className="position-text">{application.position}</span></td>
+                            <td className="email-text">{application.email}</td>
+                            <td>
+                              {application.hasCv ? (
+                                <button type="button" className="btn-view-cv" onClick={(event) => { event.stopPropagation(); viewCv(application._id); }}>
+                                  View File
+                                </button>
+                              ) : (
+                                <span className="no-cv">N/A</span>
+                              )}
+                            </td>
+                            <td className="date-text">{new Date(application.createdAt).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' })}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  
+                  {totalPages > 1 && (
+                    <div className="pagination-controls">
+                      <button 
+                        type="button" 
+                        className="btn-pagination" 
+                        disabled={currentPage === 1}
+                        onClick={() => loadApplications(search, currentPage - 1)}
+                      >
+                        Previous
+                      </button>
+                      <span className="pagination-info">
+                        Page {currentPage} of {totalPages}
+                      </span>
+                      <button 
+                        type="button" 
+                        className="btn-pagination" 
+                        disabled={currentPage === totalPages}
+                        onClick={() => loadApplications(search, currentPage + 1)}
+                      >
+                        Next
+                      </button>
+                    </div>
+                  )}
+                </>
               )}
             </div>
           </div>

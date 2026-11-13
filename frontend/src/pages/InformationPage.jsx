@@ -246,7 +246,7 @@ export default function InformationPage({ page }) {
     <main className="information-page">
       <motion.section initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.02 }} transition={{ duration: 0.7, ease: "easeOut" }} 
         className="unified-hero" 
-        style={{ backgroundImage: page === 'industries' ? "url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1920&q=80')" : "url('https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1920&q=80')" }}
+        style={{ backgroundImage: page === 'capabilities' ? "url('/capabilities-hero.jpg')" : page === 'industries' ? "url('https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1920&q=80')" : "url('https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=1920&q=80')" }}
       >
         <div className="unified-hero-overlay" />
         <h1>{content.title}</h1>

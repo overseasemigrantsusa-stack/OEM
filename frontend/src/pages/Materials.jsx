@@ -619,8 +619,8 @@ export default function Materials() {
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </Link>
-                <a href="mailto:info@oregonem.com?subject=Materials%20Consultation" className="cta-secondary-link">
-                  <span>Email Technical Inquiries: info@oregonem.com</span>
+                <a href="mailto:hr@oregonengineeringmanufacturing.com?subject=Materials%20Consultation" className="cta-secondary-link">
+                  <span>Email Technical Inquiries: hr@oregonengineeringmanufacturing.com</span>
                 </a>
               </div>
             </div>

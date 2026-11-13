@@ -16,6 +16,15 @@ import AdminDashboard from './pages/AdminDashboard'
 import ScrollToTopButton from './components/ScrollToTopButton'
 import { API_BASE_URL } from './api'
 import './App.css'
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
 
 function DocumentTitleSetter() {
   const location = useLocation();
@@ -121,6 +130,7 @@ function AppContent() {
         <SplashScreen onComplete={handleSplashComplete} />
       )}
 
+      <ScrollToTop />
       <DocumentTitleSetter />
       <div className={`app-container ${isAdminRoute ? 'app-container--admin' : ''}`}>
         {!isAdminRoute && (
@@ -192,7 +202,7 @@ function AppContent() {
               <Link to="/careers" className="welcome-modal-primary" onClick={dismissWelcomeModal}>
                 View Careers
               </Link>
-              <a href="mailto:info@oregonem.com?subject=HR%20Inquiry" className="welcome-modal-secondary">
+              <a href="mailto:hr@oregonengineeringmanufacturing.com?subject=HR%20Inquiry" className="welcome-modal-secondary">
                 Contact HR
               </a>
               <button type="button" className="welcome-modal-dismiss" onClick={dismissWelcomeModal}>

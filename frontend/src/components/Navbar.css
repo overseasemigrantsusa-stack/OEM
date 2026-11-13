@@ -676,4 +676,11 @@
   .navbar__toggle {
     display: flex;
   }
+
+  .brand-sub {
+    display: block !important;
+    color: #e02020 !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
 }

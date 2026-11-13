@@ -502,7 +502,7 @@
 
 .search-wrapper input {
   width: 260px;
-  padding: 8px 14px 8px 36px;
+  padding: 8px 30px 8px 36px;
   background: var(--input-bg);
   border: 1px solid var(--input-border);
   border-radius: 6px;
@@ -510,6 +510,26 @@
   font-family: inherit;
   font-size: 12px;
   transition: all 0.2s ease;
+}
+
+.btn-clear-search {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.btn-clear-search:hover {
+  color: var(--accent-red);
+  background: rgba(239, 68, 68, 0.1);
 }
 
 .search-wrapper input::placeholder {
@@ -598,6 +618,46 @@
 .table-responsive::-webkit-scrollbar-thumb:hover,
 .table-responsive::-webkit-scrollbar-thumb:active {
   background: var(--accent-red-hover);
+}
+
+/* Pagination Controls */
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-top: 1px solid var(--border-color);
+  margin-top: 8px;
+}
+
+.btn-pagination {
+  padding: 6px 14px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-pagination:hover:not(:disabled) {
+  background: var(--hover-bg);
+  border-color: var(--accent-red);
+}
+
+.btn-pagination:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination-info {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
 }
 
 .data-table {

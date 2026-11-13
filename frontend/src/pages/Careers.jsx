@@ -574,7 +574,7 @@ export default function Careers() {
                   </div>
                   <div>
                     <p className="info-label">HR Department</p>
-                    <p className="info-value">+1 (503) 555-0192</p>
+                    <p className="info-value">+1-971-3178-176</p>
                   </div>
                 </div>
                 <div className="form-info-item">
@@ -586,7 +586,7 @@ export default function Careers() {
                   </div>
                   <div>
                     <p className="info-label">Email Us</p>
-                    <p className="info-value">careers@oregonem.com</p>
+                    <p className="info-value">careers@oregonengineeringmanufacturing.com</p>
                   </div>
                 </div>
                 <div className="form-info-item">
@@ -615,8 +615,7 @@ export default function Careers() {
                   </div>
                   <h3>Application Submitted!</h3>
                   <p>
-                    Your application has been submitted successfully.<br />
-                    Please Email Our HR TEAM at careers@oregonem.com
+                    Form has been submitted successfully. Please Email Our HR TEAM at hr@oregonengineeringmanufacturing.com
                   </p>
                   <button
                     className="apply-btn"

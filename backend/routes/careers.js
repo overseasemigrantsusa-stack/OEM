@@ -2,7 +2,7 @@ const express = require('express');
 const multer = require('multer');
 const router = express.Router();
 const JobApplication = require('../models/JobApplication');
-const { uploadToSupabase } = require('../config/supabase');
+const { uploadToCloudinary } = require('../config/cloudinary');
 
 const storage = multer.memoryStorage();
 const upload = multer({
@@ -50,7 +50,7 @@ router.post('/apply', handleUpload, async (req, res) => {
     let resumeUrl = '';
     let resumeData = undefined;
     try {
-      const uploadResult = await uploadToSupabase(req.file.buffer, req.file.originalname, req.file.mimetype);
+      const uploadResult = await uploadToCloudinary(req.file.buffer, req.file.originalname, req.file.mimetype);
       resumeUrl = uploadResult.publicUrl;
     } catch (uploadErr) {
       console.warn('Supabase upload warning, falling back to buffer:', uploadErr.message);

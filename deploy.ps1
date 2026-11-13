@@ -9,7 +9,7 @@ Write-Host ""
 $baseDir = Get-Location
 $frontendDir = Join-Path $baseDir "frontend"
 $backendDir = Join-Path $baseDir "backend"
-$zipName = "deploy_oregon_app.zip"
+$zipName = "deploy_oregon_app_v14.zip"
 $zipPath = Join-Path $baseDir $zipName
 
 # Step 1: Clean old zip

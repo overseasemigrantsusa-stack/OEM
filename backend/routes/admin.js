@@ -7,7 +7,7 @@ const JobApplication = require('../models/JobApplication');
 const Admin = require('../models/Admin');
 const bcrypt = require('bcryptjs');
 const authenticateAdmin = require('../middleware/authenticateAdmin');
-const { uploadToSupabase } = require('../config/supabase');
+const { uploadToCloudinary } = require('../config/cloudinary');
 
 const router = express.Router();
 
@@ -112,9 +112,27 @@ router.get('/applications', authenticateAdmin, async (req, res) => {
           ],
         }
       : {};
-    const records = await JobApplication.find(query).sort({ createdAt: -1 }).select('-__v');
+    const page = parseInt(req.query.page) || 1;
+    const limit = parseInt(req.query.limit) || 20;
+    const skip = (page - 1) * limit;
+
+    const totalCount = await JobApplication.countDocuments(query);
+    const records = await JobApplication.find(query)
+      .sort({ createdAt: -1 })
+      .skip(skip)
+      .limit(limit)
+      .select('-__v');
+      
     const applications = records.map(formatApplicationDoc);
-    res.json({ success: true, count: applications.length, data: applications });
+    
+    res.json({ 
+      success: true, 
+      count: applications.length, 
+      total: totalCount,
+      totalPages: Math.ceil(totalCount / limit),
+      currentPage: page,
+      data: applications 
+    });
   } catch {
     res.status(500).json({ success: false, message: 'Unable to load applications.' });
   }
@@ -212,7 +230,7 @@ router.post('/applications', authenticateAdmin, handleAdminUpload, async (req, r
     let resumeData = undefined;
     if (req.file) {
       try {
-        const uploadResult = await uploadToSupabase(req.file.buffer, req.file.originalname, req.file.mimetype);
+        const uploadResult = await uploadToCloudinary(req.file.buffer, req.file.originalname, req.file.mimetype);
         resumeUrl = uploadResult.publicUrl;
       } catch (uploadErr) {
         console.warn('Admin Supabase upload warning, falling back to buffer:', uploadErr.message);
