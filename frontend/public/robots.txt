@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin
 Disallow: /api/
 
-Sitemap: https://www.oregonengineeringmanufacturing.com/sitemap.xml
+Sitemap: https://oregonengineeringmanufacturing.us/sitemap.xml
