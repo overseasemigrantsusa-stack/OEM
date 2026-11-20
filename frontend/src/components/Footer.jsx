@@ -12,7 +12,7 @@ export default function Footer() {
               <h3>Ready to start your next project?</h3>
               <p>Get in touch with our engineering team today.</p>
             </div>
-            <a href="mailto:hr@oregonengineeringmanufacturing.com" className="footer-cta-btn">
+            <a href="mailto:hr@oregonengineeringmanufacturing.us" className="footer-cta-btn">
               Get a Quote
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M5 12h14M12 5l7 7-7 7" />
@@ -124,7 +124,7 @@ export default function Footer() {
                     <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                     <polyline points="22,6 12,13 2,6" />
                   </svg>
-                  <a href="mailto:hr@oregonengineeringmanufacturing.com">hr@oregonengineeringmanufacturing.com</a>
+                  <a href="mailto:hr@oregonengineeringmanufacturing.us">hr@oregonengineeringmanufacturing.us</a>
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -143,7 +143,7 @@ export default function Footer() {
         <div className="footer-container">
           <div className="footer-disclaimer">
             <p>
-              Employment opportunities, offer letters, and candidate records are subject to internal review and verification by Oregon Engineering &amp; Manufacturing. This website does not represent any government agency and does not guarantee employment, visa issuance, immigration approval, onboarding, or placement. For career-related queries, contact <a href="mailto:hr@oregonengineeringmanufacturing.com">hr@oregonengineeringmanufacturing.com</a>.
+              Employment opportunities, offer letters, and candidate records are subject to internal review and verification by Oregon Engineering &amp; Manufacturing. This website does not represent any government agency and does not guarantee employment, visa issuance, immigration approval, onboarding, or placement. For career-related queries, contact <a href="mailto:hr@oregonengineeringmanufacturing.us">hr@oregonengineeringmanufacturing.us</a>.
             </p>
           </div>
           <div className="footer-bottom-inner">

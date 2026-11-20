@@ -202,7 +202,7 @@ function AppContent() {
               <Link to="/careers" className="welcome-modal-primary" onClick={dismissWelcomeModal}>
                 View Careers
               </Link>
-              <a href="mailto:hr@oregonengineeringmanufacturing.com?subject=HR%20Inquiry" className="welcome-modal-secondary">
+              <a href="mailto:hr@oregonengineeringmanufacturing.us?subject=HR%20Inquiry" className="welcome-modal-secondary">
                 Contact HR
               </a>
               <button type="button" className="welcome-modal-dismiss" onClick={dismissWelcomeModal}>
