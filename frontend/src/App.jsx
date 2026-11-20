@@ -34,7 +34,7 @@ function DocumentTitleSetter() {
     let title = 'Oregon Engineering & Manufacturing';
 
     if (path === '/') {
-      title = 'Home - Oregon Engineering & Manufacturing';
+      title = 'Oregon Engineering & Manufacturing';
     } else if (path.startsWith('/careers')) {
       title = 'Careers - Oregon Engineering & Manufacturing';
     } else if (path.startsWith('/offer-verification')) {
