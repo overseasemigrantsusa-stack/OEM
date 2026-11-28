@@ -12,12 +12,12 @@ export default function Footer() {
               <h3>Ready to start your next project?</h3>
               <p>Get in touch with our engineering team today.</p>
             </div>
-            <a href="mailto:hr@oregonengineeringmanufacturing.us" className="footer-cta-btn">
+            <Link to="/careers" className="footer-cta-btn">
               Get a Quote
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
-            </a>
+            </Link>
           </div>
         </div>
       </div>
@@ -121,13 +121,6 @@ export default function Footer() {
                 </li>
                 <li>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                    <polyline points="22,6 12,13 2,6" />
-                  </svg>
-                  <a href="mailto:hr@oregonengineeringmanufacturing.us">hr@oregonengineeringmanufacturing.us</a>
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.86-.86a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
                   </svg>
                   <a href="tel:+19713178176">+1-971-3178-176</a>
@@ -143,7 +136,7 @@ export default function Footer() {
         <div className="footer-container">
           <div className="footer-disclaimer">
             <p>
-              Employment opportunities, offer letters, and candidate records are subject to internal review and verification by Oregon Engineering &amp; Manufacturing. This website does not represent any government agency and does not guarantee employment, visa issuance, immigration approval, onboarding, or placement. For career-related queries, contact <a href="mailto:hr@oregonengineeringmanufacturing.us">hr@oregonengineeringmanufacturing.us</a>.
+              Employment opportunities, offer letters, and candidate records are subject to internal review and verification by Oregon Engineering &amp; Manufacturing. This website does not represent any government agency and does not guarantee employment, visa issuance, immigration approval, onboarding, or placement. For career-related queries, please submit your inquiry through our careers portal.
             </p>
           </div>
           <div className="footer-bottom-inner">

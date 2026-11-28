@@ -572,7 +572,7 @@ export default function Home() {
                   <path d="M5 12h14M12 5l7 7-7 7" />
                 </svg>
               </Link>
-              <a href="mailto:hr@oregonengineeringmanufacturing.us" className="cta-button cta-secondary">
+              <a href="tel:+19713178176" className="cta-button cta-secondary">
                 Contact Us
               </a>
             </div>
@@ -633,8 +633,8 @@ export default function Home() {
                 Verify Offer Letter
               </Link>
               <p>Need to pay fees or view an invoice?</p>
-              <a href="mailto:hr@oregonengineeringmanufacturing.us?subject=Client%20Finance%20Portal" className="client-finance-button">
-                Client Finance Portal
+              <a href="tel:+19713178176" className="client-finance-button">
+                Client Finance Support
               </a>
             </div>
           </div>

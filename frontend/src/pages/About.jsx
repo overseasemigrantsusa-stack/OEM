@@ -652,8 +652,8 @@ export default function About() {
                     <path d="M5 12h14M12 5l7 7-7 7" />
                   </svg>
                 </Link>
-                <a href="mailto:hr@oregonengineeringmanufacturing.us" className="cta-secondary-link">
-                  <span>Direct Engineering Email: hr@oregonengineeringmanufacturing.us</span>
+                <a href="tel:+19713178176" className="cta-secondary-link">
+                  <span>Direct Engineering Line: +1-971-3178-176</span>
                 </a>
               </div>
             </div>

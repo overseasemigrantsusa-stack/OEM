@@ -178,8 +178,7 @@ export default function OfferVerification() {
           Employment opportunities, offer letters, and candidate records are subject to internal review
           and verification by Oregon Engineering &amp; Manufacturing. This website does not represent any
           government agency and does not guarantee employment, visa issuance, immigration approval,
-          onboarding, or placement. For career-related queries, contact{' '}
-          <a href="mailto:hr@oregonem.com">hr@oregonem.com</a>.
+          onboarding, or placement. For career-related queries, please contact our official HR department.
         </p>
       </motion.section>
       {result && (

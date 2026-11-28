@@ -142,12 +142,12 @@ export default function Navbar({ onAdminClick, isAdminLoggedIn }) {
           </ul>
 
           {/* Desktop CTA */}
-          <a href="mailto:hr@oregonengineeringmanufacturing.us" className="navbar__cta">
+          <Link to="/careers" className="navbar__cta">
             Contact Us
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
-          </a>
+          </Link>
 
           {/* Desktop Admin Button */}
           <button
@@ -276,12 +276,12 @@ export default function Navbar({ onAdminClick, isAdminLoggedIn }) {
           </ul>
 
           <div className="navbar__mobile-actions">
-            <a href="mailto:hr@oregonengineeringmanufacturing.us" className="navbar__mobile-cta">
+            <Link to="/careers" className="navbar__mobile-cta" onClick={() => setMobileOpen(false)}>
               <span>Contact Us</span>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
-            </a>
+            </Link>
             <button
               type="button"
               className="navbar__mobile-admin"
